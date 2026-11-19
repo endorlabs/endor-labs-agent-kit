@@ -1,0 +1,12 @@
+{
+  "author": {
+    "name": "Endor Labs",
+    "url": "https://www.endorlabs.com/"
+  },
+  "description": "AURI from Endor Labs: the agent fleet, live runs, harvested findings and evidence-backed next steps in one pane.",
+  "displayName": "AURI from Endor Labs",
+  "license": "MIT",
+  "name": "endor-command-center",
+  "types": "./types/index.d.ts",
+  "version": "0.1.0"
+}
