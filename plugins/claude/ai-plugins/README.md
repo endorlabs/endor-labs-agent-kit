@@ -106,6 +106,7 @@ package managers.
 | CI/CD And Supply Chain Posture | `cicd-posture` | read-only |
 | Configuration Automation | `configuration-automation` | read-only |
 | Dependency Reviewer | `dependency-reviewer` | read-only |
+| Exploit Validation | `exploit-validation` | read-only |
 | Findings Browser | `findings-browser` | read-only |
 | Malware Responder | `malware-responder` | read-only |
 | OSS Upgrade Investigator | `oss-upgrade-investigator` | read-only |

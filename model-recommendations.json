@@ -25,7 +25,9 @@
       ]
     },
     "unclassified": {
-      "agent_ids": [],
+      "agent_ids": [
+        "exploit-validation"
+      ],
       "recommendation": "host default pending tier validation"
     }
   },

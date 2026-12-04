@@ -20,6 +20,7 @@ Generated for the Endor Labs Agent Kit Claude Code plugin.
 - `CI/CD And Supply Chain Posture` -> Claude Code agent `cicd-posture`
 - `Configuration Automation` -> Claude Code agent `configuration-automation`
 - `Dependency Reviewer` -> Claude Code agent `dependency-reviewer`
+- `Exploit Validation` -> Claude Code agent `exploit-validation`
 - `Findings Browser` -> Claude Code agent `findings-browser`
 - `Malware Responder` -> Claude Code agent `malware-responder`
 - `OSS Upgrade Investigator` -> Claude Code agent `oss-upgrade-investigator`

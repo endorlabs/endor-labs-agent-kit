@@ -88,6 +88,7 @@ package managers.
 | CI/CD And Supply Chain Posture | `cicd-posture` | `@cicd-posture` | read-only |
 | Configuration Automation | `configuration-automation` | `@configuration-automation` | read-only |
 | Dependency Reviewer | `dependency-reviewer` | `@dependency-reviewer` | read-only |
+| Exploit Validation | `exploit-validation` | `@exploit-validation` | read-only |
 | Findings Browser | `findings-browser` | `@findings-browser` | read-only |
 | Malware Responder | `malware-responder` | `@malware-responder` | read-only |
 | OSS Upgrade Investigator | `oss-upgrade-investigator` | `@oss-upgrade-investigator` | read-only |

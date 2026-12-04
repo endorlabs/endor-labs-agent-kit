@@ -46,6 +46,12 @@ ENUM_FIELD_VALUES: dict[tuple[str, str], tuple[str, ...]] = {
         "NOT_RECOMMENDED",
         "BLOCKED",
     ),
+    ("exploit-validation", "validation_verdict"): (
+        "CONFIRMED",
+        "NOT_CONFIRMED",
+        "NOT_ATTEMPTED",
+        "INSUFFICIENT_DATA",
+    ),
     ("dependency-reviewer", "risk_posture"): (
         "LOW",
         "MODERATE",
@@ -116,6 +122,18 @@ _BASE_STRUCTURED_OUTPUT_CONTRACTS: dict[str, tuple[StructuredOutputField, ...]] 
         StructuredOutputField("data_gaps", "list[string]"),
         StructuredOutputField("future_action_contracts", "list[object]"),
         StructuredOutputField("future_scope", "list[string]"),
+    ),
+    "exploit-validation": (
+        StructuredOutputField("validation_verdict", "enum"),
+        StructuredOutputField("summary", "string"),
+        StructuredOutputField("project_resolution", "object"),
+        StructuredOutputField("evidence_queries", "list[object]"),
+        StructuredOutputField("findings_under_validation", "list[object]"),
+        StructuredOutputField("route_derivations", "list[object]"),
+        StructuredOutputField("request_transcript", "list[object]"),
+        StructuredOutputField("decision_procedures", "list[object]"),
+        StructuredOutputField("authorization_scope", "object"),
+        StructuredOutputField("data_gaps", "list[string]"),
     ),
     "findings-browser": (
         StructuredOutputField("findings_verdict", "enum"),
@@ -976,6 +994,153 @@ def _dependency_graph_audit_schema() -> dict[str, Any]:
     )
 
 
+def _source_citation_schema() -> dict[str, Any]:
+    """A citation into the validated application's own source."""
+
+    return _with_nullable(
+        _strict_object_schema(
+            {
+                "file": _nullable_string(),
+                "line": _nullable_integer(),
+                "source_sha": _nullable_string(),
+                "excerpt": _nullable_string(),
+            }
+        ),
+        nullable=True,
+    )
+
+
+def _route_derivations_schema() -> dict[str, Any]:
+    """Derived route and inputs, each cited, with cross-pass agreement.
+
+    ``agreement`` and ``passes_run`` are what let a reader tell a stable
+    derivation from a lucky one, and ``disagreements`` is why a conflict
+    between passes cannot be dropped on the way to the report.
+    """
+
+    return {
+        "type": "array",
+        "items": _strict_object_schema(
+            {
+                "finding_uuid": _nullable_string(),
+                "method": _nullable_string(),
+                "path": _nullable_string(),
+                "route_citation": _source_citation_schema(),
+                "request_inputs": {
+                    "type": ["array", "null"],
+                    "items": _strict_object_schema(
+                        {
+                            "name": _nullable_string(),
+                            "location": _nullable_enum(
+                                ("query", "body", "path", "header", "cookie", "unknown")
+                            ),
+                            "read_site": _source_citation_schema(),
+                        }
+                    ),
+                },
+                "passes_run": _nullable_integer(),
+                "agreement": _nullable_integer(),
+                "disagreements": {
+                    "type": ["array", "null"],
+                    "items": _strict_object_schema(
+                        {
+                            "candidate": _nullable_string(),
+                            "citation": _source_citation_schema(),
+                            "carried_forward": _nullable_boolean(),
+                            "reason": _nullable_string(),
+                        }
+                    ),
+                },
+                "resolved": _nullable_boolean(),
+                "unresolved_reason": _nullable_string(),
+            }
+        ),
+    }
+
+
+def _decision_procedures_schema() -> dict[str, Any]:
+    """The six decision-procedure fields, in order, each cited to source.
+
+    The order is the reading order a human needs to act on the procedure, so
+    it is pinned here rather than left to prose. ``outcomes`` splits present
+    from absent because an absent observation is an absent observation: it is
+    never a statement that the finding is false, and a single free-text field
+    makes that collapse easy to write by accident.
+    """
+
+    return {
+        "type": "array",
+        "items": _strict_object_schema(
+            {
+                "finding_uuid": _nullable_string(),
+                "precondition": _strict_object_schema(
+                    {
+                        "statement": _nullable_string(),
+                        "holds_in_this_deployment": _nullable_enum(
+                            ("yes", "no", "unknown")
+                        ),
+                        "citation": _source_citation_schema(),
+                    }
+                ),
+                "send": _strict_object_schema(
+                    {
+                        "request": _nullable_string(),
+                        "writes_state": _nullable_boolean(),
+                        "write_warning": _nullable_string(),
+                        "citation": _source_citation_schema(),
+                    }
+                ),
+                "response_is_decisive": _strict_object_schema(
+                    {
+                        "decisive": _nullable_boolean(),
+                        "reason": _nullable_string(),
+                        "citation": _source_citation_schema(),
+                    }
+                ),
+                "observation": _strict_object_schema(
+                    {
+                        "where_to_look": _nullable_string(),
+                        "present_looks_like": _nullable_string(),
+                        "absent_looks_like": _nullable_string(),
+                        "citation": _source_citation_schema(),
+                    }
+                ),
+                "outcomes": _strict_object_schema(
+                    {
+                        "if_present": _nullable_string(),
+                        "if_absent": _nullable_string(),
+                        "citation": _source_citation_schema(),
+                    }
+                ),
+                "fix_locus": _strict_object_schema(
+                    {
+                        "change": _nullable_string(),
+                        "citation": _source_citation_schema(),
+                    }
+                ),
+                "uncited_fields": _nullable_string_array(),
+            }
+        ),
+    }
+
+
+def _authorization_scope_schema() -> dict[str, Any]:
+    """What was authorized, and the boundary every result is scoped to."""
+
+    return _with_nullable(
+        _strict_object_schema(
+            {
+                "target_origin": _nullable_string(),
+                "environment_label": _nullable_string(),
+                "user_authorized": _nullable_boolean(),
+                "attempts_wrote_state": _nullable_boolean(),
+                "scope_statement": _nullable_string(),
+            }
+        ),
+        nullable=True,
+    )
+
+
 def _evidence_queries_schema() -> dict[str, Any]:
     return {
         "type": "array",
@@ -1449,6 +1614,9 @@ FIELD_SCHEMA_OVERRIDES = {
     "dependency_delta": _generic_object_schema,
     "risk_decision": _risk_decision_schema,
     "dependency_graph_audit": _dependency_graph_audit_schema,
+    "route_derivations": _route_derivations_schema,
+    "decision_procedures": _decision_procedures_schema,
+    "authorization_scope": _authorization_scope_schema,
     "evidence_queries": _evidence_queries_schema,
     "uia_evidence": _uia_evidence_schema,
     "remediation_candidates": _remediation_candidates_schema,

@@ -11,6 +11,7 @@ User jobs mapped to installed workflows:
 - CI/CD And Supply Chain Posture: use skill `cicd-posture` or subagent `@cicd-posture`.
 - Configuration Automation: use skill `configuration-automation` or subagent `@configuration-automation`.
 - Dependency Reviewer: use skill `dependency-reviewer` or subagent `@dependency-reviewer`.
+- Exploit Validation: use skill `exploit-validation` or subagent `@exploit-validation`.
 - Findings Browser: use skill `findings-browser` or subagent `@findings-browser`.
 - Malware Responder: use skill `malware-responder` or subagent `@malware-responder`.
 - OSS Upgrade Investigator: use skill `oss-upgrade-investigator` or subagent `@oss-upgrade-investigator`.

@@ -33,6 +33,6 @@ Standard agent tier: `cicd-posture, configuration-automation, dependency-reviewe
 
 Complex remediation agent tier: `ai-sast-remediation, sca-remediation`.
 
-Unclassified agents requiring benchmark review: `none`.
+Unclassified agents requiring benchmark review: `exploit-validation`.
 
 Recommendation date: `2026-07-22`. Promote or change a default only after the quality and latency benchmark gate passes for that host and workflow profile.

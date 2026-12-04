@@ -43,6 +43,7 @@ ACTION_KINDS = frozenset(
         "approval.verify",
         "ticket.create",
         "organization.policy.evaluate",
+        "target.request_validation",
     }
 )
 ACTION_AVAILABILITY = frozenset({"available", "requires_adapter", "unavailable"})

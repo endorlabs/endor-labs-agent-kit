@@ -13,6 +13,7 @@ Generated for the Endor Labs Agent Kit Gemini CLI extension.
 - `CI/CD And Supply Chain Posture` -> skill `cicd-posture`, subagent `@cicd-posture`
 - `Configuration Automation` -> skill `configuration-automation`, subagent `@configuration-automation`
 - `Dependency Reviewer` -> skill `dependency-reviewer`, subagent `@dependency-reviewer`
+- `Exploit Validation` -> skill `exploit-validation`, subagent `@exploit-validation`
 - `Findings Browser` -> skill `findings-browser`, subagent `@findings-browser`
 - `Malware Responder` -> skill `malware-responder`, subagent `@malware-responder`
 - `OSS Upgrade Investigator` -> skill `oss-upgrade-investigator`, subagent `@oss-upgrade-investigator`
