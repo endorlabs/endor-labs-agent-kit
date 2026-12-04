@@ -36,7 +36,7 @@ def test_release_evidence_binds_qa_backend_aliases_and_audit_log_to_catalog() ->
                 "canonical_agent_id",
                 "on_behalf_of",
             ],
-            "canonical_agent_samples": 11,
+            "canonical_agent_samples": len(canonical),
         },
     }
 

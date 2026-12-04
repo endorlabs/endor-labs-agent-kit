@@ -137,11 +137,11 @@ This generated documentation is checked for source drift but is not part of the 
 | Cursor SDK | `composer-2.5` | `host managed` | `host managed` | `pinned` | SDK runner pins composer-2.5 standard with fast=false |
 | Portable runtime | `runtime-selected compatible agentic model` | `runtime managed` | `runtime managed` | `runtime_selected` | portable bundles do not select a provider model |
 
-Standard agent tier: `cicd-posture, configuration-automation, dependency-reviewer, findings-browser, malware-responder, oss-upgrade-investigator, remediation-planning, troubleshooting, vulnerability-explainer`.
+Standard agent tier: `cicd-posture, configuration-automation, dependency-reviewer, exploit-validation, findings-browser, malware-responder, oss-upgrade-investigator, remediation-planning, troubleshooting, vulnerability-explainer`.
 
 Complex remediation agent tier: `ai-sast-remediation, sca-remediation`.
 
-Unclassified agents requiring benchmark review: `exploit-validation`.
+Unclassified agents requiring benchmark review: `none`.
 
 Recommendation date: `2026-07-22`. Promote or change a default only after the quality and latency benchmark gate passes for that host and workflow profile.
 
@@ -168,7 +168,7 @@ The SDK package includes `cursor-sdk/agent_definitions.json`, generated prompt f
 | 🧭 CI/CD And Supply Chain Posture | Assess CI/CD and supply chain posture from existing Endor findings and read-only GitHub configuration evidence | `endor-cicd-posture-agent` | `read-only` | `Assess CI/CD and supply chain posture for namespace <namespace>. Keep it read-only and validate the deterministic score.` |
 | 📡 Configuration Automation | Probe GitHub.com onboarding gaps and prescribe Endor scan profiles, toolchains, package integrations, and reachability setup | `endor-configuration-automation-agent` | `read-only` | `Explain what evidence you need to assess GitHub onboarding gaps for this repository. Keep it read-only.` |
 | ⚖️ Dependency Reviewer | Review an exact package decision, package risk, or repository dependencies through one bounded profile | `endor-dependency-reviewer-agent` | `read-only` | `Review this repository's exact direct dependencies with the repository-review profile. Keep it read-only.` |
-| 🤖 Exploit Validation | Use an Endor Labs workflow agent | `@agent-exploit-validation` | `read-only` | `Use the exploit-validation workflow. Keep it within its generated safety contract.` |
+| 🤖 Exploit Validation | Use an Endor Labs workflow agent | `endor-exploit-validation-agent` | `read-only` | `Use the exploit-validation workflow. Keep it within its generated safety contract.` |
 | 🔍 Findings Browser | Browse, filter, and summarize existing Endor findings with read-only namespace-scoped queries | `endor-findings-browser-agent` | `read-only` | `Show the critical and high reachable findings for namespace <namespace>. Keep it read-only.` |
 | 🚨 Malware Responder | Correlate current software supply-chain malware intelligence with tenant package inventory and report containment guidance | `endor-malware-responder-agent` | `read-only` | `Assess tenant exposure to malware campaign <campaign>. Keep it read-only and report evidence gaps.` |
 | ⬆️ OSS Upgrade Investigator | Analyze Endor platform upgrade impact with VersionUpgrade, CIA, findings, and manifest context | `endor-oss-upgrade-investigator-agent` | `read-only` | `Show the safest upgrade path for repository <owner>/<repo> package lodash. Keep it read-only.` |
@@ -232,7 +232,7 @@ You only need `source/agents/` when you are changing or contributing an agent.
 | CI/CD And Supply Chain Posture | Assess CI/CD and supply chain posture from existing Endor findings and read-only GitHub configuration evidence | `claude-code/cicd-posture/` | `claude-managed-agents/cicd-posture/` | `codex/cicd-posture/` | `gemini/cicd-posture/` | `agents/endor-cicd-posture-agent.md` + `skills/cicd-posture/` | `cursor-sdk/agents/endor-cicd-posture-agent.md` | `portable/cicd-posture/` |
 | Configuration Automation | Probe GitHub.com onboarding gaps and prescribe Endor scan profiles, toolchains, package integrations, and reachability setup | `claude-code/configuration-automation/` | `claude-managed-agents/configuration-automation/` | `codex/configuration-automation/` | `gemini/configuration-automation/` | `agents/endor-configuration-automation-agent.md` + `skills/configuration-automation/` | `cursor-sdk/agents/endor-configuration-automation-agent.md` | `portable/configuration-automation/` |
 | Dependency Reviewer | Review an exact package decision, package risk, or repository dependencies through one bounded profile | `claude-code/dependency-reviewer/` | `claude-managed-agents/dependency-reviewer/` | `codex/dependency-reviewer/` | `gemini/dependency-reviewer/` | `agents/endor-dependency-reviewer-agent.md` + `skills/dependency-reviewer/` | `cursor-sdk/agents/endor-dependency-reviewer-agent.md` | `portable/dependency-reviewer/` |
-| Exploit Validation | Use an Endor Labs workflow agent | `claude-code/exploit-validation/` | - | - | `gemini/exploit-validation/` | - | - | `portable/exploit-validation/` |
+| Exploit Validation | Use an Endor Labs workflow agent | `claude-code/exploit-validation/` | - | `codex/exploit-validation/` | `gemini/exploit-validation/` | `agents/endor-exploit-validation-agent.md` + `skills/exploit-validation/` | `cursor-sdk/agents/endor-exploit-validation-agent.md` | `portable/exploit-validation/` |
 | Findings Browser | Browse, filter, and summarize existing Endor findings with read-only namespace-scoped queries | `claude-code/findings-browser/` | `claude-managed-agents/findings-browser/` | `codex/findings-browser/` | `gemini/findings-browser/` | `agents/endor-findings-browser-agent.md` + `skills/findings-browser/` | `cursor-sdk/agents/endor-findings-browser-agent.md` | `portable/findings-browser/` |
 | Malware Responder | Correlate current software supply-chain malware intelligence with tenant package inventory and report containment guidance | `claude-code/malware-responder/` | `claude-managed-agents/malware-responder/` | `codex/malware-responder/` | `gemini/malware-responder/` | `agents/endor-malware-responder-agent.md` + `skills/malware-responder/` | `cursor-sdk/agents/endor-malware-responder-agent.md` | `portable/malware-responder/` |
 | OSS Upgrade Investigator | Analyze Endor platform upgrade impact with VersionUpgrade, CIA, findings, and manifest context | `claude-code/oss-upgrade-investigator/` | `claude-managed-agents/oss-upgrade-investigator/` | `codex/oss-upgrade-investigator/` | `gemini/oss-upgrade-investigator/` | `agents/endor-oss-upgrade-investigator-agent.md` + `skills/oss-upgrade-investigator/` | `cursor-sdk/agents/endor-oss-upgrade-investigator-agent.md` | `portable/oss-upgrade-investigator/` |
@@ -547,6 +547,8 @@ cp -R /path/to/endor-labs-agent-kit/codex/configuration-automation \
   "$HOME/.agents/skills/configuration-automation"
 cp -R /path/to/endor-labs-agent-kit/codex/dependency-reviewer \
   "$HOME/.agents/skills/dependency-reviewer"
+cp -R /path/to/endor-labs-agent-kit/codex/exploit-validation \
+  "$HOME/.agents/skills/exploit-validation"
 cp -R /path/to/endor-labs-agent-kit/codex/findings-browser \
   "$HOME/.agents/skills/findings-browser"
 cp -R /path/to/endor-labs-agent-kit/codex/malware-responder \
@@ -570,6 +572,7 @@ Use the ai-sast-remediation skill to triage AI SAST findings for this repository
 Use the cicd-posture skill to assess CI/CD and supply chain posture for namespace <namespace>.
 Use the configuration-automation skill to probe GitHub org <org> for Endor monitored-branch onboarding gaps and setup prescriptions.
 Use the dependency-reviewer skill to help with this Endor Labs workflow.
+Use the exploit-validation skill to help with this Endor Labs workflow.
 Use the findings-browser skill to show the critical and high reachable findings for namespace <namespace>.
 Use the malware-responder skill to assess tenant exposure to malware campaign <campaign>. Keep it read-only.
 Use the oss-upgrade-investigator skill to help with this Endor Labs workflow.

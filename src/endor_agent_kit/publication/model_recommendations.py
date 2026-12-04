@@ -15,6 +15,7 @@ AGENT_MODEL_TIERS = {
     "cicd-posture": "standard",
     "configuration-automation": "standard",
     "dependency-reviewer": "standard",
+    "exploit-validation": "standard",
     "findings-browser": "standard",
     "malware-responder": "standard",
     "oss-upgrade-investigator": "standard",

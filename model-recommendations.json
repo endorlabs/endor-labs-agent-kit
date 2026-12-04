@@ -16,6 +16,7 @@
         "cicd-posture",
         "configuration-automation",
         "dependency-reviewer",
+        "exploit-validation",
         "findings-browser",
         "malware-responder",
         "oss-upgrade-investigator",
@@ -25,9 +26,7 @@
       ]
     },
     "unclassified": {
-      "agent_ids": [
-        "exploit-validation"
-      ],
+      "agent_ids": [],
       "recommendation": "host default pending tier validation"
     }
   },

@@ -1010,6 +1010,35 @@ def _source_citation_schema() -> dict[str, Any]:
     )
 
 
+def _findings_under_validation_schema() -> dict[str, Any]:
+    """Findings in scope, and whether this workflow selected each one.
+
+    ``selected`` is recorded per finding because a finding this workflow did
+    not select is out of scope, not cleared: exploit validation only applies
+    where the effect can show up in an HTTP response, and conflating the two
+    would turn a scope limit into a safety claim.
+    """
+
+    return {
+        "type": "array",
+        "items": _strict_object_schema(
+            {
+                "finding_uuid": _nullable_string(),
+                "title": _nullable_string(),
+                "severity": _nullable_string(),
+                "weakness_class": _nullable_string(),
+                "sink_file": _nullable_string(),
+                "sink_line": _nullable_integer(),
+                "sink_type": _nullable_string(),
+                "scanned_context_hash": _nullable_string(),
+                "source_sha": _nullable_string(),
+                "selected": _nullable_boolean(),
+                "selection_reason": _nullable_string(),
+            }
+        ),
+    }
+
+
 def _route_derivations_schema() -> dict[str, Any]:
     """Derived route and inputs, each cited, with cross-pass agreement.
 
@@ -1026,6 +1055,18 @@ def _route_derivations_schema() -> dict[str, Any]:
                 "method": _nullable_string(),
                 "path": _nullable_string(),
                 "route_citation": _source_citation_schema(),
+                "auth_state": _with_nullable(
+                    _strict_object_schema(
+                        {
+                            "guarded": _nullable_enum(
+                                ("guarded", "no_gate_found", "unknown")
+                            ),
+                            "gate_kind": _nullable_string(),
+                            "citation": _source_citation_schema(),
+                        }
+                    ),
+                    nullable=True,
+                ),
                 "request_inputs": {
                     "type": ["array", "null"],
                     "items": _strict_object_schema(
@@ -1100,6 +1141,9 @@ def _decision_procedures_schema() -> dict[str, Any]:
                 "observation": _strict_object_schema(
                     {
                         "where_to_look": _nullable_string(),
+                        "run_where": _nullable_string(),
+                        "commands": _nullable_string_array(),
+                        "match_value": _nullable_string(),
                         "present_looks_like": _nullable_string(),
                         "absent_looks_like": _nullable_string(),
                         "citation": _source_citation_schema(),
@@ -1614,6 +1658,7 @@ FIELD_SCHEMA_OVERRIDES = {
     "dependency_delta": _generic_object_schema,
     "risk_decision": _risk_decision_schema,
     "dependency_graph_audit": _dependency_graph_audit_schema,
+    "findings_under_validation": _findings_under_validation_schema,
     "route_derivations": _route_derivations_schema,
     "decision_procedures": _decision_procedures_schema,
     "authorization_scope": _authorization_scope_schema,

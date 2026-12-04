@@ -16,6 +16,7 @@ Generated for the Endor Labs Agent Kit Cursor package.
 - `CI/CD And Supply Chain Posture` -> skill `cicd-posture`
 - `Configuration Automation` -> skill `configuration-automation`
 - `Dependency Reviewer` -> skill `dependency-reviewer`
+- `Exploit Validation` -> skill `exploit-validation`
 - `Findings Browser` -> skill `findings-browser`
 - `Malware Responder` -> skill `malware-responder`
 - `OSS Upgrade Investigator` -> skill `oss-upgrade-investigator`

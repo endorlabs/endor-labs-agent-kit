@@ -514,6 +514,15 @@ def _prompt_budget(relative_path: str) -> int:
     if agent_id == "dependency-reviewer":
         # Preserve the evidence ledger and dual human/structured response modes.
         return 20_050
+    if agent_id == "exploit-validation":
+        # The prompt is mostly safety contract, and none of it compacts well:
+        # the rules that keep the agent from sending its own request, from
+        # reading an absent observation as a false positive, and from claiming
+        # production exploitability are the reason this agent is publishable
+        # at all. The six cited decision-procedure fields and the fixed exhibit
+        # headings are the deliverable. Largest generated plugin projection is
+        # 25,108 characters; retain it with small headroom.
+        return 25_600
     if agent_id == "oss-upgrade-investigator":
         # Exact compact VersionUpgrade candidate/detail masks add source-level
         # prompt bytes while avoiding much larger unbounded response bodies.

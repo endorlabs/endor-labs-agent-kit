@@ -51,6 +51,16 @@
       "safety_class": "read-only"
     },
     {
+      "agent_name": "endor-exploit-validation-agent",
+      "default_model": "composer-2.5",
+      "description": "Validates an Endor AI SAST finding against a reachable test application. It reads the application source to derive the HTTP route and request inputs that reach the reported handler, each cited to a file and line; it reads the request transcript recorded by endorctl; and it reports either a recorded request pair in which the attack response differs from the control response, or a decision procedure a human can run to settle the finding themselves. The agent never sends requests itself and never declares a finding a false positive.",
+      "id": "exploit-validation",
+      "prompt_file": "agents/endor-exploit-validation-agent.md",
+      "readonly": true,
+      "recommended_prompt": "Use the exploit-validation workflow for this repository.",
+      "safety_class": "read-only"
+    },
+    {
       "agent_name": "endor-findings-browser-agent",
       "default_model": "composer-2.5",
       "description": "Browses, filters, and summarizes existing Endor findings without starting new scans or performing remediation. It shows the applied scope and filters, relevant severity and reachability context, pagination or truncation limits, and any evidence gaps affecting the results.",

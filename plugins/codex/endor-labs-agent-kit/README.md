@@ -90,6 +90,7 @@ not run scans, run `endorctl host-check`, edit shell profiles, install
 | CI/CD And Supply Chain Posture | `cicd-posture` | `endor-cicd-posture-agent` | read-only |
 | Configuration Automation | `configuration-automation` | `endor-configuration-automation-agent` | read-only |
 | Dependency Reviewer | `dependency-reviewer` | `endor-dependency-reviewer-agent` | read-only |
+| Exploit Validation | `exploit-validation` | `endor-exploit-validation-agent` | read-only |
 | Findings Browser | `findings-browser` | `endor-findings-browser-agent` | read-only |
 | Malware Responder | `malware-responder` | `endor-malware-responder-agent` | read-only |
 | OSS Upgrade Investigator | `oss-upgrade-investigator` | `endor-oss-upgrade-investigator-agent` | read-only |

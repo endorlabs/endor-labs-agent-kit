@@ -11,6 +11,7 @@ Generated for Cursor Python SDK automation.
 - `CI/CD And Supply Chain Posture` -> SDK agent `endor-cicd-posture-agent`
 - `Configuration Automation` -> SDK agent `endor-configuration-automation-agent`
 - `Dependency Reviewer` -> SDK agent `endor-dependency-reviewer-agent`
+- `Exploit Validation` -> SDK agent `endor-exploit-validation-agent`
 - `Findings Browser` -> SDK agent `endor-findings-browser-agent`
 - `Malware Responder` -> SDK agent `endor-malware-responder-agent`
 - `OSS Upgrade Investigator` -> SDK agent `endor-oss-upgrade-investigator-agent`

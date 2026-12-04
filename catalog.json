@@ -19,6 +19,10 @@
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
         },
         {
+          "host": "cursor",
+          "command": "/add-plugin endorlabs"
+        },
+        {
           "host": "antigravity",
           "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
         }
@@ -45,6 +49,10 @@
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
         },
         {
+          "host": "cursor",
+          "command": "/add-plugin endorlabs"
+        },
+        {
           "host": "antigravity",
           "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
         }
@@ -66,6 +74,10 @@
         {
           "host": "claude-code",
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
+        },
+        {
+          "host": "cursor",
+          "command": "/add-plugin endorlabs"
         },
         {
           "host": "antigravity",
@@ -92,6 +104,10 @@
         {
           "host": "claude-code",
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
+        },
+        {
+          "host": "cursor",
+          "command": "/add-plugin endorlabs"
         },
         {
           "host": "antigravity",
@@ -122,6 +138,10 @@
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
         },
         {
+          "host": "cursor",
+          "command": "/add-plugin endorlabs"
+        },
+        {
           "host": "antigravity",
           "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
         }
@@ -145,6 +165,10 @@
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
         },
         {
+          "host": "cursor",
+          "command": "/add-plugin endorlabs"
+        },
+        {
           "host": "antigravity",
           "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
         }
@@ -166,6 +190,10 @@
         {
           "host": "claude-code",
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
+        },
+        {
+          "host": "cursor",
+          "command": "/add-plugin endorlabs"
         },
         {
           "host": "antigravity",
@@ -194,6 +222,10 @@
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
         },
         {
+          "host": "cursor",
+          "command": "/add-plugin endorlabs"
+        },
+        {
           "host": "antigravity",
           "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
         }
@@ -218,6 +250,10 @@
         {
           "host": "claude-code",
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
+        },
+        {
+          "host": "cursor",
+          "command": "/add-plugin endorlabs"
         },
         {
           "host": "antigravity",
@@ -246,6 +282,10 @@
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
         },
         {
+          "host": "cursor",
+          "command": "/add-plugin endorlabs"
+        },
+        {
           "host": "antigravity",
           "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
         }
@@ -267,6 +307,10 @@
         {
           "host": "claude-code",
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
+        },
+        {
+          "host": "cursor",
+          "command": "/add-plugin endorlabs"
         },
         {
           "host": "antigravity",
@@ -293,6 +337,10 @@
         {
           "host": "claude-code",
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
+        },
+        {
+          "host": "cursor",
+          "command": "/add-plugin endorlabs"
         },
         {
           "host": "antigravity",

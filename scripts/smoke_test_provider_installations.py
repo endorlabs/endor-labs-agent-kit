@@ -5,11 +5,13 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
+
+import yaml
 
 
 CLAUDE_HOOK_EVENTS = ("PostToolUse", "PreToolUse", "UserPromptSubmit")
@@ -23,9 +25,29 @@ def canonical_agent_ids(root: Path) -> tuple[str, ...]:
     if not isinstance(agents, list):
         raise ValueError("catalog.json has no agents array")
     ids = tuple(sorted(str(agent.get("id")) for agent in agents if isinstance(agent, dict)))
-    if len(ids) != 11 or len(set(ids)) != 11:
-        raise ValueError(f"expected exactly 11 canonical agents, found {len(set(ids))}")
+    if len(ids) != 12 or len(set(ids)) != 12:
+        raise ValueError(f"expected exactly 12 canonical agents, found {len(set(ids))}")
     return ids
+
+
+def agent_ids_for_host(root: Path, host: str) -> tuple[str, ...]:
+    """Return the canonical agents that declare ``host`` as a compatible host.
+
+    Not every agent publishes to every host, so a host install check must ask
+    the Source Recipes which agents target that host rather than assume the
+    whole catalog does.
+    """
+
+    ids: list[str] = []
+    for recipe_path in sorted((root / "source" / "agents").glob("*/recipe.yaml")):
+        text = recipe_path.read_text(encoding="utf-8")
+        recipe = yaml.safe_load(text) or {}
+        hosts = recipe.get("compatible_hosts") or []
+        if host in hosts and isinstance(recipe.get("id"), str):
+            ids.append(str(recipe["id"]))
+    if not ids:
+        raise ValueError(f"no source recipe declares the {host!r} host")
+    return tuple(sorted(ids))
 
 
 def smoke_test(
@@ -82,16 +104,17 @@ def smoke_test(
         )
         if completed.returncode != 0:
             raise ValueError("Codex disposable installer failed")
+        codex_agents = agent_ids_for_host(root, "codex")
         _require_names(
             codex_home / "agents",
-            tuple(f"endor-{agent_id}-agent" for agent_id in canonical),
+            tuple(f"endor-{agent_id}-agent" for agent_id in codex_agents),
             suffix=".toml",
         )
         if not (codex_home / "agents" / "endor-agent-kit-setup-agent.toml").is_file():
             raise ValueError("Codex disposable installer is missing the setup custom agent")
         results["codex"] = {
-            "canonical_agents": len(canonical),
-            "installed_custom_agents": len(canonical) + 1,
+            "canonical_agents": len(codex_agents),
+            "installed_custom_agents": len(codex_agents) + 1,
             "plugin_skills": codex_plugin_skills,
             "status": "passed",
             "workflow_skills_installed": False,

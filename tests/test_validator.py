@@ -272,6 +272,7 @@ def test_canonical_agent_categories_are_exact():
         "cicd-posture": "Compliance",
         "configuration-automation": "Troubleshooting",
         "dependency-reviewer": "Research & Investigate",
+        "exploit-validation": "Triage",
         "findings-browser": "Research & Investigate",
         "malware-responder": "Incident Response",
         "oss-upgrade-investigator": "Research & Investigate",

@@ -637,9 +637,9 @@
         {
           "artifacts": [
             {
-              "bytes": 2508,
+              "bytes": 2484,
               "path": "claude-code/exploit-validation/README.md",
-              "sha256": "17733e70b3ea705fed1c6854a2ddf44d63e5a073b5b93af00c0c3fa14e7cf4be"
+              "sha256": "4efd9d01178940a9dff3b183771738758fc8cc2e1e04a6b8997cdbc07a6aa87a"
             },
             {
               "bytes": 4676,
@@ -657,9 +657,9 @@
               "sha256": "9a94593eaa55a41bdb5ff3e161c5204136dde1221963fcbed0de1a2956f2a45b"
             },
             {
-              "bytes": 35055,
+              "bytes": 39872,
               "path": "claude-code/exploit-validation/exploit-validation.md",
-              "sha256": "c09674f088baa6c3bda6af6262dd1b3253c8d88282ba4116d09e02d6213a623d"
+              "sha256": "6566baeb099df40bd9c5ef65cfd3bc48eba1bfc3f97bed573eedeb51aaed4eca"
             },
             {
               "bytes": 34235,
@@ -2805,6 +2805,64 @@
       "authors": [
         "Endor Labs"
       ],
+      "category": "Triage",
+      "description": "Validates an Endor AI SAST finding against a reachable test application. It\nreads the application source to derive the HTTP route and request inputs that\nreach the reported handler, each cited to a file and line; it reads the\nrequest transcript recorded by endorctl; and it reports either a recorded\nrequest pair in which the attack response differs from the control response,\nor a decision procedure a human can run to settle the finding themselves. The\nagent never sends requests itself and never declares a finding a false\npositive.\n",
+      "editions": [
+        {
+          "artifacts": [
+            {
+              "bytes": 2997,
+              "path": "codex/exploit-validation/README.md",
+              "sha256": "d2db580d7a1b1939e92544b32186bd3e8c38745f389488223ea65e898461b516"
+            },
+            {
+              "bytes": 40512,
+              "path": "codex/exploit-validation/SKILL.md",
+              "sha256": "8796a687fa326c96263216f51e7f94666f593dbb20c8f7185b63bff3b026bb63"
+            },
+            {
+              "bytes": 4676,
+              "path": "codex/exploit-validation/actions.yaml",
+              "sha256": "e9877618cc8fb72df2078fbd686b5a4cccccecce110e5b712ff929bf0d488d68"
+            },
+            {
+              "bytes": 8439,
+              "path": "codex/exploit-validation/architecture.svg",
+              "sha256": "047d8df5e585dcdd2c503daf8cc69d5a36aed94e457b5a2bd4a0d8a4b8e182a0"
+            },
+            {
+              "bytes": 1773,
+              "path": "codex/exploit-validation/endorctl-setup.md",
+              "sha256": "9a94593eaa55a41bdb5ff3e161c5204136dde1221963fcbed0de1a2956f2a45b"
+            },
+            {
+              "bytes": 34235,
+              "path": "codex/exploit-validation/runtime/summarize_endor_artifact.py",
+              "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
+            }
+          ],
+          "id": "codex-skill",
+          "name": "Codex Skill",
+          "path": "codex/exploit-validation",
+          "requires_endorctl": ">=1.7.1088"
+        }
+      ],
+      "host": "codex",
+      "id": "exploit-validation",
+      "name": "Exploit Validation",
+      "requires_endorctl": ">=1.7.1088",
+      "short_description": "Derives the route and inputs for an AI SAST finding, reads the recorded request transcript, and always returns a decision procedure.",
+      "source": {
+        "builder_recipe": "source/agents/exploit-validation/recipe.yaml",
+        "recipe_schema_version": 2
+      },
+      "version": "0.1.0"
+    },
+    {
+      "audience": "appsec",
+      "authors": [
+        "Endor Labs"
+      ],
       "category": "Research & Investigate",
       "description": "Browses, filters, and summarizes existing Endor findings without starting\nnew scans or performing remediation. It shows the applied scope and filters,\nrelevant severity and reachability context, pagination or truncation limits,\nand any evidence gaps affecting the results.\n",
       "editions": [
@@ -3963,14 +4021,14 @@
         {
           "artifacts": [
             {
-              "bytes": 3265,
+              "bytes": 3241,
               "path": "gemini/exploit-validation/README.md",
-              "sha256": "34dd66f61b2df223f645f76f761b857bc4c1c09b0b7336bb690cfb9ae3a62df1"
+              "sha256": "19d9cfcac368a30bc5736fa4ee7d6016c858e0a177bbb26c7a5a80115c94602e"
             },
             {
-              "bytes": 35724,
+              "bytes": 40541,
               "path": "gemini/exploit-validation/SKILL.md",
-              "sha256": "d825044e88ee109a2f061f9101a4eef0f34ac7ff21e05ef4538216071dcbb89b"
+              "sha256": "14a97357dc2ca43ce0362a388dfe2cda31377fd7fd8bf6ae492bf0f2a6b47734"
             },
             {
               "bytes": 4676,
@@ -3988,9 +4046,9 @@
               "sha256": "9a94593eaa55a41bdb5ff3e161c5204136dde1221963fcbed0de1a2956f2a45b"
             },
             {
-              "bytes": 36016,
+              "bytes": 40833,
               "path": "gemini/exploit-validation/exploit-validation.md",
-              "sha256": "da426576a0b7a9430e17f0c47e16dc114ac2b8c936205ef5efc8af9ddd79fa28"
+              "sha256": "b3a1a016029b23807c8b22f0e9d33fe4d22587d8e07dc2ddd6e3d7fa3681d114"
             },
             {
               "bytes": 34235,
@@ -5233,9 +5291,9 @@
         {
           "artifacts": [
             {
-              "bytes": 6532,
+              "bytes": 6511,
               "path": "portable/exploit-validation/README.md",
-              "sha256": "bf970d4992bbceb412d652754c3c9bc18b143c15d5946f80aa3b34fc5da08b6a"
+              "sha256": "0f0f64b93a986fe2874ebdc7b29d16ec72c44c5dfcf2612fc4c76f0a6f9243fc"
             },
             {
               "bytes": 5041,
@@ -5243,14 +5301,14 @@
               "sha256": "dbf6bf3e5a396fd88609b94f71552f5286ea9a1c76931add94fcce483aaa0663"
             },
             {
-              "bytes": 18607,
+              "bytes": 19114,
               "path": "portable/exploit-validation/agent.manifest.json",
-              "sha256": "a1f38680801c50b1e2aead5de10838b1acfe40a95de6a342fa09ddbce75015d0"
+              "sha256": "bba766ffa19beeea87db6ba67920db96804588e4405decc607c239eb283b60ac"
             },
             {
-              "bytes": 35512,
+              "bytes": 40329,
               "path": "portable/exploit-validation/agent.md",
-              "sha256": "e2ee98df88b16ea8d7d20564b75750a8527ea015e3609d339c6334c1283ecd34"
+              "sha256": "9b8187bde996db6bf6a7a12b6efc65108deda39b3554a006228071a012297f65"
             },
             {
               "bytes": 8439,
@@ -5263,9 +5321,9 @@
               "sha256": "9a94593eaa55a41bdb5ff3e161c5204136dde1221963fcbed0de1a2956f2a45b"
             },
             {
-              "bytes": 8413,
+              "bytes": 8920,
               "path": "portable/exploit-validation/output-contract.md",
-              "sha256": "58b7f88be72812a923e63466211e755746b1b017e464b79052d31e496c429cec"
+              "sha256": "62d23cea00927c1ba901377119bb3ef77d164c0d81a8faf29567e2b50ac95d3b"
             },
             {
               "bytes": 34235,
@@ -6099,9 +6157,9 @@
           "sha256": "3fbd0c1fb63690b0026d8b98303e8af4e5994e649e815091bef7471dbca43b82"
         },
         {
-          "bytes": 20798,
+          "bytes": 25108,
           "path": "plugins/antigravity/endor-labs-agent-kit/agents/exploit-validation.md",
-          "sha256": "2dbb2411fa9f8ff3ffab5bcd99879c91e125751f9a06edf1ef52a4bcc85280d0"
+          "sha256": "e7c66e6c86268e76bbb6fd16244b3b7a39d31d3e09630dc2182436eb8ea7693a"
         },
         {
           "bytes": 16413,
@@ -6204,9 +6262,9 @@
           "sha256": "be2dac5d76534fce634029c6b46e6cbfa9a6802152c48a24965e03359d644d10"
         },
         {
-          "bytes": 20516,
+          "bytes": 24826,
           "path": "plugins/antigravity/endor-labs-agent-kit/skills/exploit-validation/SKILL.md",
-          "sha256": "03fe4f2cb69415b45d4dac403ce16292e4aacfc780ace15dbb9532e90f3dc099"
+          "sha256": "81dceea337432b648dc7fa40d140f606ddb9a32b339f9597c455091c1c34b8f9"
         },
         {
           "bytes": 16163,
@@ -6303,9 +6361,9 @@
           "sha256": "2f99478d9ef2dd75603b56b1c3b01b1e8321270f7f38077acab90e7c3eb8f747"
         },
         {
-          "bytes": 19709,
+          "bytes": 24019,
           "path": "plugins/claude/ai-plugins/agents/exploit-validation.md",
-          "sha256": "9221944aa8e1227db80cc7a0e436cf55c4b99c74814cb6be654880efd7a3c473"
+          "sha256": "47dc60426addf78e2a4224d233e733a650e4ed1561523dbe2c716636daea491f"
         },
         {
           "bytes": 15376,
@@ -6443,9 +6501,9 @@
           "sha256": "2f99478d9ef2dd75603b56b1c3b01b1e8321270f7f38077acab90e7c3eb8f747"
         },
         {
-          "bytes": 19709,
+          "bytes": 24019,
           "path": "plugins/claude/endor-labs-agent-kit/agents/exploit-validation.md",
-          "sha256": "9221944aa8e1227db80cc7a0e436cf55c4b99c74814cb6be654880efd7a3c473"
+          "sha256": "47dc60426addf78e2a4224d233e733a650e4ed1561523dbe2c716636daea491f"
         },
         {
           "bytes": 15376,
@@ -6801,14 +6859,14 @@
           "sha256": "a82f861d4a4bde51bc6b18c9886969740d0496ac96d7039744ab55537fc7a134"
         },
         {
-          "bytes": 6467,
+          "bytes": 6560,
           "path": "plugins/codex/endor-labs-agent-kit/README.md",
-          "sha256": "a2443a84bb11b602df44e81668e922196c24d823be0853311654d0a60acdd4d6"
+          "sha256": "b74a30ea0437f66e0ac067f1471d1bc0fe20b4e6ba8a37b3a99bbb0fd1822cc6"
         },
         {
-          "bytes": 4185,
+          "bytes": 4205,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-agent-kit-setup-agent.toml",
-          "sha256": "9bf8ba6a4ed12f787f8db4481242987a90b1e92a01ca5099f7b2916c7da967d6"
+          "sha256": "aca0957f3eb3d90b358c5d8b894ac16cd6d72b152c480837357994b6af5c0e95"
         },
         {
           "bytes": 35457,
@@ -6829,6 +6887,11 @@
           "bytes": 19768,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-dependency-reviewer-agent.toml",
           "sha256": "a2ff167dc116d2b5e2aebcf27b3a6c34a1db09c7503dfb63fd1e9028ae2fd997"
+        },
+        {
+          "bytes": 25202,
+          "path": "plugins/codex/endor-labs-agent-kit/agents/endor-exploit-validation-agent.toml",
+          "sha256": "b770b66061a07ef7f00542175a3bd9ed07fd4c7675c5ec5306b6edfc5a7aede0"
         },
         {
           "bytes": 16359,
@@ -6889,6 +6952,11 @@
           "bytes": 18727,
           "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/dependency-reviewer/SKILL.md",
           "sha256": "da325b34d52150200f5a918e798365d1b58089a2ed2335513f76277458aba585"
+        },
+        {
+          "bytes": 24053,
+          "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/exploit-validation/SKILL.md",
+          "sha256": "dd9b9fedf043ec96c7c8e3fd1654bfe5241ae9e1bc1aff6a340e92ffa7424663"
         },
         {
           "bytes": 15390,
@@ -6961,9 +7029,9 @@
           "sha256": "3042c1902fac9e00c7e0d64439138cc0c309efbc7af3a03b1483edaefbe85eb9"
         },
         {
-          "bytes": 10678,
+          "bytes": 10737,
           "path": "plugins/codex/endor-labs-agent-kit/skills/endor-agent-kit-setup/SKILL.md",
-          "sha256": "d608ec03eafdd763548399ed13fe3036e4a700c40c8950eee9083275810a765e"
+          "sha256": "0bad540eae39f67af2d97dbb060e275178f167540d9a215b64a32556321b901a"
         },
         {
           "bytes": 419,
@@ -6989,6 +7057,7 @@
         "cicd-posture",
         "configuration-automation",
         "dependency-reviewer",
+        "exploit-validation",
         "findings-browser",
         "malware-responder",
         "oss-upgrade-investigator",
@@ -7015,9 +7084,9 @@
           "sha256": "acb734e8428cbf424397f17e0ada248bd5a23a89b8ddd7428763ccfdac932ae0"
         },
         {
-          "bytes": 9713,
+          "bytes": 9809,
           "path": "agents/endor-agent-kit-setup-agent.md",
-          "sha256": "813e1f311ddb033b44911e62547de5fa69f4da782d5ce45eb73534502a2c7cd0"
+          "sha256": "2f66dd040cecffcfcee6851369ad0a93a2cd6ff7593ffa6493ac4f95dab6e545"
         },
         {
           "bytes": 35493,
@@ -7038,6 +7107,11 @@
           "bytes": 19594,
           "path": "agents/endor-dependency-reviewer-agent.md",
           "sha256": "301dc5a46decde5a57358b77898ae4650938d1ce1470dc4ad9ab46a633b5fe3b"
+        },
+        {
+          "bytes": 24820,
+          "path": "agents/endor-exploit-validation-agent.md",
+          "sha256": "1668f87f25b131db540894dc8f486e4388a31e6358554a5e68508a5b21420ed4"
         },
         {
           "bytes": 16151,
@@ -7155,9 +7229,24 @@
           "sha256": "1b73a837c210eb139a9a12695d538849858517eb1a11487945c9c4a5ea7547f7"
         },
         {
-          "bytes": 9220,
+          "bytes": 9273,
           "path": "skills/endor-agent-kit-setup/SKILL.md",
-          "sha256": "9715bc874747442e3c6422b34d0bd6706b6c8bbf9d9457480faf59a88d45dea6"
+          "sha256": "2bc18d809419998f2b9a0b16b9e9483dedc05715dfb48319dca223d3412ffaa2"
+        },
+        {
+          "bytes": 24502,
+          "path": "skills/exploit-validation/SKILL.md",
+          "sha256": "56c9100935b8668db58ded76a7110fd447f959a3cca73dd0279d7e09573639db"
+        },
+        {
+          "bytes": 4676,
+          "path": "skills/exploit-validation/actions.yaml",
+          "sha256": "e9877618cc8fb72df2078fbd686b5a4cccccecce110e5b712ff929bf0d488d68"
+        },
+        {
+          "bytes": 8439,
+          "path": "skills/exploit-validation/architecture.svg",
+          "sha256": "047d8df5e585dcdd2c503daf8cc69d5a36aed94e457b5a2bd4a0d8a4b8e182a0"
         },
         {
           "bytes": 15837,
@@ -7238,6 +7327,7 @@
         "cicd-posture",
         "configuration-automation",
         "dependency-reviewer",
+        "exploit-validation",
         "findings-browser",
         "malware-responder",
         "oss-upgrade-investigator",
@@ -7254,19 +7344,19 @@
     {
       "artifacts": [
         {
-          "bytes": 7857,
+          "bytes": 8467,
           "path": "cursor-sdk/README.md",
-          "sha256": "4b8340c308ea8db98f196cb9f8e24e0025385ff6ee98a291729e9b4475bd8cc8"
+          "sha256": "e12a31ee98a8ac684f03ce582c0fa585be480baeca84ac4ca75e6d501f533410"
         },
         {
-          "bytes": 9376,
+          "bytes": 10287,
           "path": "cursor-sdk/agent_definitions.json",
-          "sha256": "145239573c68d952c1aae3ae5f86f218c98aa9f5186fce49e75d8e910847b440"
+          "sha256": "1953254c4ee6a37a24e97398531f5a21596ab114790ef0cd742b6c3113ffc057"
         },
         {
-          "bytes": 9009,
+          "bytes": 9078,
           "path": "cursor-sdk/agents/endor-agent-kit-setup-agent.md",
-          "sha256": "20e8cf74125072d0edf5ba4e2f30bf37d669233fcef3ad7289ecd8cc4bc6b2cc"
+          "sha256": "727ed05116fa047238f403b4707c6820543c53d7433f5265245f01e7499624f9"
         },
         {
           "bytes": 6563,
@@ -7312,6 +7402,21 @@
           "bytes": 18944,
           "path": "cursor-sdk/agents/endor-dependency-reviewer-agent.md",
           "sha256": "1a275c9e8ff7293cc959ff6853838ad263fde4469d43f2c547884baae269185b"
+        },
+        {
+          "bytes": 4676,
+          "path": "cursor-sdk/agents/endor-exploit-validation-agent.actions.yaml",
+          "sha256": "e9877618cc8fb72df2078fbd686b5a4cccccecce110e5b712ff929bf0d488d68"
+        },
+        {
+          "bytes": 8439,
+          "path": "cursor-sdk/agents/endor-exploit-validation-agent.architecture.svg",
+          "sha256": "047d8df5e585dcdd2c503daf8cc69d5a36aed94e457b5a2bd4a0d8a4b8e182a0"
+        },
+        {
+          "bytes": 23944,
+          "path": "cursor-sdk/agents/endor-exploit-validation-agent.md",
+          "sha256": "5f7dca60f125c7c37a61382aa8eb655e453a386b23d5d9c6d5353a136c615d42"
         },
         {
           "bytes": 8272,
@@ -7407,6 +7512,7 @@
         "cicd-posture",
         "configuration-automation",
         "dependency-reviewer",
+        "exploit-validation",
         "findings-browser",
         "malware-responder",
         "oss-upgrade-investigator",
@@ -7452,9 +7558,9 @@
           "sha256": "a8a9b43ace88e721bbc5e2ff77e4461426f9ceaa9c90c2f7cd55c23f6f37d1b2"
         },
         {
-          "bytes": 20248,
+          "bytes": 24558,
           "path": "plugins/gemini/endor-labs-agent-kit/agents/exploit-validation.md",
-          "sha256": "5d2dec19dc08afd42d854c5e47a4b45617e79b3100fb97055df179189b057aba"
+          "sha256": "8c1e3e4f1d9a35b3c472b6e9b9a5e435a3e10772245a1711c17dcae952812cc4"
         },
         {
           "bytes": 15863,
@@ -7557,9 +7663,9 @@
           "sha256": "1fa7272a09c2cab462a7bceae9527aa07885207c12abdc1a2a14ee6acd4638ba"
         },
         {
-          "bytes": 19956,
+          "bytes": 24266,
           "path": "plugins/gemini/endor-labs-agent-kit/skills/exploit-validation/SKILL.md",
-          "sha256": "5d0791bbc5bf555617cc65112ded2f978cbd59b8a2f084a1cb2ed0e6820b2b9b"
+          "sha256": "b5c83240f0ad6ac6818a54dc5f27ff1623a2d0ee48c7a996c8ad476080888199"
         },
         {
           "bytes": 15603,

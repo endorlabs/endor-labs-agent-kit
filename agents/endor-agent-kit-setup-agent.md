@@ -18,6 +18,7 @@ Generated for the Endor Labs Agent Kit Cursor plugin agent package.
 - `CI/CD And Supply Chain Posture` -> agent `endor-cicd-posture-agent` and skill `cicd-posture`
 - `Configuration Automation` -> agent `endor-configuration-automation-agent` and skill `configuration-automation`
 - `Dependency Reviewer` -> agent `endor-dependency-reviewer-agent` and skill `dependency-reviewer`
+- `Exploit Validation` -> agent `endor-exploit-validation-agent` and skill `exploit-validation`
 - `Findings Browser` -> agent `endor-findings-browser-agent` and skill `findings-browser`
 - `Malware Responder` -> agent `endor-malware-responder-agent` and skill `malware-responder`
 - `OSS Upgrade Investigator` -> agent `endor-oss-upgrade-investigator-agent` and skill `oss-upgrade-investigator`
