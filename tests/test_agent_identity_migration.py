@@ -19,7 +19,7 @@ EXPECTED_IDENTITIES = {
             "repository-dependency-reviewer",
         ),
     ),
-    "exploit-validation": ("Exploit Validation", ()),
+    "continuous-pentesting": ("Continuous Pentesting", ()),
     "findings-browser": ("Findings Browser", ()),
     "malware-responder": ("Malware Responder", ("malware-response",)),
     "oss-upgrade-investigator": ("OSS Upgrade Investigator", ("upgrade-impact-analysis",)),

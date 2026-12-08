@@ -1,6 +1,6 @@
 """A non-mutating recipe may declare a mutating action only behind an adapter.
 
-``exploit-validation`` is the first recipe of that shape: ``read_only`` with no
+``continuous-pentesting`` is the first recipe of that shape: ``read_only`` with no
 write capability, but carrying one action whose side effect is a request sent
 at a target. Before these rules, nothing stopped such a recipe from declaring
 that action ``availability: available`` with ``confirmation_required: false`` --
@@ -18,7 +18,7 @@ from conftest import repo_root
 from endor_agent_kit.guardrails import check_catalog_guardrails
 from endor_agent_kit.validator import validate_recipe_file
 
-AGENT_ID = "exploit-validation"
+AGENT_ID = "continuous-pentesting"
 SENDER_ACTION = "run-target-validation"
 
 

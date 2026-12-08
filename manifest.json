@@ -374,6 +374,64 @@
       "version": "0.1.0"
     },
     {
+      "audience": "appsec",
+      "authors": [
+        "Endor Labs"
+      ],
+      "category": "Triage",
+      "description": "Validates an Endor AI SAST finding against a reachable test application. It\nreads the application source to derive the HTTP route and request inputs that\nreach the reported handler, each cited to a file and line; it reads the\nrequest transcript recorded by endorctl; and it reports either a recorded\nrequest pair in which the attack response differs from the control response,\nor a decision procedure a human can run to settle the finding themselves. The\nagent never sends requests itself and never declares a finding a false\npositive.\n",
+      "editions": [
+        {
+          "artifacts": [
+            {
+              "bytes": 2508,
+              "path": "claude-code/continuous-pentesting/README.md",
+              "sha256": "a9a081b49fcb066e7cfb8791955734b408e9a5573a5011881e52c16a56a59b81"
+            },
+            {
+              "bytes": 5149,
+              "path": "claude-code/continuous-pentesting/actions.yaml",
+              "sha256": "26fda8850978495275768276bbc5d2f8062f67e2e13b03763392d6afed53512d"
+            },
+            {
+              "bytes": 8442,
+              "path": "claude-code/continuous-pentesting/architecture.svg",
+              "sha256": "90824756af00e7465980679421fa4d9b78108182b6b293c9b2507483df1adfec"
+            },
+            {
+              "bytes": 44202,
+              "path": "claude-code/continuous-pentesting/continuous-pentesting.md",
+              "sha256": "af29ed8d9905d564143b9b8751c9572a14b0360f2f9d0ecf10d359fc36afafc4"
+            },
+            {
+              "bytes": 1782,
+              "path": "claude-code/continuous-pentesting/endorctl-setup.md",
+              "sha256": "c73955c189130b82e1215fdae97d4abe64dd65f7a6310e069d3d6b9b16071ea8"
+            },
+            {
+              "bytes": 34235,
+              "path": "claude-code/continuous-pentesting/runtime/summarize_endor_artifact.py",
+              "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
+            }
+          ],
+          "id": "enterprise-edition",
+          "name": "Enterprise Edition",
+          "path": "claude-code/continuous-pentesting",
+          "requires_endorctl": ">=1.7.1088"
+        }
+      ],
+      "host": "claude-code",
+      "id": "continuous-pentesting",
+      "name": "Continuous Pentesting",
+      "requires_endorctl": ">=1.7.1088",
+      "short_description": "Derives the route and inputs for an AI SAST finding, reads the recorded request transcript, and always returns a decision procedure.",
+      "source": {
+        "builder_recipe": "source/agents/continuous-pentesting/recipe.yaml",
+        "recipe_schema_version": 2
+      },
+      "version": "0.1.0"
+    },
+    {
       "audience": "developer",
       "authors": [
         "Endor Labs"
@@ -625,64 +683,6 @@
         "recipe_schema_version": 1
       },
       "version": "1.0.0"
-    },
-    {
-      "audience": "appsec",
-      "authors": [
-        "Endor Labs"
-      ],
-      "category": "Triage",
-      "description": "Validates an Endor AI SAST finding against a reachable test application. It\nreads the application source to derive the HTTP route and request inputs that\nreach the reported handler, each cited to a file and line; it reads the\nrequest transcript recorded by endorctl; and it reports either a recorded\nrequest pair in which the attack response differs from the control response,\nor a decision procedure a human can run to settle the finding themselves. The\nagent never sends requests itself and never declares a finding a false\npositive.\n",
-      "editions": [
-        {
-          "artifacts": [
-            {
-              "bytes": 2484,
-              "path": "claude-code/exploit-validation/README.md",
-              "sha256": "4efd9d01178940a9dff3b183771738758fc8cc2e1e04a6b8997cdbc07a6aa87a"
-            },
-            {
-              "bytes": 4676,
-              "path": "claude-code/exploit-validation/actions.yaml",
-              "sha256": "e9877618cc8fb72df2078fbd686b5a4cccccecce110e5b712ff929bf0d488d68"
-            },
-            {
-              "bytes": 8439,
-              "path": "claude-code/exploit-validation/architecture.svg",
-              "sha256": "047d8df5e585dcdd2c503daf8cc69d5a36aed94e457b5a2bd4a0d8a4b8e182a0"
-            },
-            {
-              "bytes": 1773,
-              "path": "claude-code/exploit-validation/endorctl-setup.md",
-              "sha256": "9a94593eaa55a41bdb5ff3e161c5204136dde1221963fcbed0de1a2956f2a45b"
-            },
-            {
-              "bytes": 39842,
-              "path": "claude-code/exploit-validation/exploit-validation.md",
-              "sha256": "154f066e39f35f9308857f5ba1cd21b7e5bcc0162731f29522b2b1d7c93b1c67"
-            },
-            {
-              "bytes": 34235,
-              "path": "claude-code/exploit-validation/runtime/summarize_endor_artifact.py",
-              "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
-            }
-          ],
-          "id": "enterprise-edition",
-          "name": "Enterprise Edition",
-          "path": "claude-code/exploit-validation",
-          "requires_endorctl": ">=1.7.1088"
-        }
-      ],
-      "host": "claude-code",
-      "id": "exploit-validation",
-      "name": "Exploit Validation",
-      "requires_endorctl": ">=1.7.1088",
-      "short_description": "Derives the route and inputs for an AI SAST finding, reads the recorded request transcript, and always returns a decision procedure.",
-      "source": {
-        "builder_recipe": "source/agents/exploit-validation/recipe.yaml",
-        "recipe_schema_version": 2
-      },
-      "version": "0.1.0"
     },
     {
       "audience": "appsec",
@@ -2695,6 +2695,64 @@
       "version": "0.1.0"
     },
     {
+      "audience": "appsec",
+      "authors": [
+        "Endor Labs"
+      ],
+      "category": "Triage",
+      "description": "Validates an Endor AI SAST finding against a reachable test application. It\nreads the application source to derive the HTTP route and request inputs that\nreach the reported handler, each cited to a file and line; it reads the\nrequest transcript recorded by endorctl; and it reports either a recorded\nrequest pair in which the attack response differs from the control response,\nor a decision procedure a human can run to settle the finding themselves. The\nagent never sends requests itself and never declares a finding a false\npositive.\n",
+      "editions": [
+        {
+          "artifacts": [
+            {
+              "bytes": 3021,
+              "path": "codex/continuous-pentesting/README.md",
+              "sha256": "1b6fbbe9d68ffb320e8e3e29bfb30d9e656f7c7d5a1f0e00531a4e3b1138cdcc"
+            },
+            {
+              "bytes": 44842,
+              "path": "codex/continuous-pentesting/SKILL.md",
+              "sha256": "3fbb38cb42385c3f4aade33cc66d761b587f3901da7428a306d39a023a742746"
+            },
+            {
+              "bytes": 5149,
+              "path": "codex/continuous-pentesting/actions.yaml",
+              "sha256": "26fda8850978495275768276bbc5d2f8062f67e2e13b03763392d6afed53512d"
+            },
+            {
+              "bytes": 8442,
+              "path": "codex/continuous-pentesting/architecture.svg",
+              "sha256": "90824756af00e7465980679421fa4d9b78108182b6b293c9b2507483df1adfec"
+            },
+            {
+              "bytes": 1782,
+              "path": "codex/continuous-pentesting/endorctl-setup.md",
+              "sha256": "c73955c189130b82e1215fdae97d4abe64dd65f7a6310e069d3d6b9b16071ea8"
+            },
+            {
+              "bytes": 34235,
+              "path": "codex/continuous-pentesting/runtime/summarize_endor_artifact.py",
+              "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
+            }
+          ],
+          "id": "codex-skill",
+          "name": "Codex Skill",
+          "path": "codex/continuous-pentesting",
+          "requires_endorctl": ">=1.7.1088"
+        }
+      ],
+      "host": "codex",
+      "id": "continuous-pentesting",
+      "name": "Continuous Pentesting",
+      "requires_endorctl": ">=1.7.1088",
+      "short_description": "Derives the route and inputs for an AI SAST finding, reads the recorded request transcript, and always returns a decision procedure.",
+      "source": {
+        "builder_recipe": "source/agents/continuous-pentesting/recipe.yaml",
+        "recipe_schema_version": 2
+      },
+      "version": "0.1.0"
+    },
+    {
       "audience": "developer",
       "authors": [
         "Endor Labs"
@@ -2799,64 +2857,6 @@
         "recipe_schema_version": 1
       },
       "version": "1.0.0"
-    },
-    {
-      "audience": "appsec",
-      "authors": [
-        "Endor Labs"
-      ],
-      "category": "Triage",
-      "description": "Validates an Endor AI SAST finding against a reachable test application. It\nreads the application source to derive the HTTP route and request inputs that\nreach the reported handler, each cited to a file and line; it reads the\nrequest transcript recorded by endorctl; and it reports either a recorded\nrequest pair in which the attack response differs from the control response,\nor a decision procedure a human can run to settle the finding themselves. The\nagent never sends requests itself and never declares a finding a false\npositive.\n",
-      "editions": [
-        {
-          "artifacts": [
-            {
-              "bytes": 2997,
-              "path": "codex/exploit-validation/README.md",
-              "sha256": "d2db580d7a1b1939e92544b32186bd3e8c38745f389488223ea65e898461b516"
-            },
-            {
-              "bytes": 40482,
-              "path": "codex/exploit-validation/SKILL.md",
-              "sha256": "82721a147b33e3716fc3e2165f55049e8c8dc33c4f47e3c614b06afef98dd7db"
-            },
-            {
-              "bytes": 4676,
-              "path": "codex/exploit-validation/actions.yaml",
-              "sha256": "e9877618cc8fb72df2078fbd686b5a4cccccecce110e5b712ff929bf0d488d68"
-            },
-            {
-              "bytes": 8439,
-              "path": "codex/exploit-validation/architecture.svg",
-              "sha256": "047d8df5e585dcdd2c503daf8cc69d5a36aed94e457b5a2bd4a0d8a4b8e182a0"
-            },
-            {
-              "bytes": 1773,
-              "path": "codex/exploit-validation/endorctl-setup.md",
-              "sha256": "9a94593eaa55a41bdb5ff3e161c5204136dde1221963fcbed0de1a2956f2a45b"
-            },
-            {
-              "bytes": 34235,
-              "path": "codex/exploit-validation/runtime/summarize_endor_artifact.py",
-              "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
-            }
-          ],
-          "id": "codex-skill",
-          "name": "Codex Skill",
-          "path": "codex/exploit-validation",
-          "requires_endorctl": ">=1.7.1088"
-        }
-      ],
-      "host": "codex",
-      "id": "exploit-validation",
-      "name": "Exploit Validation",
-      "requires_endorctl": ">=1.7.1088",
-      "short_description": "Derives the route and inputs for an AI SAST finding, reads the recorded request transcript, and always returns a decision procedure.",
-      "source": {
-        "builder_recipe": "source/agents/exploit-validation/recipe.yaml",
-        "recipe_schema_version": 2
-      },
-      "version": "0.1.0"
     },
     {
       "audience": "appsec",
@@ -3900,6 +3900,69 @@
       "version": "0.1.0"
     },
     {
+      "audience": "appsec",
+      "authors": [
+        "Endor Labs"
+      ],
+      "category": "Triage",
+      "description": "Validates an Endor AI SAST finding against a reachable test application. It\nreads the application source to derive the HTTP route and request inputs that\nreach the reported handler, each cited to a file and line; it reads the\nrequest transcript recorded by endorctl; and it reports either a recorded\nrequest pair in which the attack response differs from the control response,\nor a decision procedure a human can run to settle the finding themselves. The\nagent never sends requests itself and never declares a finding a false\npositive.\n",
+      "editions": [
+        {
+          "artifacts": [
+            {
+              "bytes": 3259,
+              "path": "gemini/continuous-pentesting/README.md",
+              "sha256": "2327896bf0b735a820d5152a3a0a3f2781231125c5a700698555fee7904af34c"
+            },
+            {
+              "bytes": 44871,
+              "path": "gemini/continuous-pentesting/SKILL.md",
+              "sha256": "b4ae348f39eb6727e689f55e6ea062c53f33f21effd1f88006e51fbfbae33def"
+            },
+            {
+              "bytes": 5149,
+              "path": "gemini/continuous-pentesting/actions.yaml",
+              "sha256": "26fda8850978495275768276bbc5d2f8062f67e2e13b03763392d6afed53512d"
+            },
+            {
+              "bytes": 8442,
+              "path": "gemini/continuous-pentesting/architecture.svg",
+              "sha256": "90824756af00e7465980679421fa4d9b78108182b6b293c9b2507483df1adfec"
+            },
+            {
+              "bytes": 45166,
+              "path": "gemini/continuous-pentesting/continuous-pentesting.md",
+              "sha256": "ad57d7096f61b093ecb82305bf72714fe08e70460aedf8330732137346ad6168"
+            },
+            {
+              "bytes": 1782,
+              "path": "gemini/continuous-pentesting/endorctl-setup.md",
+              "sha256": "c73955c189130b82e1215fdae97d4abe64dd65f7a6310e069d3d6b9b16071ea8"
+            },
+            {
+              "bytes": 34235,
+              "path": "gemini/continuous-pentesting/runtime/summarize_endor_artifact.py",
+              "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
+            }
+          ],
+          "id": "gemini-cli",
+          "name": "Gemini CLI Skill And Subagent",
+          "path": "gemini/continuous-pentesting",
+          "requires_endorctl": ">=1.7.1088"
+        }
+      ],
+      "host": "gemini",
+      "id": "continuous-pentesting",
+      "name": "Continuous Pentesting",
+      "requires_endorctl": ">=1.7.1088",
+      "short_description": "Derives the route and inputs for an AI SAST finding, reads the recorded request transcript, and always returns a decision procedure.",
+      "source": {
+        "builder_recipe": "source/agents/continuous-pentesting/recipe.yaml",
+        "recipe_schema_version": 2
+      },
+      "version": "0.1.0"
+    },
+    {
       "audience": "developer",
       "authors": [
         "Endor Labs"
@@ -4009,69 +4072,6 @@
         "recipe_schema_version": 1
       },
       "version": "1.0.0"
-    },
-    {
-      "audience": "appsec",
-      "authors": [
-        "Endor Labs"
-      ],
-      "category": "Triage",
-      "description": "Validates an Endor AI SAST finding against a reachable test application. It\nreads the application source to derive the HTTP route and request inputs that\nreach the reported handler, each cited to a file and line; it reads the\nrequest transcript recorded by endorctl; and it reports either a recorded\nrequest pair in which the attack response differs from the control response,\nor a decision procedure a human can run to settle the finding themselves. The\nagent never sends requests itself and never declares a finding a false\npositive.\n",
-      "editions": [
-        {
-          "artifacts": [
-            {
-              "bytes": 3241,
-              "path": "gemini/exploit-validation/README.md",
-              "sha256": "19d9cfcac368a30bc5736fa4ee7d6016c858e0a177bbb26c7a5a80115c94602e"
-            },
-            {
-              "bytes": 40511,
-              "path": "gemini/exploit-validation/SKILL.md",
-              "sha256": "918e0f3d0f22f89d7f6cfa534a748dffbc78a1ba2aa3f29e2479e6dda792d10d"
-            },
-            {
-              "bytes": 4676,
-              "path": "gemini/exploit-validation/actions.yaml",
-              "sha256": "e9877618cc8fb72df2078fbd686b5a4cccccecce110e5b712ff929bf0d488d68"
-            },
-            {
-              "bytes": 8439,
-              "path": "gemini/exploit-validation/architecture.svg",
-              "sha256": "047d8df5e585dcdd2c503daf8cc69d5a36aed94e457b5a2bd4a0d8a4b8e182a0"
-            },
-            {
-              "bytes": 1773,
-              "path": "gemini/exploit-validation/endorctl-setup.md",
-              "sha256": "9a94593eaa55a41bdb5ff3e161c5204136dde1221963fcbed0de1a2956f2a45b"
-            },
-            {
-              "bytes": 40803,
-              "path": "gemini/exploit-validation/exploit-validation.md",
-              "sha256": "27acff74fc3e66417b2138728ed288eee7847e40acbe9034a8f721fdd5ee0abb"
-            },
-            {
-              "bytes": 34235,
-              "path": "gemini/exploit-validation/runtime/summarize_endor_artifact.py",
-              "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
-            }
-          ],
-          "id": "gemini-cli",
-          "name": "Gemini CLI Skill And Subagent",
-          "path": "gemini/exploit-validation",
-          "requires_endorctl": ">=1.7.1088"
-        }
-      ],
-      "host": "gemini",
-      "id": "exploit-validation",
-      "name": "Exploit Validation",
-      "requires_endorctl": ">=1.7.1088",
-      "short_description": "Derives the route and inputs for an AI SAST finding, reads the recorded request transcript, and always returns a decision procedure.",
-      "source": {
-        "builder_recipe": "source/agents/exploit-validation/recipe.yaml",
-        "recipe_schema_version": 2
-      },
-      "version": "0.1.0"
     },
     {
       "audience": "appsec",
@@ -5165,6 +5165,74 @@
       "version": "0.1.0"
     },
     {
+      "audience": "appsec",
+      "authors": [
+        "Endor Labs"
+      ],
+      "category": "Triage",
+      "description": "Validates an Endor AI SAST finding against a reachable test application. It\nreads the application source to derive the HTTP route and request inputs that\nreach the reported handler, each cited to a file and line; it reads the\nrequest transcript recorded by endorctl; and it reports either a recorded\nrequest pair in which the attack response differs from the control response,\nor a decision procedure a human can run to settle the finding themselves. The\nagent never sends requests itself and never declares a finding a false\npositive.\n",
+      "editions": [
+        {
+          "artifacts": [
+            {
+              "bytes": 6532,
+              "path": "portable/continuous-pentesting/README.md",
+              "sha256": "890db35116483306c3b772fc0d32bfd2268bfa7d0e9906f4d7f30eede2b1e167"
+            },
+            {
+              "bytes": 5538,
+              "path": "portable/continuous-pentesting/actions.yaml",
+              "sha256": "224ba2f797c190278ffb1328eff42cfbe2659808738f1b9ebc5f2af0ab419e34"
+            },
+            {
+              "bytes": 19110,
+              "path": "portable/continuous-pentesting/agent.manifest.json",
+              "sha256": "755e73a42ab21cd4b668132667ddd11bd3b34681984ca0033498f7769be86588"
+            },
+            {
+              "bytes": 44677,
+              "path": "portable/continuous-pentesting/agent.md",
+              "sha256": "9277c282dd84531578f6db8fcfed6a3f106c1130102b29119236d81ae121b48f"
+            },
+            {
+              "bytes": 8442,
+              "path": "portable/continuous-pentesting/architecture.svg",
+              "sha256": "90824756af00e7465980679421fa4d9b78108182b6b293c9b2507483df1adfec"
+            },
+            {
+              "bytes": 1782,
+              "path": "portable/continuous-pentesting/endorctl-setup.md",
+              "sha256": "c73955c189130b82e1215fdae97d4abe64dd65f7a6310e069d3d6b9b16071ea8"
+            },
+            {
+              "bytes": 8918,
+              "path": "portable/continuous-pentesting/output-contract.md",
+              "sha256": "3500064cd84430a9595255735abdfc899bc7749d75bea48bfa807f2802ca4174"
+            },
+            {
+              "bytes": 34235,
+              "path": "portable/continuous-pentesting/runtime/summarize_endor_artifact.py",
+              "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
+            }
+          ],
+          "id": "portable-agent",
+          "name": "Portable Agent Bundle",
+          "path": "portable/continuous-pentesting",
+          "requires_endorctl": ">=1.7.1088"
+        }
+      ],
+      "host": "portable",
+      "id": "continuous-pentesting",
+      "name": "Continuous Pentesting",
+      "requires_endorctl": ">=1.7.1088",
+      "short_description": "Derives the route and inputs for an AI SAST finding, reads the recorded request transcript, and always returns a decision procedure.",
+      "source": {
+        "builder_recipe": "source/agents/continuous-pentesting/recipe.yaml",
+        "recipe_schema_version": 2
+      },
+      "version": "0.1.0"
+    },
+    {
       "audience": "developer",
       "authors": [
         "Endor Labs"
@@ -5279,74 +5347,6 @@
         "recipe_schema_version": 1
       },
       "version": "1.0.0"
-    },
-    {
-      "audience": "appsec",
-      "authors": [
-        "Endor Labs"
-      ],
-      "category": "Triage",
-      "description": "Validates an Endor AI SAST finding against a reachable test application. It\nreads the application source to derive the HTTP route and request inputs that\nreach the reported handler, each cited to a file and line; it reads the\nrequest transcript recorded by endorctl; and it reports either a recorded\nrequest pair in which the attack response differs from the control response,\nor a decision procedure a human can run to settle the finding themselves. The\nagent never sends requests itself and never declares a finding a false\npositive.\n",
-      "editions": [
-        {
-          "artifacts": [
-            {
-              "bytes": 6511,
-              "path": "portable/exploit-validation/README.md",
-              "sha256": "0f0f64b93a986fe2874ebdc7b29d16ec72c44c5dfcf2612fc4c76f0a6f9243fc"
-            },
-            {
-              "bytes": 5041,
-              "path": "portable/exploit-validation/actions.yaml",
-              "sha256": "dbf6bf3e5a396fd88609b94f71552f5286ea9a1c76931add94fcce483aaa0663"
-            },
-            {
-              "bytes": 19114,
-              "path": "portable/exploit-validation/agent.manifest.json",
-              "sha256": "bba766ffa19beeea87db6ba67920db96804588e4405decc607c239eb283b60ac"
-            },
-            {
-              "bytes": 40299,
-              "path": "portable/exploit-validation/agent.md",
-              "sha256": "c2d4719307fc91aca846b242f292ce7ef038515b2be59281022f317e709925bf"
-            },
-            {
-              "bytes": 8439,
-              "path": "portable/exploit-validation/architecture.svg",
-              "sha256": "047d8df5e585dcdd2c503daf8cc69d5a36aed94e457b5a2bd4a0d8a4b8e182a0"
-            },
-            {
-              "bytes": 1773,
-              "path": "portable/exploit-validation/endorctl-setup.md",
-              "sha256": "9a94593eaa55a41bdb5ff3e161c5204136dde1221963fcbed0de1a2956f2a45b"
-            },
-            {
-              "bytes": 8920,
-              "path": "portable/exploit-validation/output-contract.md",
-              "sha256": "62d23cea00927c1ba901377119bb3ef77d164c0d81a8faf29567e2b50ac95d3b"
-            },
-            {
-              "bytes": 34235,
-              "path": "portable/exploit-validation/runtime/summarize_endor_artifact.py",
-              "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
-            }
-          ],
-          "id": "portable-agent",
-          "name": "Portable Agent Bundle",
-          "path": "portable/exploit-validation",
-          "requires_endorctl": ">=1.7.1088"
-        }
-      ],
-      "host": "portable",
-      "id": "exploit-validation",
-      "name": "Exploit Validation",
-      "requires_endorctl": ">=1.7.1088",
-      "short_description": "Derives the route and inputs for an AI SAST finding, reads the recorded request transcript, and always returns a decision procedure.",
-      "source": {
-        "builder_recipe": "source/agents/exploit-validation/recipe.yaml",
-        "recipe_schema_version": 2
-      },
-      "version": "0.1.0"
     },
     {
       "audience": "appsec",
@@ -6132,9 +6132,9 @@
     {
       "artifacts": [
         {
-          "bytes": 6191,
+          "bytes": 6200,
           "path": "plugins/antigravity/endor-labs-agent-kit/README.md",
-          "sha256": "a4bd5b4829f21013725e59c0a7f1bc2250661ec4b3de978650d01e7183dc5c8e"
+          "sha256": "ccb28b9e6565f6a89e936b103ce15f6510ffb44f7c83b616aa4cd86436f41e6e"
         },
         {
           "bytes": 35852,
@@ -6152,14 +6152,14 @@
           "sha256": "299ab42f5025bbfb4d7294b901a835add6f817f1e0d392a7f1e167c936c3dd47"
         },
         {
+          "bytes": 28959,
+          "path": "plugins/antigravity/endor-labs-agent-kit/agents/continuous-pentesting.md",
+          "sha256": "bb32a12e2250cf6faaf8fd7f46f5831d4fab234c4420145e73a15dd07b19512a"
+        },
+        {
           "bytes": 19880,
           "path": "plugins/antigravity/endor-labs-agent-kit/agents/dependency-reviewer.md",
           "sha256": "3fbd0c1fb63690b0026d8b98303e8af4e5994e649e815091bef7471dbca43b82"
-        },
-        {
-          "bytes": 25078,
-          "path": "plugins/antigravity/endor-labs-agent-kit/agents/exploit-validation.md",
-          "sha256": "92045c4b44b680c21f985957ff68effac4cc4e63da37d4a957deaad8846c809b"
         },
         {
           "bytes": 16413,
@@ -6252,19 +6252,19 @@
           "sha256": "8f2488f3255528732a37a7628887043dacc3e18368f1c37b7023b9a24c117869"
         },
         {
+          "bytes": 28674,
+          "path": "plugins/antigravity/endor-labs-agent-kit/skills/continuous-pentesting/SKILL.md",
+          "sha256": "fa55457870492f76b5d58b9729d5c63a1695a3e13d8a3eda3c80f2aa16d9bdf4"
+        },
+        {
           "bytes": 19597,
           "path": "plugins/antigravity/endor-labs-agent-kit/skills/dependency-reviewer/SKILL.md",
           "sha256": "9cf96e0e45a68b1d28bc3e15e3bd68e8931a06b51379ecb0e0ec85372bc56014"
         },
         {
-          "bytes": 10070,
+          "bytes": 10079,
           "path": "plugins/antigravity/endor-labs-agent-kit/skills/endor-agent-kit-setup/SKILL.md",
-          "sha256": "be2dac5d76534fce634029c6b46e6cbfa9a6802152c48a24965e03359d644d10"
-        },
-        {
-          "bytes": 24796,
-          "path": "plugins/antigravity/endor-labs-agent-kit/skills/exploit-validation/SKILL.md",
-          "sha256": "80b53df90bd2d1ef2db072eb7026ab39925f1281f6315a1984f9cca7b045400d"
+          "sha256": "ea7f08de8e2272c66a7e7de2919b7b2b0f7705853fe30ad855fb3a30741a48e1"
         },
         {
           "bytes": 16163,
@@ -6314,8 +6314,8 @@
         "ai-sast-remediation",
         "cicd-posture",
         "configuration-automation",
+        "continuous-pentesting",
         "dependency-reviewer",
-        "exploit-validation",
         "findings-browser",
         "malware-responder",
         "oss-upgrade-investigator",
@@ -6336,9 +6336,9 @@
           "sha256": "2c2e03f16976d253a1ff34e35cd98dc6f4fe13987e5453fed3721c28732dbf96"
         },
         {
-          "bytes": 6295,
+          "bytes": 6301,
           "path": "plugins/claude/ai-plugins/README.md",
-          "sha256": "0fbc60d8cdc5f7c15360839ebc7b422db1f58f4eb3876f8126106d51adcd4da5"
+          "sha256": "24a25949fbe24ad34cc67232b8151f650c3d2d24b5a8eb515e7d3a80bbe97a33"
         },
         {
           "bytes": 34585,
@@ -6356,14 +6356,14 @@
           "sha256": "6f878177eea2cf4b07e28c4ed62773fe7607c81a1da2b06e6e87dc247eb7fba9"
         },
         {
+          "bytes": 27870,
+          "path": "plugins/claude/ai-plugins/agents/continuous-pentesting.md",
+          "sha256": "208e1418f5f26d4e921bd4378d3e3551f4e9465f30cf0b8c0a77da76ba19cd78"
+        },
+        {
           "bytes": 18699,
           "path": "plugins/claude/ai-plugins/agents/dependency-reviewer.md",
           "sha256": "2f99478d9ef2dd75603b56b1c3b01b1e8321270f7f38077acab90e7c3eb8f747"
-        },
-        {
-          "bytes": 23989,
-          "path": "plugins/claude/ai-plugins/agents/exploit-validation.md",
-          "sha256": "3dcf2b49f71ddb8d266b960c384e20f93f9e927201824914e3b0f2724adcd014"
         },
         {
           "bytes": 15376,
@@ -6411,9 +6411,9 @@
           "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
         },
         {
-          "bytes": 9980,
+          "bytes": 9986,
           "path": "plugins/claude/ai-plugins/skills/endor-agent-kit-setup/SKILL.md",
-          "sha256": "9091b6602370e1cfa7e1d178ede661b81988dd91b259cb50e0a56bea399a3c91"
+          "sha256": "8f563f3cc34734e1204762aeb8f764b1c4696da74b93cc7278cbe011152fe2b4"
         },
         {
           "bytes": 1937,
@@ -6431,9 +6431,9 @@
           "sha256": "f4cae4c4e649f09ba118fa9e3ccb02e77d3ad8d7bb88ea6e8a5bf1234fed457a"
         },
         {
-          "bytes": 1321,
+          "bytes": 1324,
           "path": ".claude-plugin/plugin.json",
-          "sha256": "7b3b5b0d185befc4c7e24d042431c5258ca6d482cefd973c8349514e6f870516"
+          "sha256": "25036ae8b19abd97da9331ab5d7ac3ec9876ff52dcc3b79b8436c83aa5d26cf5"
         },
         {
           "bytes": 606,
@@ -6453,8 +6453,8 @@
         "ai-sast-remediation",
         "cicd-posture",
         "configuration-automation",
+        "continuous-pentesting",
         "dependency-reviewer",
-        "exploit-validation",
         "findings-browser",
         "malware-responder",
         "oss-upgrade-investigator",
@@ -6476,9 +6476,9 @@
           "sha256": "fd4a0a1d6512ee8f3f410cc0086b1ffb4f4df0b5a2f54f29ae5d84f43291a30b"
         },
         {
-          "bytes": 6324,
+          "bytes": 6330,
           "path": "plugins/claude/endor-labs-agent-kit/README.md",
-          "sha256": "3de8fb178003276da689f4d30bddd9e31724cf87d7abcd109d704a258d8e2599"
+          "sha256": "a9c95ca14753c8bb5bd77c187f1868d64b214e82c34377d5cac4f52a590467d6"
         },
         {
           "bytes": 34585,
@@ -6496,14 +6496,14 @@
           "sha256": "6f878177eea2cf4b07e28c4ed62773fe7607c81a1da2b06e6e87dc247eb7fba9"
         },
         {
+          "bytes": 27870,
+          "path": "plugins/claude/endor-labs-agent-kit/agents/continuous-pentesting.md",
+          "sha256": "208e1418f5f26d4e921bd4378d3e3551f4e9465f30cf0b8c0a77da76ba19cd78"
+        },
+        {
           "bytes": 18699,
           "path": "plugins/claude/endor-labs-agent-kit/agents/dependency-reviewer.md",
           "sha256": "2f99478d9ef2dd75603b56b1c3b01b1e8321270f7f38077acab90e7c3eb8f747"
-        },
-        {
-          "bytes": 23989,
-          "path": "plugins/claude/endor-labs-agent-kit/agents/exploit-validation.md",
-          "sha256": "3dcf2b49f71ddb8d266b960c384e20f93f9e927201824914e3b0f2724adcd014"
         },
         {
           "bytes": 15376,
@@ -6576,9 +6576,9 @@
           "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
         },
         {
-          "bytes": 9944,
+          "bytes": 9950,
           "path": "plugins/claude/endor-labs-agent-kit/skills/endor-agent-kit-setup/SKILL.md",
-          "sha256": "e5e5f338869d7ae9a9295f9d2d06e79ee95660e948a37bba6183964f033be893"
+          "sha256": "d325c50eb20f806018d6ed08735afd09eef2375c0f2e772a80a414ebe065e652"
         },
         {
           "bytes": 1937,
@@ -6596,9 +6596,9 @@
           "sha256": "f4cae4c4e649f09ba118fa9e3ccb02e77d3ad8d7bb88ea6e8a5bf1234fed457a"
         },
         {
-          "bytes": 1321,
+          "bytes": 1324,
           "path": ".claude-plugin/plugin.json",
-          "sha256": "7b3b5b0d185befc4c7e24d042431c5258ca6d482cefd973c8349514e6f870516"
+          "sha256": "25036ae8b19abd97da9331ab5d7ac3ec9876ff52dcc3b79b8436c83aa5d26cf5"
         },
         {
           "bytes": 606,
@@ -6618,8 +6618,8 @@
         "ai-sast-remediation",
         "cicd-posture",
         "configuration-automation",
+        "continuous-pentesting",
         "dependency-reviewer",
-        "exploit-validation",
         "findings-browser",
         "malware-responder",
         "oss-upgrade-investigator",
@@ -6859,14 +6859,14 @@
           "sha256": "a82f861d4a4bde51bc6b18c9886969740d0496ac96d7039744ab55537fc7a134"
         },
         {
-          "bytes": 6560,
+          "bytes": 6569,
           "path": "plugins/codex/endor-labs-agent-kit/README.md",
-          "sha256": "b74a30ea0437f66e0ac067f1471d1bc0fe20b4e6ba8a37b3a99bbb0fd1822cc6"
+          "sha256": "178a78286b4b19d6afcda3824e7012369edd0c181771611e682f73ea976cacb8"
         },
         {
-          "bytes": 4205,
+          "bytes": 4208,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-agent-kit-setup-agent.toml",
-          "sha256": "aca0957f3eb3d90b358c5d8b894ac16cd6d72b152c480837357994b6af5c0e95"
+          "sha256": "0645d5d1fb146b8319e2ead2695a3efbd4539757b5d2461666c93211557baae8"
         },
         {
           "bytes": 35457,
@@ -6884,14 +6884,14 @@
           "sha256": "1152bffd523b909d8252496a4273391ba4ed4c0b84283c69af8cb25ba1c8fd4d"
         },
         {
+          "bytes": 29110,
+          "path": "plugins/codex/endor-labs-agent-kit/agents/endor-continuous-pentesting-agent.toml",
+          "sha256": "bdba1134412cf2d0d69d19e74aa436945b9bcac644bacccbe048ec27aea8678c"
+        },
+        {
           "bytes": 19768,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-dependency-reviewer-agent.toml",
           "sha256": "a2ff167dc116d2b5e2aebcf27b3a6c34a1db09c7503dfb63fd1e9028ae2fd997"
-        },
-        {
-          "bytes": 25172,
-          "path": "plugins/codex/endor-labs-agent-kit/agents/endor-exploit-validation-agent.toml",
-          "sha256": "079a89e5d26b661383ddc09d68e4f3ff3b14721c3d826b0513f865d575eef8d4"
         },
         {
           "bytes": 16359,
@@ -6949,14 +6949,14 @@
           "sha256": "0f1bc150ec0dbcaa7b29db42af20db65f3dec90063ffe2c391e303e266e057ac"
         },
         {
+          "bytes": 27901,
+          "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/continuous-pentesting/SKILL.md",
+          "sha256": "3f122ab0468d6fe97d9c084bb38d95b0a64839c27638a6d60d8c2c232b5ce6ed"
+        },
+        {
           "bytes": 18727,
           "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/dependency-reviewer/SKILL.md",
           "sha256": "da325b34d52150200f5a918e798365d1b58089a2ed2335513f76277458aba585"
-        },
-        {
-          "bytes": 24023,
-          "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/exploit-validation/SKILL.md",
-          "sha256": "1f139d60d51c184f76d45393ba76f2a153bb7b432ef310bd59df92b8cdbd120b"
         },
         {
           "bytes": 15390,
@@ -7029,9 +7029,9 @@
           "sha256": "3042c1902fac9e00c7e0d64439138cc0c309efbc7af3a03b1483edaefbe85eb9"
         },
         {
-          "bytes": 10737,
+          "bytes": 10743,
           "path": "plugins/codex/endor-labs-agent-kit/skills/endor-agent-kit-setup/SKILL.md",
-          "sha256": "0bad540eae39f67af2d97dbb060e275178f167540d9a215b64a32556321b901a"
+          "sha256": "df4e42f6bcd60907cbd8d637e3d8d703abaafd395080da316aa717874a2e1891"
         },
         {
           "bytes": 419,
@@ -7056,8 +7056,8 @@
         "ai-sast-remediation",
         "cicd-posture",
         "configuration-automation",
+        "continuous-pentesting",
         "dependency-reviewer",
-        "exploit-validation",
         "findings-browser",
         "malware-responder",
         "oss-upgrade-investigator",
@@ -7084,9 +7084,9 @@
           "sha256": "acb734e8428cbf424397f17e0ada248bd5a23a89b8ddd7428763ccfdac932ae0"
         },
         {
-          "bytes": 9809,
+          "bytes": 9818,
           "path": "agents/endor-agent-kit-setup-agent.md",
-          "sha256": "2f66dd040cecffcfcee6851369ad0a93a2cd6ff7593ffa6493ac4f95dab6e545"
+          "sha256": "fdb4aea98df674d71a7a89787e23cc8250534ee101d06a0029dcecb2a4f70a88"
         },
         {
           "bytes": 35493,
@@ -7104,14 +7104,14 @@
           "sha256": "49ed762617b5717d3a60feb7008b0dd1e69fc70d5adc0c40f6115dfba084f0e4"
         },
         {
+          "bytes": 28677,
+          "path": "agents/endor-continuous-pentesting-agent.md",
+          "sha256": "ef1773ac9652616f8dd6f9cb02e51cef79888ed28a01bbe49ff20028a118d87f"
+        },
+        {
           "bytes": 19594,
           "path": "agents/endor-dependency-reviewer-agent.md",
           "sha256": "301dc5a46decde5a57358b77898ae4650938d1ce1470dc4ad9ab46a633b5fe3b"
-        },
-        {
-          "bytes": 24790,
-          "path": "agents/endor-exploit-validation-agent.md",
-          "sha256": "0dc697e43cba9a776f7fa34f3d58f551b21fc781a8c4de483d8e73e14d8e3321"
         },
         {
           "bytes": 16151,
@@ -7219,6 +7219,21 @@
           "sha256": "a825cf16cc1d1a74948f48bf77847501ccd68df4abf80ffd4f48312b8c23ea53"
         },
         {
+          "bytes": 28353,
+          "path": "skills/continuous-pentesting/SKILL.md",
+          "sha256": "4c2db7be3ffe0220a5d4a6c081a97c7ad643becfd599de26a63a9e7bc2c6e7d3"
+        },
+        {
+          "bytes": 5149,
+          "path": "skills/continuous-pentesting/actions.yaml",
+          "sha256": "26fda8850978495275768276bbc5d2f8062f67e2e13b03763392d6afed53512d"
+        },
+        {
+          "bytes": 8442,
+          "path": "skills/continuous-pentesting/architecture.svg",
+          "sha256": "90824756af00e7465980679421fa4d9b78108182b6b293c9b2507483df1adfec"
+        },
+        {
           "bytes": 19274,
           "path": "skills/dependency-reviewer/SKILL.md",
           "sha256": "b3c0e90c78eda22091da1e3bbaa5b15541b8ae7800b8906644052d6c424f53bf"
@@ -7229,24 +7244,9 @@
           "sha256": "1b73a837c210eb139a9a12695d538849858517eb1a11487945c9c4a5ea7547f7"
         },
         {
-          "bytes": 9273,
+          "bytes": 9279,
           "path": "skills/endor-agent-kit-setup/SKILL.md",
-          "sha256": "2bc18d809419998f2b9a0b16b9e9483dedc05715dfb48319dca223d3412ffaa2"
-        },
-        {
-          "bytes": 24472,
-          "path": "skills/exploit-validation/SKILL.md",
-          "sha256": "c0beb0276de6a1351a2e46240719416ff15348af7cfa8bbfc89fb2c32761652b"
-        },
-        {
-          "bytes": 4676,
-          "path": "skills/exploit-validation/actions.yaml",
-          "sha256": "e9877618cc8fb72df2078fbd686b5a4cccccecce110e5b712ff929bf0d488d68"
-        },
-        {
-          "bytes": 8439,
-          "path": "skills/exploit-validation/architecture.svg",
-          "sha256": "047d8df5e585dcdd2c503daf8cc69d5a36aed94e457b5a2bd4a0d8a4b8e182a0"
+          "sha256": "fb9edc515638c23fe9e14918333e431c4c38c1e442953f80c6cf7311b4523600"
         },
         {
           "bytes": 15837,
@@ -7326,8 +7326,8 @@
         "ai-sast-remediation",
         "cicd-posture",
         "configuration-automation",
+        "continuous-pentesting",
         "dependency-reviewer",
-        "exploit-validation",
         "findings-browser",
         "malware-responder",
         "oss-upgrade-investigator",
@@ -7344,19 +7344,19 @@
     {
       "artifacts": [
         {
-          "bytes": 8467,
+          "bytes": 8473,
           "path": "cursor-sdk/README.md",
-          "sha256": "e12a31ee98a8ac684f03ce582c0fa585be480baeca84ac4ca75e6d501f533410"
+          "sha256": "173922f1181f6ef2a5ae0262c1c1127da17075e8116d1b257715ca445808849d"
         },
         {
-          "bytes": 10287,
+          "bytes": 10299,
           "path": "cursor-sdk/agent_definitions.json",
-          "sha256": "1953254c4ee6a37a24e97398531f5a21596ab114790ef0cd742b6c3113ffc057"
+          "sha256": "a53107a2367098b6aaa1f0d0f85e947e3399907e472b56a0464088158913a224"
         },
         {
-          "bytes": 9078,
+          "bytes": 9084,
           "path": "cursor-sdk/agents/endor-agent-kit-setup-agent.md",
-          "sha256": "727ed05116fa047238f403b4707c6820543c53d7433f5265245f01e7499624f9"
+          "sha256": "f271146fb3934da7997e9468e8ae653eba205e175eb5f7237795ad79e4adeac2"
         },
         {
           "bytes": 6563,
@@ -7394,6 +7394,21 @@
           "sha256": "84abca512416a3abf6090eb6cbe185b173b25751ed8c6473de2191a3771ff359"
         },
         {
+          "bytes": 5149,
+          "path": "cursor-sdk/agents/endor-continuous-pentesting-agent.actions.yaml",
+          "sha256": "26fda8850978495275768276bbc5d2f8062f67e2e13b03763392d6afed53512d"
+        },
+        {
+          "bytes": 8442,
+          "path": "cursor-sdk/agents/endor-continuous-pentesting-agent.architecture.svg",
+          "sha256": "90824756af00e7465980679421fa4d9b78108182b6b293c9b2507483df1adfec"
+        },
+        {
+          "bytes": 27795,
+          "path": "cursor-sdk/agents/endor-continuous-pentesting-agent.md",
+          "sha256": "3c9673f6baa9d0c274b87cb4c4e8a93891f6490db4821d225283de8afb6889c9"
+        },
+        {
           "bytes": 9880,
           "path": "cursor-sdk/agents/endor-dependency-reviewer-agent.architecture.svg",
           "sha256": "1b73a837c210eb139a9a12695d538849858517eb1a11487945c9c4a5ea7547f7"
@@ -7402,21 +7417,6 @@
           "bytes": 18944,
           "path": "cursor-sdk/agents/endor-dependency-reviewer-agent.md",
           "sha256": "1a275c9e8ff7293cc959ff6853838ad263fde4469d43f2c547884baae269185b"
-        },
-        {
-          "bytes": 4676,
-          "path": "cursor-sdk/agents/endor-exploit-validation-agent.actions.yaml",
-          "sha256": "e9877618cc8fb72df2078fbd686b5a4cccccecce110e5b712ff929bf0d488d68"
-        },
-        {
-          "bytes": 8439,
-          "path": "cursor-sdk/agents/endor-exploit-validation-agent.architecture.svg",
-          "sha256": "047d8df5e585dcdd2c503daf8cc69d5a36aed94e457b5a2bd4a0d8a4b8e182a0"
-        },
-        {
-          "bytes": 23914,
-          "path": "cursor-sdk/agents/endor-exploit-validation-agent.md",
-          "sha256": "c1ce13cf91e60d115de4c0903009181921bd97d1f74ebb17f2ec0aa20974a9ae"
         },
         {
           "bytes": 8272,
@@ -7511,8 +7511,8 @@
         "ai-sast-remediation",
         "cicd-posture",
         "configuration-automation",
+        "continuous-pentesting",
         "dependency-reviewer",
-        "exploit-validation",
         "findings-browser",
         "malware-responder",
         "oss-upgrade-investigator",
@@ -7528,14 +7528,14 @@
     {
       "artifacts": [
         {
-          "bytes": 1567,
+          "bytes": 1576,
           "path": "plugins/gemini/endor-labs-agent-kit/GEMINI.md",
-          "sha256": "a189eb70926af7390b342c21ecf2d169a85ee7da6f48cab25a8075ff29bf1707"
+          "sha256": "c5326ff3f2413222fa106378dcbc9fed6cfe34a523176e0606260c624394dbff"
         },
         {
-          "bytes": 5912,
+          "bytes": 5921,
           "path": "plugins/gemini/endor-labs-agent-kit/README.md",
-          "sha256": "75ee8adf110216adbaa3c6387ed7062ac604621bd5a9279b552f8031ac2a7099"
+          "sha256": "3abc41083833297aac2333b1a37ed548b472e08ef381fe6cef64701e007090df"
         },
         {
           "bytes": 35243,
@@ -7553,14 +7553,14 @@
           "sha256": "1ed21526b5263c6e4eca890389b8b9997a0363084c5cdfc4a209824094b91d98"
         },
         {
+          "bytes": 28409,
+          "path": "plugins/gemini/endor-labs-agent-kit/agents/continuous-pentesting.md",
+          "sha256": "11c939e298fcc51c6253bc5c1d6f4d46855d91b41d14d6f90efc4420143ea84a"
+        },
+        {
           "bytes": 19330,
           "path": "plugins/gemini/endor-labs-agent-kit/agents/dependency-reviewer.md",
           "sha256": "a8a9b43ace88e721bbc5e2ff77e4461426f9ceaa9c90c2f7cd55c23f6f37d1b2"
-        },
-        {
-          "bytes": 24528,
-          "path": "plugins/gemini/endor-labs-agent-kit/agents/exploit-validation.md",
-          "sha256": "6925dc51ca7538b94d5f3e285a4db1caf541736ed08d6096ca8e0b1a81b459e3"
         },
         {
           "bytes": 15863,
@@ -7653,19 +7653,19 @@
           "sha256": "2c1b4fe38a73a5a4d71ac10a367adc35c027b4f79b0ca3c6b2dcabc89becf428"
         },
         {
+          "bytes": 28114,
+          "path": "plugins/gemini/endor-labs-agent-kit/skills/continuous-pentesting/SKILL.md",
+          "sha256": "e289fc35a8de6bad192f85bf9a600590d2cd825d3d5c670fb47640083f99f054"
+        },
+        {
           "bytes": 19037,
           "path": "plugins/gemini/endor-labs-agent-kit/skills/dependency-reviewer/SKILL.md",
           "sha256": "c9525156fc71980f3676f075cf5901c289d44bb5642d3a0f38ba189471f88e0c"
         },
         {
-          "bytes": 10184,
+          "bytes": 10193,
           "path": "plugins/gemini/endor-labs-agent-kit/skills/endor-agent-kit-setup/SKILL.md",
-          "sha256": "1fa7272a09c2cab462a7bceae9527aa07885207c12abdc1a2a14ee6acd4638ba"
-        },
-        {
-          "bytes": 24236,
-          "path": "plugins/gemini/endor-labs-agent-kit/skills/exploit-validation/SKILL.md",
-          "sha256": "4fba8150c4cc8494883fbf7e464103c6ca9403c741d11860201ef469ed1a1e25"
+          "sha256": "01350b8df4ede8f1ed8b52cdc0704c598bd950b4c06d0b046e37895bebd3d7e1"
         },
         {
           "bytes": 15603,
@@ -7715,8 +7715,8 @@
         "ai-sast-remediation",
         "cicd-posture",
         "configuration-automation",
+        "continuous-pentesting",
         "dependency-reviewer",
-        "exploit-validation",
         "findings-browser",
         "malware-responder",
         "oss-upgrade-investigator",

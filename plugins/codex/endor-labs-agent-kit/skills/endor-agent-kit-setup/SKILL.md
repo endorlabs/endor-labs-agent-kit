@@ -18,8 +18,8 @@ Generated for Endor Labs Agent Kit Codex plugin `endor-labs-agent-kit` v2.2.4.
 - `ai-sast-remediation` -> `endor-ai-sast-remediation-agent`
 - `cicd-posture` -> `endor-cicd-posture-agent`
 - `configuration-automation` -> `endor-configuration-automation-agent`
+- `continuous-pentesting` -> `endor-continuous-pentesting-agent`
 - `dependency-reviewer` -> `endor-dependency-reviewer-agent`
-- `exploit-validation` -> `endor-exploit-validation-agent`
 - `findings-browser` -> `endor-findings-browser-agent`
 - `malware-responder` -> `endor-malware-responder-agent`
 - `oss-upgrade-investigator` -> `endor-oss-upgrade-investigator-agent`

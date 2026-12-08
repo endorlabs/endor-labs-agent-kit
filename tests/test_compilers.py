@@ -514,15 +514,27 @@ def _prompt_budget(relative_path: str) -> int:
     if agent_id == "dependency-reviewer":
         # Preserve the evidence ledger and dual human/structured response modes.
         return 20_050
-    if agent_id == "exploit-validation":
+    if agent_id == "continuous-pentesting":
         # The prompt is mostly safety contract, and none of it compacts well:
         # the rules that keep the agent from sending its own request, from
         # reading an absent observation as a false positive, and from claiming
         # production exploitability are the reason this agent is publishable
         # at all. The six cited decision-procedure fields and the fixed exhibit
-        # headings are the deliverable. Largest generated plugin projection is
-        # 25,108 characters; retain it with small headroom.
-        return 25_600
+        # headings are the deliverable. The application-wide path prefix step
+        # is also uncompactable: without it the agent reports the bare
+        # registered path, which is the wrong path on any application that
+        # sets a global prefix, and the framework markers are what make the
+        # step work across frameworks rather than one. Two further rules are
+        # also uncompactable: the authorization locus must be reported as a
+        # located fact rather than a working control, and cross-pass agreement
+        # must be compared on a normalized path, bounded so it never merges
+        # two different routes. Both are stated with the reasoning, because a
+        # bare prohibition is the kind a model talks itself out of. Largest
+        # generated plugin projection is 29,107 characters (the Codex TOML,
+        # whose escaping is the widest); retain it with small headroom. This
+        # sits below configuration-automation and troubleshooting, so it is
+        # not an outlier for the kit.
+        return 29_600
     if agent_id == "oss-upgrade-investigator":
         # Exact compact VersionUpgrade candidate/detail masks add source-level
         # prompt bytes while avoiding much larger unbounded response bodies.

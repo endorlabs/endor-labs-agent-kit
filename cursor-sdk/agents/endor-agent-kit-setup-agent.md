@@ -10,8 +10,8 @@ Generated for Cursor Python SDK automation.
 - `AI SAST Remediation` -> SDK agent `endor-ai-sast-remediation-agent`
 - `CI/CD And Supply Chain Posture` -> SDK agent `endor-cicd-posture-agent`
 - `Configuration Automation` -> SDK agent `endor-configuration-automation-agent`
+- `Continuous Pentesting` -> SDK agent `endor-continuous-pentesting-agent`
 - `Dependency Reviewer` -> SDK agent `endor-dependency-reviewer-agent`
-- `Exploit Validation` -> SDK agent `endor-exploit-validation-agent`
 - `Findings Browser` -> SDK agent `endor-findings-browser-agent`
 - `Malware Responder` -> SDK agent `endor-malware-responder-agent`
 - `OSS Upgrade Investigator` -> SDK agent `endor-oss-upgrade-investigator-agent`

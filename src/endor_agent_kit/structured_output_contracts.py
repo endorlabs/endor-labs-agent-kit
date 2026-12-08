@@ -46,7 +46,7 @@ ENUM_FIELD_VALUES: dict[tuple[str, str], tuple[str, ...]] = {
         "NOT_RECOMMENDED",
         "BLOCKED",
     ),
-    ("exploit-validation", "validation_verdict"): (
+    ("continuous-pentesting", "validation_verdict"): (
         "CONFIRMED",
         "NOT_CONFIRMED",
         "NOT_ATTEMPTED",
@@ -123,7 +123,7 @@ _BASE_STRUCTURED_OUTPUT_CONTRACTS: dict[str, tuple[StructuredOutputField, ...]] 
         StructuredOutputField("future_action_contracts", "list[object]"),
         StructuredOutputField("future_scope", "list[string]"),
     ),
-    "exploit-validation": (
+    "continuous-pentesting": (
         StructuredOutputField("validation_verdict", "enum"),
         StructuredOutputField("summary", "string"),
         StructuredOutputField("project_resolution", "object"),
@@ -1014,7 +1014,7 @@ def _findings_under_validation_schema() -> dict[str, Any]:
     """Findings in scope, and whether this workflow selected each one.
 
     ``selected`` is recorded per finding because a finding this workflow did
-    not select is out of scope, not cleared: exploit validation only applies
+    not select is out of scope, not cleared: this workflow only applies
     where the effect can show up in an HTTP response, and conflating the two
     would turn a scope limit into a safety claim.
     """
@@ -1045,6 +1045,26 @@ def _route_derivations_schema() -> dict[str, Any]:
     ``agreement`` and ``passes_run`` are what let a reader tell a stable
     derivation from a lucky one, and ``disagreements`` is why a conflict
     between passes cannot be dropped on the way to the report.
+
+    ``auth_state.state`` is ``gate_found``, not ``guarded``. The agent read a
+    line of source; it did not observe the check run on the path under test.
+    ``guarded`` asserts a property of the route, which is a claim the reading
+    does not support, and a field that can express that claim gets filled in
+    with it. ``reading`` carries what the cited line does in the code's own
+    terms, so the reader can judge the locus instead of trusting the label.
+
+    ``normalized_path`` exists because cross-pass agreement is the reader's
+    confidence signal and it was computed on raw strings, so ``{id}`` and
+    ``:id`` split a unanimous answer. Normalization canonicalizes parameter
+    placeholder syntax only: merging routes that differ in any other way would
+    manufacture a false unanimity, which is worse than the under-reporting it
+    fixes. ``path`` keeps the route as the application writes it.
+
+    ``prefix`` is separate from ``path`` because an application-wide prefix is
+    declared in the server bootstrap, not at the route registration, so it is
+    the part of the path a sink-outward read misses. Splitting it out makes the
+    omission visible: ``state`` says whether the prefix was found, checked and
+    absent, or never established, which a bare path cannot distinguish.
     """
 
     return {
@@ -1054,14 +1074,26 @@ def _route_derivations_schema() -> dict[str, Any]:
                 "finding_uuid": _nullable_string(),
                 "method": _nullable_string(),
                 "path": _nullable_string(),
+                "normalized_path": _nullable_string(),
+                "prefix": _with_nullable(
+                    _strict_object_schema(
+                        {
+                            "state": _nullable_enum(("found", "none", "unknown")),
+                            "value": _nullable_string(),
+                            "citation": _source_citation_schema(),
+                        }
+                    ),
+                    nullable=True,
+                ),
                 "route_citation": _source_citation_schema(),
                 "auth_state": _with_nullable(
                     _strict_object_schema(
                         {
-                            "guarded": _nullable_enum(
-                                ("guarded", "no_gate_found", "unknown")
+                            "state": _nullable_enum(
+                                ("gate_found", "no_gate_found", "unknown")
                             ),
                             "gate_kind": _nullable_string(),
+                            "reading": _nullable_string(),
                             "citation": _source_citation_schema(),
                         }
                     ),

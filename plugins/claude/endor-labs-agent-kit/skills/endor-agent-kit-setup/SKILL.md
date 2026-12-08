@@ -19,8 +19,8 @@ Generated for the Endor Labs Agent Kit Claude Code plugin.
 - `AI SAST Remediation` -> Claude Code agent `ai-sast-remediation`
 - `CI/CD And Supply Chain Posture` -> Claude Code agent `cicd-posture`
 - `Configuration Automation` -> Claude Code agent `configuration-automation`
+- `Continuous Pentesting` -> Claude Code agent `continuous-pentesting`
 - `Dependency Reviewer` -> Claude Code agent `dependency-reviewer`
-- `Exploit Validation` -> Claude Code agent `exploit-validation`
 - `Findings Browser` -> Claude Code agent `findings-browser`
 - `Malware Responder` -> Claude Code agent `malware-responder`
 - `OSS Upgrade Investigator` -> Claude Code agent `oss-upgrade-investigator`
