@@ -533,12 +533,22 @@ def _prompt_budget(relative_path: str) -> int:
         # A fourth rule is equally uncompactable: one registration line is
         # often reachable under several verbs, and naming one of them
         # under-reports the attack surface silently, since that failure only
-        # ever misses a route and never invents one. Largest generated plugin
-        # projection is 29,602 characters (the Codex TOML, whose escaping is
-        # the widest); retain it with small headroom. This sits beside
-        # configuration-automation and troubleshooting, so it is not an
-        # outlier for the kit.
-        return 30_100
+        # ever misses a route and never invents one. The tier-2 invocation and
+        # the opt-in escalation carry their own warnings, the dependency
+        # between the escalation and its generated check, and the limit of
+        # what redaction removes -- recognised credentials, not every secret.
+        # Overstating that last one would have a reader hand on an evidence
+        # directory believing it safe to share.
+        #
+        # Largest generated plugin projection is 30,962 characters (the Codex
+        # TOML, whose escaping is the widest); retain it with small headroom.
+        # This is now the largest prompt in the kit, above
+        # configuration-automation at 30,250. That is a deliberate position
+        # and worth revisiting if adherence slips: every section above is
+        # load-bearing safety contract or a measured correctness rule, so the
+        # way down is a compaction marker on a section a plugin reader does
+        # not need, never a quiet deletion.
+        return 31_400
     if agent_id == "oss-upgrade-investigator":
         # Exact compact VersionUpgrade candidate/detail masks add source-level
         # prompt bytes while avoiding much larger unbounded response bodies.
