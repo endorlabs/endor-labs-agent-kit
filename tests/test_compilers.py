@@ -530,11 +530,15 @@ def _prompt_budget(relative_path: str) -> int:
         # must be compared on a normalized path, bounded so it never merges
         # two different routes. Both are stated with the reasoning, because a
         # bare prohibition is the kind a model talks itself out of. Largest
-        # generated plugin projection is 29,107 characters (the Codex TOML,
-        # whose escaping is the widest); retain it with small headroom. This
-        # sits below configuration-automation and troubleshooting, so it is
-        # not an outlier for the kit.
-        return 29_600
+        # A fourth rule is equally uncompactable: one registration line is
+        # often reachable under several verbs, and naming one of them
+        # under-reports the attack surface silently, since that failure only
+        # ever misses a route and never invents one. Largest generated plugin
+        # projection is 29,602 characters (the Codex TOML, whose escaping is
+        # the widest); retain it with small headroom. This sits beside
+        # configuration-automation and troubleshooting, so it is not an
+        # outlier for the kit.
+        return 30_100
     if agent_id == "oss-upgrade-investigator":
         # Exact compact VersionUpgrade candidate/detail masks add source-level
         # prompt bytes while avoiding much larger unbounded response bodies.
