@@ -348,6 +348,43 @@ def validate_structured_output_payload(
             )
     errors.extend(_evidence_query_ledger_errors(payload))
     errors.extend(_evidence_gap_contract_errors(contract, payload))
+    errors.extend(_anchor_contract_errors(payload))
+    return errors
+
+
+def _anchor_contract_errors(payload: dict[str, Any]) -> list[str]:
+    """A finding whose cited code is gone may not carry a derived route.
+
+    Instructing the agent to stop is not the same as the output being unable
+    to express having carried on. Anything derived from a file whose cited
+    construct is absent describes code that is not there, and a route is the
+    part a reader would act on.
+    """
+
+    findings = payload.get("findings_under_validation")
+    routes = payload.get("route_derivations")
+    if not isinstance(findings, list) or not isinstance(routes, list):
+        return []
+
+    failed = set()
+    for finding in findings:
+        if not isinstance(finding, dict):
+            continue
+        anchor = finding.get("anchor")
+        if isinstance(anchor, dict) and anchor.get("state") == "anchor_failed":
+            failed.add(finding.get("finding_uuid"))
+    if not failed:
+        return []
+
+    errors = []
+    for route in routes:
+        if not isinstance(route, dict):
+            continue
+        if route.get("finding_uuid") in failed and route.get("resolved") is True:
+            errors.append(
+                f"route_derivations: finding {route.get('finding_uuid')} has "
+                "anchor.state anchor_failed, so no route may be derived from it"
+            )
     return errors
 
 
@@ -1017,6 +1054,18 @@ def _findings_under_validation_schema() -> dict[str, Any]:
     not select is out of scope, not cleared: this workflow only applies
     where the effect can show up in an HTTP response, and conflating the two
     would turn a scope limit into a safety claim.
+
+    ``anchor`` is a field rather than a sentence in ``data_gaps`` because a
+    stale answer does not look stale. A run reporting on code that no longer
+    exists still produces a populated, plausible route citation, and the
+    verdict does not discriminate either, so with the state only in free text
+    the difference between a trustworthy answer and one about deleted code is
+    something a reader has to notice. ``basis`` can say ``content`` alone: the
+    anchor is the cited construct being present in the file, which needs
+    nothing from the environment. A commit corroborates that when one happens
+    to be available and is never required, because the agent cannot reliably
+    obtain the working tree's commit -- it has no action that returns one, and
+    may not shell out for it.
     """
 
     return {
@@ -1034,9 +1083,36 @@ def _findings_under_validation_schema() -> dict[str, Any]:
                 "source_sha": _nullable_string(),
                 "selected": _nullable_boolean(),
                 "selection_reason": _nullable_string(),
+                "anchor": _with_nullable(_anchor_schema(), nullable=True),
             }
         ),
     }
+
+
+def _anchor_schema() -> dict[str, Any]:
+    """Whether the cited code is still there, and what that rests on."""
+
+    return _strict_object_schema(
+        {
+            "state": _nullable_enum(("anchored", "drifted", "anchor_failed")),
+            "cited": _source_citation_schema(),
+            "observed": _source_citation_schema(),
+            "construct": _nullable_string(),
+            "basis": _nullable_enum(("content", "content_and_commit")),
+            "commit": _with_nullable(
+                _strict_object_schema(
+                    {
+                        "scanned": _nullable_string(),
+                        "working_tree": _nullable_string(),
+                        "working_tree_source": _nullable_string(),
+                        "matched": _nullable_boolean(),
+                    }
+                ),
+                nullable=True,
+            ),
+            "reason": _nullable_string(),
+        }
+    )
 
 
 def _route_derivations_schema() -> dict[str, Any]:

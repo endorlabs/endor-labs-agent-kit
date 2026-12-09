@@ -540,15 +540,21 @@ def _prompt_budget(relative_path: str) -> int:
         # Overstating that last one would have a reader hand on an evidence
         # directory believing it safe to share.
         #
-        # Largest generated plugin projection is 30,962 characters (the Codex
+        # The anchor check is the last uncompactable piece: a finding cites a
+        # line, the code may have moved, and the rule for deciding whether the
+        # cited construct is still present has to state its own basis or a
+        # reader cannot tell a live answer from one about deleted code.
+        #
+        # Largest generated plugin projection is 33,585 characters (the Codex
         # TOML, whose escaping is the widest); retain it with small headroom.
-        # This is now the largest prompt in the kit, above
-        # configuration-automation at 30,250. That is a deliberate position
-        # and worth revisiting if adherence slips: every section above is
-        # load-bearing safety contract or a measured correctness rule, so the
-        # way down is a compaction marker on a section a plugin reader does
-        # not need, never a quiet deletion.
-        return 31_400
+        # This is the largest prompt in the kit by some margin -- about 11
+        # percent above configuration-automation at 30,250 -- and it has grown
+        # four times in one sitting. That trend is the thing to watch, not any
+        # single raise. Every section is load-bearing safety contract or a
+        # measured correctness rule, so the honest ways down are a compaction
+        # pass with its own measurement, or splitting the workflow, never a
+        # quiet deletion or an omit marker chosen to dodge this number.
+        return 34_100
     if agent_id == "oss-upgrade-investigator":
         # Exact compact VersionUpgrade candidate/detail masks add source-level
         # prompt bytes while avoiding much larger unbounded response bodies.
