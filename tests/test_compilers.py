@@ -558,6 +558,21 @@ def _prompt_budget(relative_path: str) -> int:
         # every pass noticing the swap and rationalising it. Unanimity cannot
         # catch that, because the passes agreed; only the rule can.
         #
+        # Reading the scan's own entry_points and reporting whether it agrees
+        # with the derived route is the last addition. It is a standing
+        # measurement -- scanner route accuracy against agent route accuracy,
+        # on the customer's code -- and `differs` is a signal nothing else
+        # surfaces. The field never replaces the derived route: measured on a
+        # pinned application, 2 of 11 resolved routes were ones no scanner
+        # frontend can emit, so preferring the stored field would discard them.
+        #
+        # This is the first raise paid for partly out of compaction rather than
+        # entirely out of headroom, which is what the note below asked for. The
+        # addition measured +515 characters and a compaction pass gave back
+        # 303 of them, cutting justification clauses only: every one of the 65
+        # phrases the tests pin to this prompt still appears verbatim, which is
+        # the check that makes a compaction pass safe to do at all.
+        #
         # Largest generated plugin projection is 34,489 characters (the Codex
         # TOML, whose escaping is the widest); retain it with small headroom.
         # This is the largest prompt in the kit by some margin -- about 14
@@ -570,9 +585,11 @@ def _prompt_budget(relative_path: str) -> int:
         # safety contract or a measured correctness rule, so the honest ways
         # down are a compaction pass with its own measurement, or splitting
         # the workflow, never a quiet deletion or an omit marker chosen to
-        # dodge this number. At this size the next raise should be the
-        # compaction pass instead.
-        return 34_700
+        # dodge this number. The compaction pass this note asked for has now
+        # happened once and returned 303 characters; the next one is a
+        # restructuring job, not a trim of redundant clauses, and it wants its
+        # own change rather than a ride alongside a feature.
+        return 34_800
     if agent_id == "oss-upgrade-investigator":
         # Exact compact VersionUpgrade candidate/detail masks add source-level
         # prompt bytes while avoiding much larger unbounded response bodies.

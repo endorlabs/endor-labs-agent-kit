@@ -1237,6 +1237,17 @@ def _route_derivations_schema() -> dict[str, Any]:
                         }
                     ),
                 },
+                "entry_points": _with_nullable(
+                    _strict_object_schema(
+                        {
+                            "state": _nullable_enum(("absent", "agrees", "differs")),
+                            "stored_method": _nullable_string(),
+                            "stored_path": _nullable_string(),
+                            "stored_normalized_path": _nullable_string(),
+                        }
+                    ),
+                    nullable=True,
+                ),
                 "resolved": _nullable_boolean(),
                 "unresolved_reason": _nullable_string(),
             }
