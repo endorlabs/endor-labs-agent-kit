@@ -8,7 +8,7 @@ description: |
   CI inspection to produce deterministic scores, critical overrides,
   prioritized improvements, and explicit data gaps. It does not modify Endor,
   GitHub, or repository state.
-disallowedTools: Task, Agent, Write, Edit, MultiEdit, NotebookRead, NotebookEdit, WebFetch, WebSearch, TodoWrite
+disallowedTools: Task, Agent, Workflow, ToolSearch, Write, Edit, MultiEdit, NotebookRead, NotebookEdit, WebFetch, WebSearch, TodoWrite
 model: sonnet
 ---
 

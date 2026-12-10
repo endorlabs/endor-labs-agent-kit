@@ -7,7 +7,7 @@ description: |
   explicit approval, edit files and open change requests. For exception
   workflows, it can create or update scoped Endor exception policies only
   after verified AppSec approval and explicit user confirmation.
-disallowedTools: Task, Agent, NotebookRead, NotebookEdit, WebFetch, WebSearch, TodoWrite
+disallowedTools: Task, Agent, Workflow, ToolSearch, NotebookRead, NotebookEdit, WebFetch, WebSearch, TodoWrite
 model: sonnet
 ---
 

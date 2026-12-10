@@ -35,6 +35,12 @@ CLAUDE_CODE_ALWAYS_DENIED = frozenset(
     {
         "Task",
         "Agent",
+        # Workflow and ToolSearch reach the same surfaces that denying Task and
+        # Agent exists to close. Workflow spawns subagents; ToolSearch loads
+        # schemas for tools this list has never seen, and so cannot name. A
+        # deny-list that leaves either open denies the front door only.
+        "Workflow",
+        "ToolSearch",
         "NotebookRead",
         "NotebookEdit",
         "WebFetch",

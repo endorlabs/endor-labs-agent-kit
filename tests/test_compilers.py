@@ -22,7 +22,7 @@ from endor_agent_kit.recipe import HostCapabilities, EndorAgentRecipe
 from conftest import GeneratedCatalog, repo_root
 
 
-ENTERPRISE_EDITION_SHA256 = "93eff42de6735b6ca5b52592cece4f75614b823a38c7f7e39829e71267bba7a1"
+ENTERPRISE_EDITION_SHA256 = "9b7889f093119d8e9be5dd67483931707d91b10dfc2c54dc253ebe7231500d2b"
 
 
 def _copy_agent(tmp_path: Path) -> Path:
@@ -545,16 +545,25 @@ def _prompt_budget(relative_path: str) -> int:
         # cited construct is still present has to state its own basis or a
         # reader cannot tell a live answer from one about deleted code.
         #
-        # Largest generated plugin projection is 33,585 characters (the Codex
+        # Putting the anchor under the route's unanimity discipline is what
+        # moved the number last: an anchor that disagrees with itself across
+        # passes decides whether a route is derived at all, so a schema and a
+        # rule that cannot express the disagreement buy the whole downstream
+        # answer on a split the reader never sees.
+        #
+        # Largest generated plugin projection is 34,171 characters (the Codex
         # TOML, whose escaping is the widest); retain it with small headroom.
-        # This is the largest prompt in the kit by some margin -- about 11
+        # This is the largest prompt in the kit by some margin -- about 13
         # percent above configuration-automation at 30,250 -- and it has grown
-        # four times in one sitting. That trend is the thing to watch, not any
-        # single raise. Every section is load-bearing safety contract or a
-        # measured correctness rule, so the honest ways down are a compaction
-        # pass with its own measurement, or splitting the workflow, never a
-        # quiet deletion or an omit marker chosen to dodge this number.
-        return 34_100
+        # five times across two sittings. That trend is the thing to watch,
+        # not any single raise: the anchor-unanimity change was measured at
+        # +715 characters, 129 of which came straight back out by tightening
+        # the new prose, and the rest is the rule itself. Every section is
+        # load-bearing safety contract or a measured correctness rule, so the
+        # honest ways down are a compaction pass with its own measurement, or
+        # splitting the workflow, never a quiet deletion or an omit marker
+        # chosen to dodge this number.
+        return 34_400
     if agent_id == "oss-upgrade-investigator":
         # Exact compact VersionUpgrade candidate/detail masks add source-level
         # prompt bytes while avoiding much larger unbounded response bodies.

@@ -6,7 +6,7 @@ description: |
   dependency resolution, and reachability evidence. It identifies onboarding
   and configuration gaps and provides targeted setup instructions without
   changing GitHub, Endor, or source repositories.
-disallowedTools: Task, Agent, Read, Write, Edit, MultiEdit, Glob, Grep, LS, NotebookRead, NotebookEdit, WebFetch, WebSearch, TodoWrite
+disallowedTools: Task, Agent, Workflow, ToolSearch, Read, Write, Edit, MultiEdit, Glob, Grep, LS, NotebookRead, NotebookEdit, WebFetch, WebSearch, TodoWrite
 model: sonnet
 ---
 

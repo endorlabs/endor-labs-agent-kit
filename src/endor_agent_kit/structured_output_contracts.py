@@ -366,17 +366,32 @@ def _anchor_contract_errors(payload: dict[str, Any]) -> list[str]:
     if not isinstance(findings, list) or not isinstance(routes, list):
         return []
 
+    errors = []
     failed = set()
     for finding in findings:
         if not isinstance(finding, dict):
             continue
         anchor = finding.get("anchor")
-        if isinstance(anchor, dict) and anchor.get("state") == "anchor_failed":
+        if not isinstance(anchor, dict):
+            continue
+        if anchor.get("state") == "anchor_failed":
             failed.add(finding.get("finding_uuid"))
-    if not failed:
-        return []
 
-    errors = []
+        passes_run = anchor.get("passes_run")
+        agreement = anchor.get("agreement")
+        if isinstance(passes_run, int) and isinstance(agreement, int):
+            if agreement < passes_run and not anchor.get("disagreements"):
+                errors.append(
+                    f"findings_under_validation: finding "
+                    f"{finding.get('finding_uuid')} reports anchor agreement "
+                    f"{agreement} of {passes_run} but records no "
+                    "disagreement; a split anchor must name every candidate "
+                    "state it saw rather than carry one pass forward silently"
+                )
+
+    if not failed:
+        return errors
+
     for route in routes:
         if not isinstance(route, dict):
             continue
@@ -1090,7 +1105,14 @@ def _findings_under_validation_schema() -> dict[str, Any]:
 
 
 def _anchor_schema() -> dict[str, Any]:
-    """Whether the cited code is still there, and what that rests on."""
+    """Whether the cited code is still there, and what that rests on.
+
+    ``passes_run``, ``agreement`` and ``disagreements`` mirror the route
+    derivation's fields for the same reason: the anchor decides whether a
+    route is derived at all, so a split anchor that reports one pass's state
+    silently buys the whole downstream answer on a disagreement the reader
+    never sees.
+    """
 
     return _strict_object_schema(
         {
@@ -1099,6 +1121,21 @@ def _anchor_schema() -> dict[str, Any]:
             "observed": _source_citation_schema(),
             "construct": _nullable_string(),
             "basis": _nullable_enum(("content", "content_and_commit")),
+            "passes_run": _nullable_integer(),
+            "agreement": _nullable_integer(),
+            "disagreements": {
+                "type": ["array", "null"],
+                "items": _strict_object_schema(
+                    {
+                        "state": _nullable_enum(
+                            ("anchored", "drifted", "anchor_failed")
+                        ),
+                        "citation": _source_citation_schema(),
+                        "carried_forward": _nullable_boolean(),
+                        "reason": _nullable_string(),
+                    }
+                ),
+            },
             "commit": _with_nullable(
                 _strict_object_schema(
                     {
