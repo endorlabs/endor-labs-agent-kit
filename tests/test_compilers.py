@@ -551,19 +551,28 @@ def _prompt_budget(relative_path: str) -> int:
         # rule that cannot express the disagreement buy the whole downstream
         # answer on a split the reader never sees.
         #
-        # Largest generated plugin projection is 34,171 characters (the Codex
+        # Defining API sameness moved it again. "The same dangerous API" read
+        # two ways -- the same call target, or the same effect -- and measured
+        # 3 of 3 against a stale corpus, the effect reading won: a delete call
+        # swapped for a different delete call was classified anchored, with
+        # every pass noticing the swap and rationalising it. Unanimity cannot
+        # catch that, because the passes agreed; only the rule can.
+        #
+        # Largest generated plugin projection is 34,489 characters (the Codex
         # TOML, whose escaping is the widest); retain it with small headroom.
-        # This is the largest prompt in the kit by some margin -- about 13
+        # This is the largest prompt in the kit by some margin -- about 14
         # percent above configuration-automation at 30,250 -- and it has grown
-        # five times across two sittings. That trend is the thing to watch,
-        # not any single raise: the anchor-unanimity change was measured at
-        # +715 characters, 129 of which came straight back out by tightening
-        # the new prose, and the rest is the rule itself. Every section is
-        # load-bearing safety contract or a measured correctness rule, so the
-        # honest ways down are a compaction pass with its own measurement, or
-        # splitting the workflow, never a quiet deletion or an omit marker
-        # chosen to dodge this number.
-        return 34_400
+        # six times across two sittings, twice in this one. That trend is the
+        # thing to watch, not any single raise: both raises here paid for a
+        # measured correctness rule, and 222 characters of the 721 they asked
+        # for came back out by tightening the new prose and dropping a line
+        # the new rule had made redundant. Every section is load-bearing
+        # safety contract or a measured correctness rule, so the honest ways
+        # down are a compaction pass with its own measurement, or splitting
+        # the workflow, never a quiet deletion or an omit marker chosen to
+        # dodge this number. At this size the next raise should be the
+        # compaction pass instead.
+        return 34_700
     if agent_id == "oss-upgrade-investigator":
         # Exact compact VersionUpgrade candidate/detail masks add source-level
         # prompt bytes while avoiding much larger unbounded response bodies.
