@@ -515,81 +515,46 @@ def _prompt_budget(relative_path: str) -> int:
         # Preserve the evidence ledger and dual human/structured response modes.
         return 20_050
     if agent_id == "continuous-pentesting":
-        # The prompt is mostly safety contract, and none of it compacts well:
-        # the rules that keep the agent from sending its own request, from
-        # reading an absent observation as a false positive, and from claiming
-        # production exploitability are the reason this agent is publishable
-        # at all. The six cited decision-procedure fields and the fixed exhibit
-        # headings are the deliverable. The application-wide path prefix step
-        # is also uncompactable: without it the agent reports the bare
-        # registered path, which is the wrong path on any application that
-        # sets a global prefix, and the framework markers are what make the
-        # step work across frameworks rather than one. Two further rules are
-        # also uncompactable: the authorization locus must be reported as a
-        # located fact rather than a working control, and cross-pass agreement
-        # must be compared on a normalized path, bounded so it never merges
-        # two different routes. Both are stated with the reasoning, because a
-        # bare prohibition is the kind a model talks itself out of. Largest
-        # A fourth rule is equally uncompactable: one registration line is
-        # often reachable under several verbs, and naming one of them
-        # under-reports the attack surface silently, since that failure only
-        # ever misses a route and never invents one. The tier-2 invocation and
-        # the opt-in escalation carry their own warnings, the dependency
-        # between the escalation and its generated check, and the limit of
-        # what redaction removes -- recognised credentials, not every secret.
-        # Overstating that last one would have a reader hand on an evidence
-        # directory believing it safe to share.
+        # The largest prompt in the kit, and most of it is safety contract
+        # rather than guidance. Before cutting anything here, note that these
+        # do not compact without changing what the agent will do:
         #
-        # The anchor check is the last uncompactable piece: a finding cites a
-        # line, the code may have moved, and the rule for deciding whether the
-        # cited construct is still present has to state its own basis or a
-        # reader cannot tell a live answer from one about deleted code.
+        #   - the rules keeping it from sending its own request, from reading
+        #     an absent observation as a false positive, and from claiming
+        #     production exploitability
+        #   - the six cited decision-procedure fields and the exhibit headings,
+        #     which are the deliverable
+        #   - the application-wide path prefix step, without which the agent
+        #     reports a path that is wrong wherever a global prefix is set
+        #   - every verb reaching one registration line, since naming one
+        #     under-reports the surface and only ever misses a route
+        #   - the authorization locus as a located fact, never a working control
+        #   - cross-pass agreement compared on a normalized path, bounded so it
+        #     cannot merge two distinct routes into a false unanimity
+        #   - what the anchor means by the same API: the same call target, not
+        #     the same effect. Passes agree on the wrong answer otherwise, so
+        #     unanimity cannot catch it and only the rule can
+        #   - the limit of what redaction removes, which is recognised
+        #     credentials and not every secret. Overstating it would have a
+        #     reader share an evidence directory believing it safe
         #
-        # Putting the anchor under the route's unanimity discipline is what
-        # moved the number last: an anchor that disagrees with itself across
-        # passes decides whether a route is derived at all, so a schema and a
-        # rule that cannot express the disagreement buy the whole downstream
-        # answer on a split the reader never sees.
+        # Each is stated with its reasoning, because a bare prohibition is the
+        # kind a model talks itself out of.
         #
-        # Defining API sameness moved it again. "The same dangerous API" read
-        # two ways -- the same call target, or the same effect -- and measured
-        # 3 of 3 against a stale corpus, the effect reading won: a delete call
-        # swapped for a different delete call was classified anchored, with
-        # every pass noticing the swap and rationalising it. Unanimity cannot
-        # catch that, because the passes agreed; only the rule can.
+        # The request plan is the one addition that buys a capability rather
+        # than a correctness rule. Its shape rules live in the structured
+        # output contract, where a malformed plan is rejected rather than
+        # discouraged, and the prompt carries only what the agent must decide.
+        # Prose is the expensive place to put a rule a schema can enforce.
         #
-        # Reading the scan's own entry_points and reporting whether it agrees
-        # with the derived route is the last addition. It is a standing
-        # measurement -- scanner route accuracy against agent route accuracy,
-        # on the customer's code -- and `differs` is a signal nothing else
-        # surfaces. The field never replaces the derived route: measured on a
-        # pinned application, 2 of 11 resolved routes were ones no scanner
-        # frontend can emit, so preferring the stored field would discard them.
-        #
-        # This is the first raise paid for partly out of compaction rather than
-        # entirely out of headroom, which is what the note below asked for. The
-        # addition measured +515 characters and a compaction pass gave back
-        # 303 of them, cutting justification clauses only: every one of the 65
-        # phrases the tests pin to this prompt still appears verbatim, which is
-        # the check that makes a compaction pass safe to do at all.
-        #
-        # Largest generated plugin projection is 34,489 characters (the Codex
-        # TOML, whose escaping is the widest); retain it with small headroom.
-        # This is the largest prompt in the kit by some margin -- about 14
-        # percent above configuration-automation at 30,250 -- and it has grown
-        # six times across two sittings, twice in this one. That trend is the
-        # thing to watch, not any single raise: both raises here paid for a
-        # measured correctness rule, and 222 characters of the 721 they asked
-        # for came back out by tightening the new prose and dropping a line
-        # the new rule had made redundant. Every section is load-bearing
-        # safety contract or a measured correctness rule, so the honest ways
-        # down are a compaction pass with its own measurement, or splitting
-        # the workflow, never a quiet deletion or an omit marker chosen to
-        # dodge this number. The compaction pass this note asked for has now
-        # happened once and returned 303 characters; the next one is a
-        # restructuring job, not a trim of redundant clauses, and it wants its
-        # own change rather than a ride alongside a feature.
-        return 34_800
+        # Measured against the Codex TOML, whose escaping is the widest. The
+        # headroom is deliberately small. This number has moved up repeatedly
+        # and every move was argued on its own; the trend is the thing to
+        # watch. The honest ways down are a compaction pass that measures what
+        # it returned, or splitting the workflow -- never a quiet deletion or
+        # an omit marker chosen to dodge the number. The next change here
+        # should be that restructuring pass rather than another raise.
+        return 36_100
     if agent_id == "oss-upgrade-investigator":
         # Exact compact VersionUpgrade candidate/detail masks add source-level
         # prompt bytes while avoiding much larger unbounded response bodies.

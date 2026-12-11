@@ -349,6 +349,79 @@ def validate_structured_output_payload(
     errors.extend(_evidence_query_ledger_errors(payload))
     errors.extend(_evidence_gap_contract_errors(contract, payload))
     errors.extend(_anchor_contract_errors(payload))
+    errors.extend(_request_plan_errors(payload))
+    return errors
+
+
+FRAMING_HEADERS = frozenset({"content-length", "transfer-encoding"})
+
+
+def _request_plan_errors(payload: dict[str, Any]) -> list[str]:
+    """Enforce the loader rules a JSON Schema cannot express.
+
+    The agent writes this document and something else consumes it, so a plan
+    that is merely well-shaped is worth nothing: the loader refuses it and the
+    run produces no attempt. These are the refusals that survive schema
+    validation -- a control pair that is not a pair, an empty derivation note,
+    framing headers that stop the two requests being comparable, and a route
+    made only of variables, which names no endpoint.
+    """
+
+    routes = payload.get("route_derivations")
+    if not isinstance(routes, list):
+        return []
+
+    errors: list[str] = []
+    for route in routes:
+        if not isinstance(route, dict):
+            continue
+        plan = route.get("request_plan")
+        if not isinstance(plan, dict):
+            continue
+        where = f"route_derivations: finding {route.get('finding_uuid')} request_plan"
+
+        pair = []
+        for side in ("baseline", "attack"):
+            request = plan.get(side)
+            if not isinstance(request, dict):
+                errors.append(f"{where}: {side} is required")
+                continue
+            pair.append((side, request))
+            for field in ("method", "path"):
+                value = request.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    errors.append(f"{where}: {side}.{field} must be non-empty")
+        if len(pair) == 2:
+            methods = {request.get("method") for _, request in pair}
+            if len(methods) > 1:
+                errors.append(
+                    f"{where}: baseline and attack must share the same method to "
+                    "be a control pair; got " + ", ".join(sorted(str(m) for m in methods))
+                )
+
+        note = plan.get("baseline_derivation")
+        if not isinstance(note, str) or not note.strip():
+            errors.append(
+                f"{where}: baseline_derivation must say how the baseline was "
+                "derived from the attack; the loader refuses an empty one"
+            )
+
+        for entry in plan.get("entry_points") or []:
+            if not isinstance(entry, dict):
+                continue
+            path = entry.get("path")
+            if not isinstance(path, str) or not path.strip():
+                errors.append(f"{where}: an entry_points path must be non-empty")
+                continue
+            segments = [seg for seg in path.split("/") if seg]
+            if segments and all(
+                seg.startswith(("{", ":")) or seg.endswith("}") for seg in segments
+            ):
+                errors.append(
+                    f"{where}: entry_points route {path} is made only of path "
+                    "variables, so it names no endpoint and is refused"
+                )
+
     return errors
 
 
@@ -1104,6 +1177,63 @@ def _findings_under_validation_schema() -> dict[str, Any]:
     }
 
 
+def _http_request_schema() -> dict[str, Any]:
+    """One request of a control pair, in the shape the validator's loader takes.
+
+    No headers. A strict host schema cannot carry a free-form map, and the
+    named-property alternative requires every header present, so an unset one
+    is emitted as null -- which the loader decodes to an empty string and
+    refuses, because a header sent empty is dropped by one client and defaulted
+    by another, and the evidence would record a header that was never sent as
+    written. Measured against the loader: a null-valued header is refused, and
+    both an absent `headers` and a whole-object null are accepted. So the agent
+    emits none and the plan carries `"headers": null`, which is a shape known
+    to be accepted rather than one inferred to be.
+    """
+
+    return _with_nullable(
+        _strict_object_schema(
+            {
+                "method": _nullable_string(),
+                "path": _nullable_string(),
+                "body": _nullable_string(),
+            }
+        ),
+        nullable=True,
+    )
+
+
+def _request_plan_schema() -> dict[str, Any]:
+    """An agent-written request pair, replacing the finding's stored reproduction.
+
+    The loader refuses unknown fields, so every member here is one it accepts
+    and nothing else may be added. Shape lives here rather than in the prompt
+    because a schema refuses a malformed plan where prose only asks for a
+    well-formed one, and because the prompt has no room to describe a dozen
+    rules it cannot enforce.
+    """
+
+    return _with_nullable(
+        _strict_object_schema(
+            {
+                "baseline": _http_request_schema(),
+                "attack": _http_request_schema(),
+                "baseline_derivation": _nullable_string(),
+                "entry_points": {
+                    "type": ["array", "null"],
+                    "items": _strict_object_schema(
+                        {
+                            "method": _nullable_string(),
+                            "path": _nullable_string(),
+                        }
+                    ),
+                },
+            }
+        ),
+        nullable=True,
+    )
+
+
 def _anchor_schema() -> dict[str, Any]:
     """Whether the cited code is still there, and what that rests on.
 
@@ -1237,6 +1367,7 @@ def _route_derivations_schema() -> dict[str, Any]:
                         }
                     ),
                 },
+                "request_plan": _request_plan_schema(),
                 "entry_points": _with_nullable(
                     _strict_object_schema(
                         {
