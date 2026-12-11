@@ -541,3 +541,111 @@ def test_agent_api_enforcement_hook_allows_attributed_and_nonexecuting_text():
             command=command,
         )
         assert completed.stdout == ""
+
+
+def test_agent_api_enforcement_hook_permits_the_mandated_capability_preflight():
+    """The kit's own setup text mandates `endorctl agent api --help` as a
+    fail-closed preflight, so the hook must not deny it.
+
+    `--help` prints the command's usage and reads no Endor resource, so there
+    is nothing for an agent id to attribute. Denying it makes an agent that
+    obeys its instructions abort before its first lookup.
+    """
+
+    claude_environment = os.environ.copy()
+    claude_environment["CLAUDE_PLUGIN_ROOT"] = "/tmp/endor-plugin"
+    claude = _run_agent_api_enforcement_hook(
+        event="PreToolUse",
+        command="endorctl agent api --help",
+        environment=claude_environment,
+    )
+    assert claude.stdout == ""
+
+    for event, command in (
+        ("PreToolUse", "endorctl agent api --help"),
+        ("BeforeTool", "endorctl agent api --help"),
+        ("beforeShellExecution", "endorctl agent api --help"),
+        ("PreToolUse", "/Users/example/endorctl agent api --help"),
+        ("PreToolUse", "npx -y endorctl agent api --help"),
+        ("PreToolUse", "endorctl agent api list --help"),
+    ):
+        completed = _run_agent_api_enforcement_hook(event=event, command=command)
+        assert completed.stdout == "", f"{event}: {command}"
+
+
+def test_agent_api_enforcement_hook_still_denies_unattributed_reads_near_help():
+    """Permitting the preflight must not open a door for real reads."""
+
+    for command in (
+        "endorctl agent api list -r Finding -n example",
+        "endorctl agent api list -r Finding -n example --helpful",
+        "endorctl agent api --help; endorctl agent api list -r Finding -n example",
+        "endorctl api --help && endorctl api list -r Finding -n example",
+    ):
+        completed = _run_agent_api_enforcement_hook(
+            event="PreToolUse",
+            command=command,
+        )
+        assert json.loads(completed.stdout)["decision"] == "deny", command
+
+
+def test_help_as_a_flag_value_does_not_buy_an_unattributed_read():
+    """`--help` only short-circuits when the CLI parses it as a flag.
+
+    endorctl parses with pflag, so a `--help` sitting in the value position of
+    a value-taking flag is consumed as that flag's value and never sets the
+    help flag: the real query runs. Permitting the preflight by testing
+    membership would hand an unattributed read a one-token disguise, so the
+    hook matches the shape of the mandated call instead -- `--help`, and at
+    most a bare subcommand beside it.
+    """
+
+    for command in (
+        "endorctl agent api list -r Finding -n ex --filter --help "
+        "--filter 'context.type==CONTEXT_TYPE_MAIN' -o json",
+        "endorctl agent api list -r Finding -n ex --field-mask --help "
+        "--field-mask uuid",
+        "endorctl agent api list -r Finding -n --help",
+        "endorctl agent api -- --help",
+        "endorctl agent api list --help -r Finding -n ex",
+        "endorctl agent api --help=true list -r Finding -n ex",
+    ):
+        completed = _run_agent_api_enforcement_hook(
+            event="PreToolUse",
+            command=command,
+        )
+        assert completed.stdout != "", f"permitted an unattributed read: {command}"
+        assert json.loads(completed.stdout)["decision"] == "deny", command
+
+
+def test_a_token_the_shell_will_expand_is_not_a_preflight():
+    """The hook's tokens are not the shell's argv, and the gap is exploitable.
+
+    `shlex.split` leaves `{a,b,c}` as one token. The shell expands it into
+    three argv words before endorctl ever runs. So a single token that looks
+    like a bare subcommand to the hook can carry a value-taking flag and a
+    real query into the process: in
+    `endorctl agent api {list,Project,--log-level} --help`, the brace expands,
+    `--log-level` takes `--help` as its value, the help flag never sets, and
+    an unattributed read runs while the hook has already permitted it.
+
+    This is the same error as reading `--help` by membership, one layer down:
+    there, the hook's parse disagreed with endorctl's; here, it disagrees with
+    the shell's. A genuine preflight's subcommand is a plain word, so anything
+    carrying a character the shell would act on is not one.
+    """
+
+    for command in (
+        "endorctl agent api {list,Project,--log-level} --help",
+        "endorctl agent api {list,-n,ex} --help",
+        "endorctl agent api $(printf list) --help",
+        "endorctl agent api `printf list` --help",
+        "endorctl agent api li*t --help",
+        "endorctl agent api ~root --help",
+    ):
+        result = _run_agent_api_enforcement_hook(
+            event="PreToolUse", command=command
+        )
+        assert result.stdout.strip(), (
+            f"permitted a shell-expanding token: {command}"
+        )
