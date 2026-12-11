@@ -5960,9 +5960,9 @@
           "sha256": "0c030245d1afdf4e8e204d7b9fbe1af91ad2891f5733117011b680a55447c941"
         },
         {
-          "bytes": 4757,
+          "bytes": 6615,
           "path": "plugins/antigravity/endor-labs-agent-kit/hooks/enforce-agent-api.sh",
-          "sha256": "9452088a41185547a9a8de9a5d6bf1546821b426a3a95eedcc6f8d63ad49b502"
+          "sha256": "f002e01cc9b4f5687d4cbb92eeba7069ee45df1a0dcf82f851f922cf8a9acc4d"
         },
         {
           "bytes": 15366,
@@ -6287,9 +6287,9 @@
           "sha256": "0c030245d1afdf4e8e204d7b9fbe1af91ad2891f5733117011b680a55447c941"
         },
         {
-          "bytes": 4757,
+          "bytes": 6615,
           "path": "plugins/claude/endor-labs-agent-kit/hooks/enforce-agent-api.sh",
-          "sha256": "9452088a41185547a9a8de9a5d6bf1546821b426a3a95eedcc6f8d63ad49b502"
+          "sha256": "f002e01cc9b4f5687d4cbb92eeba7069ee45df1a0dcf82f851f922cf8a9acc4d"
         },
         {
           "bytes": 1073,
@@ -6724,9 +6724,9 @@
           "sha256": "0c030245d1afdf4e8e204d7b9fbe1af91ad2891f5733117011b680a55447c941"
         },
         {
-          "bytes": 4757,
+          "bytes": 6615,
           "path": "plugins/codex/endor-labs-agent-kit/hooks/enforce-agent-api.sh",
-          "sha256": "9452088a41185547a9a8de9a5d6bf1546821b426a3a95eedcc6f8d63ad49b502"
+          "sha256": "f002e01cc9b4f5687d4cbb92eeba7069ee45df1a0dcf82f851f922cf8a9acc4d"
         },
         {
           "bytes": 1099,
@@ -6878,9 +6878,9 @@
           "sha256": "0c030245d1afdf4e8e204d7b9fbe1af91ad2891f5733117011b680a55447c941"
         },
         {
-          "bytes": 4757,
+          "bytes": 6615,
           "path": "hooks/enforce-agent-api.sh",
-          "sha256": "9452088a41185547a9a8de9a5d6bf1546821b426a3a95eedcc6f8d63ad49b502"
+          "sha256": "f002e01cc9b4f5687d4cbb92eeba7069ee45df1a0dcf82f851f922cf8a9acc4d"
         },
         {
           "bytes": 686,
@@ -7295,9 +7295,9 @@
           "sha256": "0c030245d1afdf4e8e204d7b9fbe1af91ad2891f5733117011b680a55447c941"
         },
         {
-          "bytes": 4757,
+          "bytes": 6615,
           "path": "plugins/gemini/endor-labs-agent-kit/hooks/enforce-agent-api.sh",
-          "sha256": "9452088a41185547a9a8de9a5d6bf1546821b426a3a95eedcc6f8d63ad49b502"
+          "sha256": "f002e01cc9b4f5687d4cbb92eeba7069ee45df1a0dcf82f851f922cf8a9acc4d"
         },
         {
           "bytes": 1195,
