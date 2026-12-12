@@ -391,6 +391,20 @@ def _request_plan_errors(payload: dict[str, Any]) -> list[str]:
                 value = request.get(field)
                 if not isinstance(value, str) or not value.strip():
                     errors.append(f"{where}: {side}.{field} must be non-empty")
+            body = request.get("body")
+            if isinstance(body, str) and body.strip():
+                # A plan carries no headers, and nothing downstream supplies a
+                # content type for a supplied pair the way it does for a parsed
+                # reproduction. An untyped body is not read by any target that
+                # needs the type to parse it, so both requests answer alike and
+                # the finding reads NOT_CONFIRMED for a reason that has nothing
+                # to do with the weakness. Refusing the shape keeps that a
+                # reported gap rather than a quiet wrong answer.
+                errors.append(
+                    f"{where}: {side} carries a request body, which would be "
+                    "sent with no content type and read by nothing; record the "
+                    "finding as a gap instead of writing a plan for it"
+                )
         if len(pair) == 2:
             methods = {request.get("method") for _, request in pair}
             if len(methods) > 1:
