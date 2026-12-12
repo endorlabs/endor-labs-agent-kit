@@ -19,6 +19,7 @@ EXPECTED_IDENTITIES = {
             "repository-dependency-reviewer",
         ),
     ),
+    "continuous-pentesting": ("Continuous Pentesting", ()),
     "findings-browser": ("Findings Browser", ()),
     "malware-responder": ("Malware Responder", ("malware-response",)),
     "oss-upgrade-investigator": ("OSS Upgrade Investigator", ("upgrade-impact-analysis",)),
@@ -53,7 +54,7 @@ RETIRED_CUSTOMER_NAMES = (
 )
 
 
-def test_source_catalog_exposes_only_the_eleven_canonical_agent_identities():
+def test_source_catalog_exposes_only_the_canonical_agent_identities():
     source_root = repo_root() / "source" / "agents"
     recipes = {
         path.parent.name: load_recipe(path)

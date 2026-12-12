@@ -19,10 +19,6 @@
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
         },
         {
-          "host": "codex",
-          "command": "Use /plugins to find and install Endor Labs Agent Kit from the public Codex Plugins Directory."
-        },
-        {
           "host": "cursor",
           "command": "/add-plugin endorlabs"
         },
@@ -53,10 +49,6 @@
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
         },
         {
-          "host": "codex",
-          "command": "Use /plugins to find and install Endor Labs Agent Kit from the public Codex Plugins Directory."
-        },
-        {
           "host": "cursor",
           "command": "/add-plugin endorlabs"
         },
@@ -84,10 +76,6 @@
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
         },
         {
-          "host": "codex",
-          "command": "Use /plugins to find and install Endor Labs Agent Kit from the public Codex Plugins Directory."
-        },
-        {
           "host": "cursor",
           "command": "/add-plugin endorlabs"
         },
@@ -98,6 +86,33 @@
       ],
       "legacy_ids": [
         "probe-droid"
+      ]
+    },
+    {
+      "id": "continuous-pentesting",
+      "name": "Continuous Pentesting",
+      "audience": "appsec",
+      "category": "Triage",
+      "short_description": "Derives the route and inputs for an AI SAST finding, reads the recorded request transcript, and always returns a decision procedure.",
+      "description": "Validates an Endor AI SAST finding against a reachable test application. It\nreads the application source to derive the HTTP route and request inputs that\nreach the reported handler, each cited to a file and line; it reads the\nrequest transcript recorded by endorctl; and it reports either a recorded\nrequest pair in which the attack response differs from the control response,\nor a decision procedure a human can run to settle the finding themselves. The\nagent never sends requests itself and never declares a finding a false\npositive.\n",
+      "endorctl_min_version": "1.7.1088",
+      "version": "0.1.0",
+      "authors": [
+        "Endor Labs"
+      ],
+      "install": [
+        {
+          "host": "claude-code",
+          "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
+        },
+        {
+          "host": "cursor",
+          "command": "/add-plugin endorlabs"
+        },
+        {
+          "host": "antigravity",
+          "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
+        }
       ]
     },
     {
@@ -116,10 +131,6 @@
         {
           "host": "claude-code",
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
-        },
-        {
-          "host": "codex",
-          "command": "Use /plugins to find and install Endor Labs Agent Kit from the public Codex Plugins Directory."
         },
         {
           "host": "cursor",
@@ -154,10 +165,6 @@
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
         },
         {
-          "host": "codex",
-          "command": "Use /plugins to find and install Endor Labs Agent Kit from the public Codex Plugins Directory."
-        },
-        {
           "host": "cursor",
           "command": "/add-plugin endorlabs"
         },
@@ -183,10 +190,6 @@
         {
           "host": "claude-code",
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
-        },
-        {
-          "host": "codex",
-          "command": "Use /plugins to find and install Endor Labs Agent Kit from the public Codex Plugins Directory."
         },
         {
           "host": "cursor",
@@ -219,10 +222,6 @@
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
         },
         {
-          "host": "codex",
-          "command": "Use /plugins to find and install Endor Labs Agent Kit from the public Codex Plugins Directory."
-        },
-        {
           "host": "cursor",
           "command": "/add-plugin endorlabs"
         },
@@ -251,10 +250,6 @@
         {
           "host": "claude-code",
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
-        },
-        {
-          "host": "codex",
-          "command": "Use /plugins to find and install Endor Labs Agent Kit from the public Codex Plugins Directory."
         },
         {
           "host": "cursor",
@@ -287,10 +282,6 @@
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
         },
         {
-          "host": "codex",
-          "command": "Use /plugins to find and install Endor Labs Agent Kit from the public Codex Plugins Directory."
-        },
-        {
           "host": "cursor",
           "command": "/add-plugin endorlabs"
         },
@@ -316,10 +307,6 @@
         {
           "host": "claude-code",
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
-        },
-        {
-          "host": "codex",
-          "command": "Use /plugins to find and install Endor Labs Agent Kit from the public Codex Plugins Directory."
         },
         {
           "host": "cursor",
@@ -350,10 +337,6 @@
         {
           "host": "claude-code",
           "command": "/plugin marketplace add endorlabs/ai-plugins\n/plugin install endor-labs-agent-kit@endorlabs\n/reload-plugins"
-        },
-        {
-          "host": "codex",
-          "command": "Use /plugins to find and install Endor Labs Agent Kit from the public Codex Plugins Directory."
         },
         {
           "host": "cursor",

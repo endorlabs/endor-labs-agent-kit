@@ -21,7 +21,7 @@
               "sha256": "e2d7779cc225d248c72d355a9ff31d822e3f016cd44c2189f6f6d0f9d5a8606a"
             },
             {
-              "bytes": 27015,
+              "bytes": 27037,
               "path": "claude-code/ai-sast-remediation/ai-sast-remediation-evidence-check.md",
               "profile_contract_digest": "efb7c853f30e1b6814e5562c080d6f166be40a98d0e5e04a93e72c70a174c4a6",
               "profile_gate_validator": {
@@ -29,10 +29,10 @@
                 "version": "1"
               },
               "profile_id": "evidence-check",
-              "sha256": "8d5c6e22203a525e2b95a5b39e0a850caa84e3fc01c8a5b3ba4c58e276255265"
+              "sha256": "62967e40aeb01014e198bb7877572b3cbcb4fcae0f55276bccd4d70e0d2619fb"
             },
             {
-              "bytes": 26718,
+              "bytes": 26740,
               "path": "claude-code/ai-sast-remediation/ai-sast-remediation-resolve-scope.md",
               "profile_contract_digest": "b640416cf30b6f1cbe993bb6492a7e214c9ec10e7812a9ab6564e5d16d4f04ef",
               "profile_gate_validator": {
@@ -40,10 +40,10 @@
                 "version": "1"
               },
               "profile_id": "resolve-scope",
-              "sha256": "bbda69cdcbd53b5ef856a15b4ad1df65b60fcf28b94833cf700e139a9d0717b4"
+              "sha256": "8b9e070fbe84b33f99804f6f0267a74cd5d69c3d7405639c6a375c94b80372d3"
             },
             {
-              "bytes": 39095,
+              "bytes": 39117,
               "path": "claude-code/ai-sast-remediation/ai-sast-remediation-selection-plan.md",
               "profile_contract_digest": "4f95de1dfa6451c03fef68d4b27fd725fe6de5abce8b116bfa18a6c4ce4fce65",
               "profile_gate_validator": {
@@ -51,12 +51,12 @@
                 "version": "1"
               },
               "profile_id": "selection-plan",
-              "sha256": "788263d26373945c86f209edf5b4e37d1bfb1391ccc09b0f49f51411ec9f6dac"
+              "sha256": "9868eac5f054d228a358c86f02f97c74096d5aeac1268d5f47717e7a3f232a68"
             },
             {
-              "bytes": 82237,
+              "bytes": 82259,
               "path": "claude-code/ai-sast-remediation/ai-sast-remediation.md",
-              "sha256": "f8a9d56c0e1a37ef475a71b1c8cb25658db2493d3dc8a1e3447c1b2d0753dc33"
+              "sha256": "7ed802939f7492710b41be188f534a4aa953eb502d48f69ec01b0f7b0d00e664"
             },
             {
               "bytes": 10807,
@@ -178,7 +178,7 @@
               "sha256": "df8cc0de5ffcdb32c3dc4697d96f76e5bfde6d0aaffe7df48d3e5e695b65b9ef"
             },
             {
-              "bytes": 42344,
+              "bytes": 42366,
               "path": "claude-code/cicd-posture/cicd-posture-posture.md",
               "profile_contract_digest": "434b76ed656e5674412fdc61e599cbc322ee6f5b160095cb1be0b0a22f4f7f94",
               "profile_gate_validator": {
@@ -186,12 +186,12 @@
                 "version": "1"
               },
               "profile_id": "posture",
-              "sha256": "0552ae95acd47322d7ebb35de368e1dcf84596f7cd69f441eeba1c678af38dc2"
+              "sha256": "a276472d1210806b0ec616da136550348ade144466d0644d75d95d6320b8d399"
             },
             {
-              "bytes": 46858,
+              "bytes": 46880,
               "path": "claude-code/cicd-posture/cicd-posture.md",
-              "sha256": "80240cde8526efc5d74b397409cfe9cec5ed7f5434d36380657f775c3f7ff67c"
+              "sha256": "fc2025d1b56a847dcf139514c9b12bb34acfdeb7c777bda6acba85a41de6680b"
             },
             {
               "bytes": 2118,
@@ -279,7 +279,7 @@
               "sha256": "a825cf16cc1d1a74948f48bf77847501ccd68df4abf80ffd4f48312b8c23ea53"
             },
             {
-              "bytes": 19739,
+              "bytes": 19761,
               "path": "claude-code/configuration-automation/configuration-automation-evidence-check.md",
               "profile_contract_digest": "ab790500abd7eaecdb42e679763210208734f64ecfb00d95093a8c79b156d5c0",
               "profile_gate_validator": {
@@ -287,12 +287,12 @@
                 "version": "1"
               },
               "profile_id": "evidence-check",
-              "sha256": "f15c990717d679286750e785288ebf9f3d55a11f63fc6d6c34f5ebdb77738c66"
+              "sha256": "8c5e8bde180e07f1b7f9035d1545dd61b28bf15b2325849631bdd37ce339ba80"
             },
             {
-              "bytes": 100031,
+              "bytes": 100053,
               "path": "claude-code/configuration-automation/configuration-automation.md",
-              "sha256": "366a36df6b07e5f0bdf64c4a0a4f342732fccb27f81d14b51048281ba5fbff0b"
+              "sha256": "a237b7583cac0f9b410baf67b565aa14a708ac01bbc15e1411446996ad98cb8c"
             },
             {
               "bytes": 2355,
@@ -374,6 +374,64 @@
       "version": "0.1.0"
     },
     {
+      "audience": "appsec",
+      "authors": [
+        "Endor Labs"
+      ],
+      "category": "Triage",
+      "description": "Validates an Endor AI SAST finding against a reachable test application. It\nreads the application source to derive the HTTP route and request inputs that\nreach the reported handler, each cited to a file and line; it reads the\nrequest transcript recorded by endorctl; and it reports either a recorded\nrequest pair in which the attack response differs from the control response,\nor a decision procedure a human can run to settle the finding themselves. The\nagent never sends requests itself and never declares a finding a false\npositive.\n",
+      "editions": [
+        {
+          "artifacts": [
+            {
+              "bytes": 2508,
+              "path": "claude-code/continuous-pentesting/README.md",
+              "sha256": "a9a081b49fcb066e7cfb8791955734b408e9a5573a5011881e52c16a56a59b81"
+            },
+            {
+              "bytes": 6099,
+              "path": "claude-code/continuous-pentesting/actions.yaml",
+              "sha256": "0e1562fd23538c38842a668a252147bb063765f94d37af3d0603bb83ac485637"
+            },
+            {
+              "bytes": 8442,
+              "path": "claude-code/continuous-pentesting/architecture.svg",
+              "sha256": "90824756af00e7465980679421fa4d9b78108182b6b293c9b2507483df1adfec"
+            },
+            {
+              "bytes": 52017,
+              "path": "claude-code/continuous-pentesting/continuous-pentesting.md",
+              "sha256": "737dd32ef529f2cdd2d0bba2aa9216250d58bc4c0391a8a2d98cf1c6d8389f8d"
+            },
+            {
+              "bytes": 1782,
+              "path": "claude-code/continuous-pentesting/endorctl-setup.md",
+              "sha256": "c73955c189130b82e1215fdae97d4abe64dd65f7a6310e069d3d6b9b16071ea8"
+            },
+            {
+              "bytes": 34235,
+              "path": "claude-code/continuous-pentesting/runtime/summarize_endor_artifact.py",
+              "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
+            }
+          ],
+          "id": "enterprise-edition",
+          "name": "Enterprise Edition",
+          "path": "claude-code/continuous-pentesting",
+          "requires_endorctl": ">=1.7.1088"
+        }
+      ],
+      "host": "claude-code",
+      "id": "continuous-pentesting",
+      "name": "Continuous Pentesting",
+      "requires_endorctl": ">=1.7.1088",
+      "short_description": "Derives the route and inputs for an AI SAST finding, reads the recorded request transcript, and always returns a decision procedure.",
+      "source": {
+        "builder_recipe": "source/agents/continuous-pentesting/recipe.yaml",
+        "recipe_schema_version": 2
+      },
+      "version": "0.1.0"
+    },
+    {
       "audience": "developer",
       "authors": [
         "Endor Labs"
@@ -394,7 +452,7 @@
               "sha256": "1b73a837c210eb139a9a12695d538849858517eb1a11487945c9c4a5ea7547f7"
             },
             {
-              "bytes": 16194,
+              "bytes": 16216,
               "path": "claude-code/dependency-reviewer/developer-edition/dependency-reviewer-package-decision.md",
               "profile_contract_digest": "96ac0d84132ee0afa36226d330ed075b1baf8708ce7c9be9673ebb88ce01520f",
               "profile_gate_validator": {
@@ -402,10 +460,10 @@
                 "version": "1"
               },
               "profile_id": "package-decision",
-              "sha256": "303d8135b9b490f006b56737f9e73476b147b698734fc09a819be31790fee16c"
+              "sha256": "711aca67ae91d527f359c7764d29761b5b8c7a1efcfdb71a320c362c590c35b2"
             },
             {
-              "bytes": 15846,
+              "bytes": 15868,
               "path": "claude-code/dependency-reviewer/developer-edition/dependency-reviewer-package-risk.md",
               "profile_contract_digest": "b2f7857a34453e607124895268e1d0f05926e51f1bfae9a9d3de68ee41ca39ed",
               "profile_gate_validator": {
@@ -413,10 +471,10 @@
                 "version": "1"
               },
               "profile_id": "package-risk",
-              "sha256": "c54ede5b591a2e662a3c675228fbd7e352713e160bca3dc3ba9f2b794b5921ae"
+              "sha256": "a5855586fe13c08f55bab1083d3640308ea939ea4540e82cae5b35a855f975bf"
             },
             {
-              "bytes": 17383,
+              "bytes": 17405,
               "path": "claude-code/dependency-reviewer/developer-edition/dependency-reviewer-repository-review.md",
               "profile_contract_digest": "d37ff2c16b48c8be3936d445520ea8a26beb99fb9096afb59e3c83504062be2e",
               "profile_gate_validator": {
@@ -424,12 +482,12 @@
                 "version": "1"
               },
               "profile_id": "repository-review",
-              "sha256": "31b4f6189db9a838e4ead611322dcdf1b2ad8b1a4f59108eded0ef405bb5cfa2"
+              "sha256": "f448569bdad5db48953369c3e4e3726459e706e2741742def44efd54f7317a7d"
             },
             {
-              "bytes": 45860,
+              "bytes": 45882,
               "path": "claude-code/dependency-reviewer/developer-edition/dependency-reviewer.md",
-              "sha256": "c7889c025c89b0f9ea4a0bbff8edfa45244337bc552af94713b6f8c77c2090a3"
+              "sha256": "167794946286e40e4d06fd4d7564eb0caf8611f028edde82fe6e260d4abed0bd"
             },
             {
               "bytes": 1839,
@@ -508,7 +566,7 @@
               "sha256": "1b73a837c210eb139a9a12695d538849858517eb1a11487945c9c4a5ea7547f7"
             },
             {
-              "bytes": 16097,
+              "bytes": 16119,
               "path": "claude-code/dependency-reviewer/enterprise-edition/dependency-reviewer-package-decision.md",
               "profile_contract_digest": "96ac0d84132ee0afa36226d330ed075b1baf8708ce7c9be9673ebb88ce01520f",
               "profile_gate_validator": {
@@ -516,10 +574,10 @@
                 "version": "1"
               },
               "profile_id": "package-decision",
-              "sha256": "0a8e3f66fb72cb7744f93612883893e09ea358b1216c4c7cfa065d7ea02b57a8"
+              "sha256": "f22c701db55805820a08b043596ac8a1529cac411696fa780db20dbfc7f68c2b"
             },
             {
-              "bytes": 15749,
+              "bytes": 15771,
               "path": "claude-code/dependency-reviewer/enterprise-edition/dependency-reviewer-package-risk.md",
               "profile_contract_digest": "b2f7857a34453e607124895268e1d0f05926e51f1bfae9a9d3de68ee41ca39ed",
               "profile_gate_validator": {
@@ -527,10 +585,10 @@
                 "version": "1"
               },
               "profile_id": "package-risk",
-              "sha256": "36d37bd7323d40de375cbac0f575be35338147f2a4029412e321eb381e0e80b9"
+              "sha256": "1c194c570db49755ad46f744a656e4d9158febaa36f62bf0968a29f172e46485"
             },
             {
-              "bytes": 17286,
+              "bytes": 17308,
               "path": "claude-code/dependency-reviewer/enterprise-edition/dependency-reviewer-repository-review.md",
               "profile_contract_digest": "d37ff2c16b48c8be3936d445520ea8a26beb99fb9096afb59e3c83504062be2e",
               "profile_gate_validator": {
@@ -538,12 +596,12 @@
                 "version": "1"
               },
               "profile_id": "repository-review",
-              "sha256": "b68277036fd52a913764537ed9b7658ad0f492fd73c5489fc3ecad04ac2dc8bf"
+              "sha256": "65110955234410dc3854cf0d500f219173e8b0709a36c67a6ffc18fe803b2ecc"
             },
             {
-              "bytes": 45763,
+              "bytes": 45785,
               "path": "claude-code/dependency-reviewer/enterprise-edition/dependency-reviewer.md",
-              "sha256": "93eff42de6735b6ca5b52592cece4f75614b823a38c7f7e39829e71267bba7a1"
+              "sha256": "9b7889f093119d8e9be5dd67483931707d91b10dfc2c54dc253ebe7231500d2b"
             },
             {
               "bytes": 1839,
@@ -667,7 +725,7 @@
               "sha256": "3ae8f672452dae3cc813e4e9af5c202bc1917088e94f9d187cf36ddfbdd9cc66"
             },
             {
-              "bytes": 30286,
+              "bytes": 30308,
               "path": "claude-code/findings-browser/findings-browser-browse.md",
               "profile_contract_digest": "d042c6ebc5db16a7e5a97e4fa237ff88f808d4d48f3fa4e0352840683988c143",
               "profile_gate_validator": {
@@ -675,12 +733,12 @@
                 "version": "1"
               },
               "profile_id": "browse",
-              "sha256": "c74638e1c001fc4f13eaf08768285755283c7aedfba85bc0206150b7a1cbaa4e"
+              "sha256": "96af28d324f39af48ba1c469f8ff3b4a2a71d94da5eb82d42945c984c233c5d8"
             },
             {
-              "bytes": 35489,
+              "bytes": 35511,
               "path": "claude-code/findings-browser/findings-browser.md",
-              "sha256": "5b1f40715fbf31f143339d115d52c2595e637f487305af41add785f895d9d4ac"
+              "sha256": "baf67aadba2075d053966bab88d89b28164ee57854d7f49922ca5504a00d10a5"
             },
             {
               "bytes": 6352,
@@ -779,7 +837,7 @@
               "sha256": "4f580795a08cc75aa4a5b6151075812c385e7ef486a0b60ec4ec04efaedd38a1"
             },
             {
-              "bytes": 48081,
+              "bytes": 48103,
               "path": "claude-code/malware-responder/malware-responder-exposure-check.md",
               "profile_contract_digest": "affeb905e75d05d9b3df2719fc8af96267e44c03273262dda3e0c5b51d163afe",
               "profile_gate_validator": {
@@ -787,12 +845,12 @@
                 "version": "1"
               },
               "profile_id": "exposure-check",
-              "sha256": "f75c975ea341a8e6f2e8e2c0aefb2bb966c777a15039cbc6c1519f97993d9182"
+              "sha256": "79441451365f7cbf105014c1360277f5ab1c6c1d82fab803253b3de9660544e3"
             },
             {
-              "bytes": 56590,
+              "bytes": 56612,
               "path": "claude-code/malware-responder/malware-responder.md",
-              "sha256": "9d408eec819158c4b666b5c7575a0de13e9f0509f20acf0aa4885dfd526273d2"
+              "sha256": "07a3fa18b6b96c483472b0a2748540f022e6c6508088eae885f3a2c89ff55df0"
             },
             {
               "bytes": 33481,
@@ -894,7 +952,7 @@
               "sha256": "7a63ccfeba4e56fce2269d28cad85c14fb3f5d9d9fd800626516f2dfe034d7e8"
             },
             {
-              "bytes": 47795,
+              "bytes": 47817,
               "path": "claude-code/oss-upgrade-investigator/oss-upgrade-investigator-evidence-check.md",
               "profile_contract_digest": "ebbd1a7c2f67f96f07a5ff0bb507f12d7b0149664572ff44060d491c944f7257",
               "profile_gate_validator": {
@@ -902,12 +960,12 @@
                 "version": "1"
               },
               "profile_id": "evidence-check",
-              "sha256": "70eeb8a461fc8a4a1ab2d3ea6979dbab4b7b1ae0d43a8722f30ea66f9dbe0935"
+              "sha256": "f34164be990db529f102b43d4deb347aad7d9f9da950748bd415fcc93149fc27"
             },
             {
-              "bytes": 58220,
+              "bytes": 58242,
               "path": "claude-code/oss-upgrade-investigator/oss-upgrade-investigator.md",
-              "sha256": "8244562c9a361e562a2156c53a00d7e9a0d244da80363ac23b58fabc3e4cacc5"
+              "sha256": "8fcbd03eeb13f83fefebafd8e487fe811cdad5bbddae298861a11fdcd5de235c"
             },
             {
               "bytes": 5061,
@@ -1042,7 +1100,7 @@
               "sha256": "f46b08ec846b54f097df0ff88ca4675e11f4e5afc5e30a9f5d34270e9318d00e"
             },
             {
-              "bytes": 26397,
+              "bytes": 26419,
               "path": "claude-code/remediation-planning/remediation-planning-evidence-check.md",
               "profile_contract_digest": "cd464286d535f9a5c228ea6188d43925733095ca0647d0bb82abe341b8c7a5b5",
               "profile_gate_validator": {
@@ -1050,10 +1108,10 @@
                 "version": "1"
               },
               "profile_id": "evidence-check",
-              "sha256": "5be2015b3ef473c6d3566eac256bc1a292a8a7ab8e8138f4fb634da60d6ab396"
+              "sha256": "b0559495b084c0fbc4ec38a241e010bd41b72296c55f4f264cf423bc07a69d70"
             },
             {
-              "bytes": 24877,
+              "bytes": 24899,
               "path": "claude-code/remediation-planning/remediation-planning-resolve-scope.md",
               "profile_contract_digest": "31fe7691c4a70e1612ed63bb3ad49789e784c0513e8b5458ef58f8826807fcfc",
               "profile_gate_validator": {
@@ -1061,10 +1119,10 @@
                 "version": "1"
               },
               "profile_id": "resolve-scope",
-              "sha256": "0e1a7edc65cdbb578fdd20cc22df66603d9144f080f5bc626ee99fbace10c371"
+              "sha256": "f42e01effec1ff5c6ec57ea1499b95b7078f3445a69dcc531899b47f990e1a32"
             },
             {
-              "bytes": 27976,
+              "bytes": 27998,
               "path": "claude-code/remediation-planning/remediation-planning-selection-plan.md",
               "profile_contract_digest": "72d1a344d7379e60fd765b597b0b4993eee948e6d0b8911a883bf95614c6c919",
               "profile_gate_validator": {
@@ -1072,12 +1130,12 @@
                 "version": "1"
               },
               "profile_id": "selection-plan",
-              "sha256": "8ec4b0f99579a871a1135170364a2275c1ce70eaa39ead1e7ec43484f0cbbf2b"
+              "sha256": "af690ea38edcbe5fdde61b9e3e8179cb5f072114842bcce073c406e89996535d"
             },
             {
-              "bytes": 34822,
+              "bytes": 34844,
               "path": "claude-code/remediation-planning/remediation-planning.md",
-              "sha256": "92722e4622fdd9c2863d2c67608eb340e27119c436fb24865ad5062300d8fbb4"
+              "sha256": "40a8c1ec1387980a94b900de8b8ab68a92579baeb23d346c13db2112e26ac8ed"
             },
             {
               "bytes": 34235,
@@ -1204,7 +1262,7 @@
               "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
             },
             {
-              "bytes": 25322,
+              "bytes": 25344,
               "path": "claude-code/sca-remediation/sca-remediation-evidence-check.md",
               "profile_contract_digest": "bcd08a3041577090e1c6b6ed6c3df3a2f971219980fceb7a89e5051c08117f73",
               "profile_gate_validator": {
@@ -1212,10 +1270,10 @@
                 "version": "1"
               },
               "profile_id": "evidence-check",
-              "sha256": "00174ff9ddf16cb16c7fc3be9447c700d746089fea8ac48f6b773ed96504d59f"
+              "sha256": "4d8a3fc693e20c8dbc1a084e90ac4ab6e2c78a21b8349b5877ea7d0b250890cd"
             },
             {
-              "bytes": 24793,
+              "bytes": 24815,
               "path": "claude-code/sca-remediation/sca-remediation-resolve-scope.md",
               "profile_contract_digest": "febefbfda5ec63c6256993a70e420d0254e9c0ed71cee99a983d7c6aaf3c7e8f",
               "profile_gate_validator": {
@@ -1223,10 +1281,10 @@
                 "version": "1"
               },
               "profile_id": "resolve-scope",
-              "sha256": "08f1e6b711a6175162ebaf529a777f610d00a2f7ab93d2e72f9ea97def95bd55"
+              "sha256": "cdcaa811d86293f5bf29a4abf7e2a948d2932eda1f0625564e94aef33196327a"
             },
             {
-              "bytes": 71394,
+              "bytes": 71416,
               "path": "claude-code/sca-remediation/sca-remediation-selection-plan.md",
               "profile_contract_digest": "f9f051bb033a1ba47f582b0bb14072a9b111763c5280be1930b9e3bf03781fdf",
               "profile_gate_validator": {
@@ -1234,12 +1292,12 @@
                 "version": "1"
               },
               "profile_id": "selection-plan",
-              "sha256": "41668f3c47173c0cd6769fcb605fd6aa75bc08baebf9a605a096c6bcd4bcdd15"
+              "sha256": "de768693a23b45b5175ce6fe3092204f937a0d03e562e146d11dc313ad294673"
             },
             {
-              "bytes": 129151,
+              "bytes": 129173,
               "path": "claude-code/sca-remediation/sca-remediation.md",
-              "sha256": "377f25bd8229473c3af3bc24b2d7f8cbb6cc22322ee93e2bc6325f6b4a0bcb62"
+              "sha256": "9472190164b24e3a1fb74604bdcf1865125bf7ef15f60622174ae94ed5400145"
             }
           ],
           "id": "enterprise-edition",
@@ -1338,7 +1396,7 @@
               "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
             },
             {
-              "bytes": 16229,
+              "bytes": 16251,
               "path": "claude-code/troubleshooting/troubleshooting-diagnose.md",
               "profile_contract_digest": "aacc0b3380bc5d5574bcd557c8dc97d3e8bb72fced3b7298c91dae6e6ffc6028",
               "profile_gate_validator": {
@@ -1346,12 +1404,12 @@
                 "version": "1"
               },
               "profile_id": "diagnose",
-              "sha256": "6aa5856885f47deb62fab0f097ee93f7694f326d465469ad0f13cfc39e5588d3"
+              "sha256": "99046aeb93d8c21a94aa7d49c8e127324dfe2cccb13bfdb0e65af6aab3ce2e95"
             },
             {
-              "bytes": 90913,
+              "bytes": 90935,
               "path": "claude-code/troubleshooting/troubleshooting.md",
-              "sha256": "19fbc104dda19260fe8f9f3d8718da6aea064ac467d2c5fff2bf64186ff67dcd"
+              "sha256": "62ff8fc1dc9be941b25c35f3f14659d26a7aab9e2ba3dd302de97ea5f37ffe93"
             }
           ],
           "id": "enterprise-edition",
@@ -1422,7 +1480,7 @@
               "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
             },
             {
-              "bytes": 27312,
+              "bytes": 27334,
               "path": "claude-code/vulnerability-explainer/vulnerability-explainer-explain.md",
               "profile_contract_digest": "b348b14c68646955ba34ffb6f0a8196a571fea2be02e814b5733497cf2486ca2",
               "profile_gate_validator": {
@@ -1430,12 +1488,12 @@
                 "version": "1"
               },
               "profile_id": "explain",
-              "sha256": "22a432db69f6bbb5259b970be1e1604aa38e279d811fd0cf3d6f52a3840a4b60"
+              "sha256": "76e91cdeda9f5665358ab3716c7da57239a5046a8d874d580b0dd2ebcb973294"
             },
             {
-              "bytes": 31078,
+              "bytes": 31100,
               "path": "claude-code/vulnerability-explainer/vulnerability-explainer.md",
-              "sha256": "9fab52d75f516a581094c88b4450ac98db407e57f0648159979626dc83db8752"
+              "sha256": "d0879cf4914316e75a32064da24d2edc149dfe1c32ec2d9d8d48b1130868c9a3"
             }
           ],
           "id": "developer-edition",
@@ -2637,6 +2695,64 @@
       "version": "0.1.0"
     },
     {
+      "audience": "appsec",
+      "authors": [
+        "Endor Labs"
+      ],
+      "category": "Triage",
+      "description": "Validates an Endor AI SAST finding against a reachable test application. It\nreads the application source to derive the HTTP route and request inputs that\nreach the reported handler, each cited to a file and line; it reads the\nrequest transcript recorded by endorctl; and it reports either a recorded\nrequest pair in which the attack response differs from the control response,\nor a decision procedure a human can run to settle the finding themselves. The\nagent never sends requests itself and never declares a finding a false\npositive.\n",
+      "editions": [
+        {
+          "artifacts": [
+            {
+              "bytes": 3021,
+              "path": "codex/continuous-pentesting/README.md",
+              "sha256": "1b6fbbe9d68ffb320e8e3e29bfb30d9e656f7c7d5a1f0e00531a4e3b1138cdcc"
+            },
+            {
+              "bytes": 52635,
+              "path": "codex/continuous-pentesting/SKILL.md",
+              "sha256": "2532828b62da600e2c74a3e45c50037b0e5721a930c5103fe99c47666956e048"
+            },
+            {
+              "bytes": 6099,
+              "path": "codex/continuous-pentesting/actions.yaml",
+              "sha256": "0e1562fd23538c38842a668a252147bb063765f94d37af3d0603bb83ac485637"
+            },
+            {
+              "bytes": 8442,
+              "path": "codex/continuous-pentesting/architecture.svg",
+              "sha256": "90824756af00e7465980679421fa4d9b78108182b6b293c9b2507483df1adfec"
+            },
+            {
+              "bytes": 1782,
+              "path": "codex/continuous-pentesting/endorctl-setup.md",
+              "sha256": "c73955c189130b82e1215fdae97d4abe64dd65f7a6310e069d3d6b9b16071ea8"
+            },
+            {
+              "bytes": 34235,
+              "path": "codex/continuous-pentesting/runtime/summarize_endor_artifact.py",
+              "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
+            }
+          ],
+          "id": "codex-skill",
+          "name": "Codex Skill",
+          "path": "codex/continuous-pentesting",
+          "requires_endorctl": ">=1.7.1088"
+        }
+      ],
+      "host": "codex",
+      "id": "continuous-pentesting",
+      "name": "Continuous Pentesting",
+      "requires_endorctl": ">=1.7.1088",
+      "short_description": "Derives the route and inputs for an AI SAST finding, reads the recorded request transcript, and always returns a decision procedure.",
+      "source": {
+        "builder_recipe": "source/agents/continuous-pentesting/recipe.yaml",
+        "recipe_schema_version": 2
+      },
+      "version": "0.1.0"
+    },
+    {
       "audience": "developer",
       "authors": [
         "Endor Labs"
@@ -3780,6 +3896,69 @@
       "source": {
         "builder_recipe": "source/agents/configuration-automation/recipe.yaml",
         "recipe_schema_version": 1
+      },
+      "version": "0.1.0"
+    },
+    {
+      "audience": "appsec",
+      "authors": [
+        "Endor Labs"
+      ],
+      "category": "Triage",
+      "description": "Validates an Endor AI SAST finding against a reachable test application. It\nreads the application source to derive the HTTP route and request inputs that\nreach the reported handler, each cited to a file and line; it reads the\nrequest transcript recorded by endorctl; and it reports either a recorded\nrequest pair in which the attack response differs from the control response,\nor a decision procedure a human can run to settle the finding themselves. The\nagent never sends requests itself and never declares a finding a false\npositive.\n",
+      "editions": [
+        {
+          "artifacts": [
+            {
+              "bytes": 3259,
+              "path": "gemini/continuous-pentesting/README.md",
+              "sha256": "2327896bf0b735a820d5152a3a0a3f2781231125c5a700698555fee7904af34c"
+            },
+            {
+              "bytes": 52664,
+              "path": "gemini/continuous-pentesting/SKILL.md",
+              "sha256": "212bb33f9f7f9adac6b969bbe1e3d24a5971bbaad902a74d0853b3b8fa4ceef6"
+            },
+            {
+              "bytes": 6099,
+              "path": "gemini/continuous-pentesting/actions.yaml",
+              "sha256": "0e1562fd23538c38842a668a252147bb063765f94d37af3d0603bb83ac485637"
+            },
+            {
+              "bytes": 8442,
+              "path": "gemini/continuous-pentesting/architecture.svg",
+              "sha256": "90824756af00e7465980679421fa4d9b78108182b6b293c9b2507483df1adfec"
+            },
+            {
+              "bytes": 52959,
+              "path": "gemini/continuous-pentesting/continuous-pentesting.md",
+              "sha256": "fb273e28a1541570f0df9c6202784e1554eb0d479ea64e0503e6531f95a27fcc"
+            },
+            {
+              "bytes": 1782,
+              "path": "gemini/continuous-pentesting/endorctl-setup.md",
+              "sha256": "c73955c189130b82e1215fdae97d4abe64dd65f7a6310e069d3d6b9b16071ea8"
+            },
+            {
+              "bytes": 34235,
+              "path": "gemini/continuous-pentesting/runtime/summarize_endor_artifact.py",
+              "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
+            }
+          ],
+          "id": "gemini-cli",
+          "name": "Gemini CLI Skill And Subagent",
+          "path": "gemini/continuous-pentesting",
+          "requires_endorctl": ">=1.7.1088"
+        }
+      ],
+      "host": "gemini",
+      "id": "continuous-pentesting",
+      "name": "Continuous Pentesting",
+      "requires_endorctl": ">=1.7.1088",
+      "short_description": "Derives the route and inputs for an AI SAST finding, reads the recorded request transcript, and always returns a decision procedure.",
+      "source": {
+        "builder_recipe": "source/agents/continuous-pentesting/recipe.yaml",
+        "recipe_schema_version": 2
       },
       "version": "0.1.0"
     },
@@ -4986,6 +5165,74 @@
       "version": "0.1.0"
     },
     {
+      "audience": "appsec",
+      "authors": [
+        "Endor Labs"
+      ],
+      "category": "Triage",
+      "description": "Validates an Endor AI SAST finding against a reachable test application. It\nreads the application source to derive the HTTP route and request inputs that\nreach the reported handler, each cited to a file and line; it reads the\nrequest transcript recorded by endorctl; and it reports either a recorded\nrequest pair in which the attack response differs from the control response,\nor a decision procedure a human can run to settle the finding themselves. The\nagent never sends requests itself and never declares a finding a false\npositive.\n",
+      "editions": [
+        {
+          "artifacts": [
+            {
+              "bytes": 6532,
+              "path": "portable/continuous-pentesting/README.md",
+              "sha256": "890db35116483306c3b772fc0d32bfd2268bfa7d0e9906f4d7f30eede2b1e167"
+            },
+            {
+              "bytes": 6533,
+              "path": "portable/continuous-pentesting/actions.yaml",
+              "sha256": "63f96e2b8614f927ee2c007cb082a47b2be1ce1b728d12b4325c9905ebb4172d"
+            },
+            {
+              "bytes": 19139,
+              "path": "portable/continuous-pentesting/agent.manifest.json",
+              "sha256": "fba8baa9c5c07b083bdbbc7ad64bf54f1a9c27c46fe67ba03f9c18b2e28b20f8"
+            },
+            {
+              "bytes": 52470,
+              "path": "portable/continuous-pentesting/agent.md",
+              "sha256": "f1ef400364e0e4941796e52288d562016d2a3ff29bf6064553abdf852d7dbf25"
+            },
+            {
+              "bytes": 8442,
+              "path": "portable/continuous-pentesting/architecture.svg",
+              "sha256": "90824756af00e7465980679421fa4d9b78108182b6b293c9b2507483df1adfec"
+            },
+            {
+              "bytes": 1782,
+              "path": "portable/continuous-pentesting/endorctl-setup.md",
+              "sha256": "c73955c189130b82e1215fdae97d4abe64dd65f7a6310e069d3d6b9b16071ea8"
+            },
+            {
+              "bytes": 8934,
+              "path": "portable/continuous-pentesting/output-contract.md",
+              "sha256": "118153a76de4817363073a4a1f132faa06c4ab89dd4c2b8e92cf317c98c61ad9"
+            },
+            {
+              "bytes": 34235,
+              "path": "portable/continuous-pentesting/runtime/summarize_endor_artifact.py",
+              "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
+            }
+          ],
+          "id": "portable-agent",
+          "name": "Portable Agent Bundle",
+          "path": "portable/continuous-pentesting",
+          "requires_endorctl": ">=1.7.1088"
+        }
+      ],
+      "host": "portable",
+      "id": "continuous-pentesting",
+      "name": "Continuous Pentesting",
+      "requires_endorctl": ">=1.7.1088",
+      "short_description": "Derives the route and inputs for an AI SAST finding, reads the recorded request transcript, and always returns a decision procedure.",
+      "source": {
+        "builder_recipe": "source/agents/continuous-pentesting/recipe.yaml",
+        "recipe_schema_version": 2
+      },
+      "version": "0.1.0"
+    },
+    {
       "audience": "developer",
       "authors": [
         "Endor Labs"
@@ -5885,9 +6132,9 @@
     {
       "artifacts": [
         {
-          "bytes": 6109,
+          "bytes": 6200,
           "path": "plugins/antigravity/endor-labs-agent-kit/README.md",
-          "sha256": "ac90e6821c2dda6b73bec8be744f03a792fa69570ae260d3e8755ff9b04fcfff"
+          "sha256": "ccb28b9e6565f6a89e936b103ce15f6510ffb44f7c83b616aa4cd86436f41e6e"
         },
         {
           "bytes": 35852,
@@ -5903,6 +6150,11 @@
           "bytes": 29603,
           "path": "plugins/antigravity/endor-labs-agent-kit/agents/configuration-automation.md",
           "sha256": "299ab42f5025bbfb4d7294b901a835add6f817f1e0d392a7f1e167c936c3dd47"
+        },
+        {
+          "bytes": 35822,
+          "path": "plugins/antigravity/endor-labs-agent-kit/agents/continuous-pentesting.md",
+          "sha256": "a56ef4b2cbbc5133002dad525c8c8c29cb4cc05e26418abdadd6f2a625241f46"
         },
         {
           "bytes": 19880,
@@ -5960,9 +6212,9 @@
           "sha256": "0c030245d1afdf4e8e204d7b9fbe1af91ad2891f5733117011b680a55447c941"
         },
         {
-          "bytes": 4757,
+          "bytes": 5989,
           "path": "plugins/antigravity/endor-labs-agent-kit/hooks/enforce-agent-api.sh",
-          "sha256": "9452088a41185547a9a8de9a5d6bf1546821b426a3a95eedcc6f8d63ad49b502"
+          "sha256": "d00dd047c0df3594ba3c5b8870d2e447627b6405da079f91b70cd52dbc9b06f1"
         },
         {
           "bytes": 15366,
@@ -6000,14 +6252,19 @@
           "sha256": "8f2488f3255528732a37a7628887043dacc3e18368f1c37b7023b9a24c117869"
         },
         {
+          "bytes": 35537,
+          "path": "plugins/antigravity/endor-labs-agent-kit/skills/continuous-pentesting/SKILL.md",
+          "sha256": "b22ed5fb1d802687627ba1fcf870e1fe6df8dc4dccd70a580f5d14c0d6103087"
+        },
+        {
           "bytes": 19597,
           "path": "plugins/antigravity/endor-labs-agent-kit/skills/dependency-reviewer/SKILL.md",
           "sha256": "9cf96e0e45a68b1d28bc3e15e3bd68e8931a06b51379ecb0e0ec85372bc56014"
         },
         {
-          "bytes": 9985,
+          "bytes": 10079,
           "path": "plugins/antigravity/endor-labs-agent-kit/skills/endor-agent-kit-setup/SKILL.md",
-          "sha256": "f2e6c27aac42da78519b48e527f947db2342760513f4a739065d1c0fb141722f"
+          "sha256": "ea7f08de8e2272c66a7e7de2919b7b2b0f7705853fe30ad855fb3a30741a48e1"
         },
         {
           "bytes": 16163,
@@ -6057,6 +6314,7 @@
         "ai-sast-remediation",
         "cicd-posture",
         "configuration-automation",
+        "continuous-pentesting",
         "dependency-reviewer",
         "findings-browser",
         "malware-responder",
@@ -6078,64 +6336,69 @@
           "sha256": "2c2e03f16976d253a1ff34e35cd98dc6f4fe13987e5453fed3721c28732dbf96"
         },
         {
-          "bytes": 6237,
+          "bytes": 6301,
           "path": "plugins/claude/ai-plugins/README.md",
-          "sha256": "2dfc27caf92a93010cd622aeb6e5f3587749dcfb782bf94842a2ed9c9dc9a6da"
+          "sha256": "24a25949fbe24ad34cc67232b8151f650c3d2d24b5a8eb515e7d3a80bbe97a33"
         },
         {
-          "bytes": 34585,
+          "bytes": 34607,
           "path": "plugins/claude/ai-plugins/agents/ai-sast-remediation.md",
-          "sha256": "39787fb4103f34e45061fede3c7bea5504fefd0d516c1883cf0a3058f6094696"
+          "sha256": "b7dfe35daffd35045af0a49906bb0cea3504888f7630337b2c686944cd5d2d7d"
         },
         {
-          "bytes": 23006,
+          "bytes": 23028,
           "path": "plugins/claude/ai-plugins/agents/cicd-posture.md",
-          "sha256": "b22a6af3d93700a73e313b61f17cec3f2b16de683747fcac3535aea0c5d10654"
+          "sha256": "c28124bd7f9c2fbf7c41acf439e8cff15e073467eab74ef8e841bfef9bea15cb"
         },
         {
-          "bytes": 28533,
+          "bytes": 28555,
           "path": "plugins/claude/ai-plugins/agents/configuration-automation.md",
-          "sha256": "6f878177eea2cf4b07e28c4ed62773fe7607c81a1da2b06e6e87dc247eb7fba9"
+          "sha256": "976759cd31c7eb6e94be530aaef7030cd1720295cf524c47e3f59bbf165d3401"
         },
         {
-          "bytes": 18699,
+          "bytes": 34755,
+          "path": "plugins/claude/ai-plugins/agents/continuous-pentesting.md",
+          "sha256": "a406c9f8b905fad5d5b4eaa6945080326cc0e6d2fc00bdb3104000d3081a773c"
+        },
+        {
+          "bytes": 18721,
           "path": "plugins/claude/ai-plugins/agents/dependency-reviewer.md",
-          "sha256": "2f99478d9ef2dd75603b56b1c3b01b1e8321270f7f38077acab90e7c3eb8f747"
+          "sha256": "5b56e7d1a56305b172f3db5654b73c4e8c7ec1a9a6ac4f9c28e9d464a76d0896"
         },
         {
-          "bytes": 15376,
+          "bytes": 15398,
           "path": "plugins/claude/ai-plugins/agents/findings-browser.md",
-          "sha256": "6d58c7d435b5b849e13440f1512a92fdbc20850c4121c06662638e286ccd9ae5"
+          "sha256": "4853505eba21fda1dd340a0a16639eedf76248b3c9a02fea8e5e55b349a84a0d"
         },
         {
-          "bytes": 14146,
+          "bytes": 14168,
           "path": "plugins/claude/ai-plugins/agents/malware-responder.md",
-          "sha256": "253acd8304090bc32bd1b51b92fe0670711a273c2c175cff2614f6e2754a2eeb"
+          "sha256": "1c189d7505c53da06702cc064728839594d429b84ed99dd5bfba24d8d8243594"
         },
         {
-          "bytes": 17058,
+          "bytes": 17080,
           "path": "plugins/claude/ai-plugins/agents/oss-upgrade-investigator.md",
-          "sha256": "6caef8ac4396c32604aa1f8914bf91eec63b9101e2a05d3f79483eb3086240f8"
+          "sha256": "b3ae8316f44e79d1d15d3ea05ba537acf6df7b189350fec099b4c2ed593cd844"
         },
         {
-          "bytes": 15012,
+          "bytes": 15034,
           "path": "plugins/claude/ai-plugins/agents/remediation-planning.md",
-          "sha256": "53c4218828176cd5bc31a75dfa45f886eea8b73ae30050b79660f1fe5d027740"
+          "sha256": "b76cd6d5a28f4ab1793c0afb4f462145e42e3cb17a63bbff2fedd3293eb8039d"
         },
         {
-          "bytes": 67006,
+          "bytes": 67028,
           "path": "plugins/claude/ai-plugins/agents/sca-remediation.md",
-          "sha256": "909acdfabf9076479b5cfa03c32bbf8fdbb85173fecbd950221c455b6c98b762"
+          "sha256": "7af5288a33cc4248b9a10a3e7a5e52611335978bd97fa377c4319c0066dff9d8"
         },
         {
-          "bytes": 28031,
+          "bytes": 28053,
           "path": "plugins/claude/ai-plugins/agents/troubleshooting.md",
-          "sha256": "08cfd6490d43fc91b66286650095c7e014efb92fce479bb78e49c8e6b1668fde"
+          "sha256": "14544337a98a2a75687ac8d597d1328ed80642b0c2a19eb4067526ee3a57ab21"
         },
         {
-          "bytes": 13849,
+          "bytes": 13871,
           "path": "plugins/claude/ai-plugins/agents/vulnerability-explainer.md",
-          "sha256": "1da43a75131e20dca707775393f02f232fe59556b5dd7a6668fb81ca7a495fab"
+          "sha256": "8bca56f276ae77f18e6883297132c4d07bc61eab8738c558918dfad50548b073"
         },
         {
           "bytes": 188527,
@@ -6148,9 +6411,9 @@
           "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
         },
         {
-          "bytes": 9915,
+          "bytes": 9986,
           "path": "plugins/claude/ai-plugins/skills/endor-agent-kit-setup/SKILL.md",
-          "sha256": "ba03efc35237f50ae73f2746f661a7d6039d383dff1b597bfabb33cf5f83e309"
+          "sha256": "8f563f3cc34734e1204762aeb8f764b1c4696da74b93cc7278cbe011152fe2b4"
         },
         {
           "bytes": 1937,
@@ -6168,9 +6431,9 @@
           "sha256": "f4cae4c4e649f09ba118fa9e3ccb02e77d3ad8d7bb88ea6e8a5bf1234fed457a"
         },
         {
-          "bytes": 1247,
+          "bytes": 1324,
           "path": ".claude-plugin/plugin.json",
-          "sha256": "eae82abdcb14d774810b4de79553ae2329345a3f04cf483376b7c696061109b1"
+          "sha256": "25036ae8b19abd97da9331ab5d7ac3ec9876ff52dcc3b79b8436c83aa5d26cf5"
         },
         {
           "bytes": 606,
@@ -6190,6 +6453,7 @@
         "ai-sast-remediation",
         "cicd-posture",
         "configuration-automation",
+        "continuous-pentesting",
         "dependency-reviewer",
         "findings-browser",
         "malware-responder",
@@ -6212,64 +6476,69 @@
           "sha256": "fd4a0a1d6512ee8f3f410cc0086b1ffb4f4df0b5a2f54f29ae5d84f43291a30b"
         },
         {
-          "bytes": 6266,
+          "bytes": 6330,
           "path": "plugins/claude/endor-labs-agent-kit/README.md",
-          "sha256": "15128d9a347fdf445ff3883785c22719f2c0c0856e42a09a39ea27d6c2a828d1"
+          "sha256": "a9c95ca14753c8bb5bd77c187f1868d64b214e82c34377d5cac4f52a590467d6"
         },
         {
-          "bytes": 34585,
+          "bytes": 34607,
           "path": "plugins/claude/endor-labs-agent-kit/agents/ai-sast-remediation.md",
-          "sha256": "39787fb4103f34e45061fede3c7bea5504fefd0d516c1883cf0a3058f6094696"
+          "sha256": "b7dfe35daffd35045af0a49906bb0cea3504888f7630337b2c686944cd5d2d7d"
         },
         {
-          "bytes": 23006,
+          "bytes": 23028,
           "path": "plugins/claude/endor-labs-agent-kit/agents/cicd-posture.md",
-          "sha256": "b22a6af3d93700a73e313b61f17cec3f2b16de683747fcac3535aea0c5d10654"
+          "sha256": "c28124bd7f9c2fbf7c41acf439e8cff15e073467eab74ef8e841bfef9bea15cb"
         },
         {
-          "bytes": 28533,
+          "bytes": 28555,
           "path": "plugins/claude/endor-labs-agent-kit/agents/configuration-automation.md",
-          "sha256": "6f878177eea2cf4b07e28c4ed62773fe7607c81a1da2b06e6e87dc247eb7fba9"
+          "sha256": "976759cd31c7eb6e94be530aaef7030cd1720295cf524c47e3f59bbf165d3401"
         },
         {
-          "bytes": 18699,
+          "bytes": 34755,
+          "path": "plugins/claude/endor-labs-agent-kit/agents/continuous-pentesting.md",
+          "sha256": "a406c9f8b905fad5d5b4eaa6945080326cc0e6d2fc00bdb3104000d3081a773c"
+        },
+        {
+          "bytes": 18721,
           "path": "plugins/claude/endor-labs-agent-kit/agents/dependency-reviewer.md",
-          "sha256": "2f99478d9ef2dd75603b56b1c3b01b1e8321270f7f38077acab90e7c3eb8f747"
+          "sha256": "5b56e7d1a56305b172f3db5654b73c4e8c7ec1a9a6ac4f9c28e9d464a76d0896"
         },
         {
-          "bytes": 15376,
+          "bytes": 15398,
           "path": "plugins/claude/endor-labs-agent-kit/agents/findings-browser.md",
-          "sha256": "6d58c7d435b5b849e13440f1512a92fdbc20850c4121c06662638e286ccd9ae5"
+          "sha256": "4853505eba21fda1dd340a0a16639eedf76248b3c9a02fea8e5e55b349a84a0d"
         },
         {
-          "bytes": 14146,
+          "bytes": 14168,
           "path": "plugins/claude/endor-labs-agent-kit/agents/malware-responder.md",
-          "sha256": "253acd8304090bc32bd1b51b92fe0670711a273c2c175cff2614f6e2754a2eeb"
+          "sha256": "1c189d7505c53da06702cc064728839594d429b84ed99dd5bfba24d8d8243594"
         },
         {
-          "bytes": 17058,
+          "bytes": 17080,
           "path": "plugins/claude/endor-labs-agent-kit/agents/oss-upgrade-investigator.md",
-          "sha256": "6caef8ac4396c32604aa1f8914bf91eec63b9101e2a05d3f79483eb3086240f8"
+          "sha256": "b3ae8316f44e79d1d15d3ea05ba537acf6df7b189350fec099b4c2ed593cd844"
         },
         {
-          "bytes": 15012,
+          "bytes": 15034,
           "path": "plugins/claude/endor-labs-agent-kit/agents/remediation-planning.md",
-          "sha256": "53c4218828176cd5bc31a75dfa45f886eea8b73ae30050b79660f1fe5d027740"
+          "sha256": "b76cd6d5a28f4ab1793c0afb4f462145e42e3cb17a63bbff2fedd3293eb8039d"
         },
         {
-          "bytes": 67006,
+          "bytes": 67028,
           "path": "plugins/claude/endor-labs-agent-kit/agents/sca-remediation.md",
-          "sha256": "909acdfabf9076479b5cfa03c32bbf8fdbb85173fecbd950221c455b6c98b762"
+          "sha256": "7af5288a33cc4248b9a10a3e7a5e52611335978bd97fa377c4319c0066dff9d8"
         },
         {
-          "bytes": 28031,
+          "bytes": 28053,
           "path": "plugins/claude/endor-labs-agent-kit/agents/troubleshooting.md",
-          "sha256": "08cfd6490d43fc91b66286650095c7e014efb92fce479bb78e49c8e6b1668fde"
+          "sha256": "14544337a98a2a75687ac8d597d1328ed80642b0c2a19eb4067526ee3a57ab21"
         },
         {
-          "bytes": 13849,
+          "bytes": 13871,
           "path": "plugins/claude/endor-labs-agent-kit/agents/vulnerability-explainer.md",
-          "sha256": "1da43a75131e20dca707775393f02f232fe59556b5dd7a6668fb81ca7a495fab"
+          "sha256": "8bca56f276ae77f18e6883297132c4d07bc61eab8738c558918dfad50548b073"
         },
         {
           "bytes": 188527,
@@ -6287,9 +6556,9 @@
           "sha256": "0c030245d1afdf4e8e204d7b9fbe1af91ad2891f5733117011b680a55447c941"
         },
         {
-          "bytes": 4757,
+          "bytes": 5989,
           "path": "plugins/claude/endor-labs-agent-kit/hooks/enforce-agent-api.sh",
-          "sha256": "9452088a41185547a9a8de9a5d6bf1546821b426a3a95eedcc6f8d63ad49b502"
+          "sha256": "d00dd047c0df3594ba3c5b8870d2e447627b6405da079f91b70cd52dbc9b06f1"
         },
         {
           "bytes": 1073,
@@ -6307,9 +6576,9 @@
           "sha256": "c226ee88f123538a43cd729a6e9bf1ddb9059d541f123e4f1efe3d0958b5d26f"
         },
         {
-          "bytes": 9879,
+          "bytes": 9950,
           "path": "plugins/claude/endor-labs-agent-kit/skills/endor-agent-kit-setup/SKILL.md",
-          "sha256": "46c5d648390c645ca6be00abd36fad50701c0461c847b559d0e30a2b0a7b64e0"
+          "sha256": "d325c50eb20f806018d6ed08735afd09eef2375c0f2e772a80a414ebe065e652"
         },
         {
           "bytes": 1937,
@@ -6327,9 +6596,9 @@
           "sha256": "f4cae4c4e649f09ba118fa9e3ccb02e77d3ad8d7bb88ea6e8a5bf1234fed457a"
         },
         {
-          "bytes": 1247,
+          "bytes": 1324,
           "path": ".claude-plugin/plugin.json",
-          "sha256": "eae82abdcb14d774810b4de79553ae2329345a3f04cf483376b7c696061109b1"
+          "sha256": "25036ae8b19abd97da9331ab5d7ac3ec9876ff52dcc3b79b8436c83aa5d26cf5"
         },
         {
           "bytes": 606,
@@ -6349,6 +6618,7 @@
         "ai-sast-remediation",
         "cicd-posture",
         "configuration-automation",
+        "continuous-pentesting",
         "dependency-reviewer",
         "findings-browser",
         "malware-responder",
@@ -6589,14 +6859,14 @@
           "sha256": "a82f861d4a4bde51bc6b18c9886969740d0496ac96d7039744ab55537fc7a134"
         },
         {
-          "bytes": 6467,
+          "bytes": 6569,
           "path": "plugins/codex/endor-labs-agent-kit/README.md",
-          "sha256": "a2443a84bb11b602df44e81668e922196c24d823be0853311654d0a60acdd4d6"
+          "sha256": "178a78286b4b19d6afcda3824e7012369edd0c181771611e682f73ea976cacb8"
         },
         {
-          "bytes": 4185,
+          "bytes": 4208,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-agent-kit-setup-agent.toml",
-          "sha256": "9bf8ba6a4ed12f787f8db4481242987a90b1e92a01ca5099f7b2916c7da967d6"
+          "sha256": "0645d5d1fb146b8319e2ead2695a3efbd4539757b5d2461666c93211557baae8"
         },
         {
           "bytes": 35457,
@@ -6612,6 +6882,11 @@
           "bytes": 29806,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-configuration-automation-agent.toml",
           "sha256": "1152bffd523b909d8252496a4273391ba4ed4c0b84283c69af8cb25ba1c8fd4d"
+        },
+        {
+          "bytes": 36099,
+          "path": "plugins/codex/endor-labs-agent-kit/agents/endor-continuous-pentesting-agent.toml",
+          "sha256": "0ed829fd1c8d219b23a3c097ca6cb12bb6e72a23c241016fccc3415b58a441e0"
         },
         {
           "bytes": 19768,
@@ -6674,6 +6949,11 @@
           "sha256": "0f1bc150ec0dbcaa7b29db42af20db65f3dec90063ffe2c391e303e266e057ac"
         },
         {
+          "bytes": 34764,
+          "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/continuous-pentesting/SKILL.md",
+          "sha256": "f6e4f3bf59cde70d87fa1c92984eec362d0ed7a6dcdb7e508464b84acd5aa469"
+        },
+        {
           "bytes": 18727,
           "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/dependency-reviewer/SKILL.md",
           "sha256": "da325b34d52150200f5a918e798365d1b58089a2ed2335513f76277458aba585"
@@ -6724,9 +7004,9 @@
           "sha256": "0c030245d1afdf4e8e204d7b9fbe1af91ad2891f5733117011b680a55447c941"
         },
         {
-          "bytes": 4757,
+          "bytes": 5989,
           "path": "plugins/codex/endor-labs-agent-kit/hooks/enforce-agent-api.sh",
-          "sha256": "9452088a41185547a9a8de9a5d6bf1546821b426a3a95eedcc6f8d63ad49b502"
+          "sha256": "d00dd047c0df3594ba3c5b8870d2e447627b6405da079f91b70cd52dbc9b06f1"
         },
         {
           "bytes": 1099,
@@ -6749,9 +7029,9 @@
           "sha256": "3042c1902fac9e00c7e0d64439138cc0c309efbc7af3a03b1483edaefbe85eb9"
         },
         {
-          "bytes": 10678,
+          "bytes": 10743,
           "path": "plugins/codex/endor-labs-agent-kit/skills/endor-agent-kit-setup/SKILL.md",
-          "sha256": "d608ec03eafdd763548399ed13fe3036e4a700c40c8950eee9083275810a765e"
+          "sha256": "df4e42f6bcd60907cbd8d637e3d8d703abaafd395080da316aa717874a2e1891"
         },
         {
           "bytes": 419,
@@ -6776,6 +7056,7 @@
         "ai-sast-remediation",
         "cicd-posture",
         "configuration-automation",
+        "continuous-pentesting",
         "dependency-reviewer",
         "findings-browser",
         "malware-responder",
@@ -6803,9 +7084,9 @@
           "sha256": "acb734e8428cbf424397f17e0ada248bd5a23a89b8ddd7428763ccfdac932ae0"
         },
         {
-          "bytes": 9713,
+          "bytes": 9818,
           "path": "agents/endor-agent-kit-setup-agent.md",
-          "sha256": "813e1f311ddb033b44911e62547de5fa69f4da782d5ce45eb73534502a2c7cd0"
+          "sha256": "fdb4aea98df674d71a7a89787e23cc8250534ee101d06a0029dcecb2a4f70a88"
         },
         {
           "bytes": 35493,
@@ -6821,6 +7102,11 @@
           "bytes": 29357,
           "path": "agents/endor-configuration-automation-agent.md",
           "sha256": "49ed762617b5717d3a60feb7008b0dd1e69fc70d5adc0c40f6115dfba084f0e4"
+        },
+        {
+          "bytes": 35540,
+          "path": "agents/endor-continuous-pentesting-agent.md",
+          "sha256": "b91662c33f8ab8795fa396532bde516541b86801d9675fb816fb83ff9ce6db42"
         },
         {
           "bytes": 19594,
@@ -6878,9 +7164,9 @@
           "sha256": "0c030245d1afdf4e8e204d7b9fbe1af91ad2891f5733117011b680a55447c941"
         },
         {
-          "bytes": 4757,
+          "bytes": 5989,
           "path": "hooks/enforce-agent-api.sh",
-          "sha256": "9452088a41185547a9a8de9a5d6bf1546821b426a3a95eedcc6f8d63ad49b502"
+          "sha256": "d00dd047c0df3594ba3c5b8870d2e447627b6405da079f91b70cd52dbc9b06f1"
         },
         {
           "bytes": 686,
@@ -6933,6 +7219,21 @@
           "sha256": "a825cf16cc1d1a74948f48bf77847501ccd68df4abf80ffd4f48312b8c23ea53"
         },
         {
+          "bytes": 35216,
+          "path": "skills/continuous-pentesting/SKILL.md",
+          "sha256": "e531130fed4d0b2d9e72a57f871ea592a914060dfafdcbad0b9736bc81553a6a"
+        },
+        {
+          "bytes": 6099,
+          "path": "skills/continuous-pentesting/actions.yaml",
+          "sha256": "0e1562fd23538c38842a668a252147bb063765f94d37af3d0603bb83ac485637"
+        },
+        {
+          "bytes": 8442,
+          "path": "skills/continuous-pentesting/architecture.svg",
+          "sha256": "90824756af00e7465980679421fa4d9b78108182b6b293c9b2507483df1adfec"
+        },
+        {
           "bytes": 19274,
           "path": "skills/dependency-reviewer/SKILL.md",
           "sha256": "b3c0e90c78eda22091da1e3bbaa5b15541b8ae7800b8906644052d6c424f53bf"
@@ -6943,9 +7244,9 @@
           "sha256": "1b73a837c210eb139a9a12695d538849858517eb1a11487945c9c4a5ea7547f7"
         },
         {
-          "bytes": 9220,
+          "bytes": 9279,
           "path": "skills/endor-agent-kit-setup/SKILL.md",
-          "sha256": "9715bc874747442e3c6422b34d0bd6706b6c8bbf9d9457480faf59a88d45dea6"
+          "sha256": "fb9edc515638c23fe9e14918333e431c4c38c1e442953f80c6cf7311b4523600"
         },
         {
           "bytes": 15837,
@@ -7025,6 +7326,7 @@
         "ai-sast-remediation",
         "cicd-posture",
         "configuration-automation",
+        "continuous-pentesting",
         "dependency-reviewer",
         "findings-browser",
         "malware-responder",
@@ -7042,19 +7344,19 @@
     {
       "artifacts": [
         {
-          "bytes": 7857,
+          "bytes": 8473,
           "path": "cursor-sdk/README.md",
-          "sha256": "4b8340c308ea8db98f196cb9f8e24e0025385ff6ee98a291729e9b4475bd8cc8"
+          "sha256": "173922f1181f6ef2a5ae0262c1c1127da17075e8116d1b257715ca445808849d"
         },
         {
-          "bytes": 9376,
+          "bytes": 10299,
           "path": "cursor-sdk/agent_definitions.json",
-          "sha256": "145239573c68d952c1aae3ae5f86f218c98aa9f5186fce49e75d8e910847b440"
+          "sha256": "a53107a2367098b6aaa1f0d0f85e947e3399907e472b56a0464088158913a224"
         },
         {
-          "bytes": 9009,
+          "bytes": 9084,
           "path": "cursor-sdk/agents/endor-agent-kit-setup-agent.md",
-          "sha256": "20e8cf74125072d0edf5ba4e2f30bf37d669233fcef3ad7289ecd8cc4bc6b2cc"
+          "sha256": "f271146fb3934da7997e9468e8ae653eba205e175eb5f7237795ad79e4adeac2"
         },
         {
           "bytes": 6563,
@@ -7090,6 +7392,21 @@
           "bytes": 28672,
           "path": "cursor-sdk/agents/endor-configuration-automation-agent.md",
           "sha256": "84abca512416a3abf6090eb6cbe185b173b25751ed8c6473de2191a3771ff359"
+        },
+        {
+          "bytes": 6099,
+          "path": "cursor-sdk/agents/endor-continuous-pentesting-agent.actions.yaml",
+          "sha256": "0e1562fd23538c38842a668a252147bb063765f94d37af3d0603bb83ac485637"
+        },
+        {
+          "bytes": 8442,
+          "path": "cursor-sdk/agents/endor-continuous-pentesting-agent.architecture.svg",
+          "sha256": "90824756af00e7465980679421fa4d9b78108182b6b293c9b2507483df1adfec"
+        },
+        {
+          "bytes": 34658,
+          "path": "cursor-sdk/agents/endor-continuous-pentesting-agent.md",
+          "sha256": "76b3cdc5a70d994a556ddf6de065e04ba02033217d691e35f542ee6a33ff069a"
         },
         {
           "bytes": 9880,
@@ -7194,6 +7511,7 @@
         "ai-sast-remediation",
         "cicd-posture",
         "configuration-automation",
+        "continuous-pentesting",
         "dependency-reviewer",
         "findings-browser",
         "malware-responder",
@@ -7210,14 +7528,14 @@
     {
       "artifacts": [
         {
-          "bytes": 1479,
+          "bytes": 1576,
           "path": "plugins/gemini/endor-labs-agent-kit/GEMINI.md",
-          "sha256": "87312345cecfe23bf8c79030006b0f3284a36fc24725c682ea650aa7b31ede73"
+          "sha256": "c5326ff3f2413222fa106378dcbc9fed6cfe34a523176e0606260c624394dbff"
         },
         {
-          "bytes": 5830,
+          "bytes": 5921,
           "path": "plugins/gemini/endor-labs-agent-kit/README.md",
-          "sha256": "27d890fc77ad58b6b0955b37c4fb171b3c867d4db1f6faa57ffe848483f7bf64"
+          "sha256": "3abc41083833297aac2333b1a37ed548b472e08ef381fe6cef64701e007090df"
         },
         {
           "bytes": 35243,
@@ -7233,6 +7551,11 @@
           "bytes": 29053,
           "path": "plugins/gemini/endor-labs-agent-kit/agents/configuration-automation.md",
           "sha256": "1ed21526b5263c6e4eca890389b8b9997a0363084c5cdfc4a209824094b91d98"
+        },
+        {
+          "bytes": 35272,
+          "path": "plugins/gemini/endor-labs-agent-kit/agents/continuous-pentesting.md",
+          "sha256": "2b4f0e78818236de58f729e3e60f9b0967a0b6223d17a49b5b717ae6159c769f"
         },
         {
           "bytes": 19330,
@@ -7295,9 +7618,9 @@
           "sha256": "0c030245d1afdf4e8e204d7b9fbe1af91ad2891f5733117011b680a55447c941"
         },
         {
-          "bytes": 4757,
+          "bytes": 5989,
           "path": "plugins/gemini/endor-labs-agent-kit/hooks/enforce-agent-api.sh",
-          "sha256": "9452088a41185547a9a8de9a5d6bf1546821b426a3a95eedcc6f8d63ad49b502"
+          "sha256": "d00dd047c0df3594ba3c5b8870d2e447627b6405da079f91b70cd52dbc9b06f1"
         },
         {
           "bytes": 1195,
@@ -7330,14 +7653,19 @@
           "sha256": "2c1b4fe38a73a5a4d71ac10a367adc35c027b4f79b0ca3c6b2dcabc89becf428"
         },
         {
+          "bytes": 34977,
+          "path": "plugins/gemini/endor-labs-agent-kit/skills/continuous-pentesting/SKILL.md",
+          "sha256": "1c41eda66e30dc62113d0e48f4ea389226de49a1f22db757961753ec0c657a11"
+        },
+        {
           "bytes": 19037,
           "path": "plugins/gemini/endor-labs-agent-kit/skills/dependency-reviewer/SKILL.md",
           "sha256": "c9525156fc71980f3676f075cf5901c289d44bb5642d3a0f38ba189471f88e0c"
         },
         {
-          "bytes": 10099,
+          "bytes": 10193,
           "path": "plugins/gemini/endor-labs-agent-kit/skills/endor-agent-kit-setup/SKILL.md",
-          "sha256": "b0d4bbd0b408c47f6988624a54157a6cb8c6f78c5723af425a330fbad05a173a"
+          "sha256": "01350b8df4ede8f1ed8b52cdc0704c598bd950b4c06d0b046e37895bebd3d7e1"
         },
         {
           "bytes": 15603,
@@ -7387,6 +7715,7 @@
         "ai-sast-remediation",
         "cicd-posture",
         "configuration-automation",
+        "continuous-pentesting",
         "dependency-reviewer",
         "findings-browser",
         "malware-responder",

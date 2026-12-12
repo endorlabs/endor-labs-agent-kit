@@ -17,6 +17,7 @@ Generated for the Endor Labs Agent Kit Cursor plugin agent package.
 - `AI SAST Remediation` -> agent `endor-ai-sast-remediation-agent` and skill `ai-sast-remediation`
 - `CI/CD And Supply Chain Posture` -> agent `endor-cicd-posture-agent` and skill `cicd-posture`
 - `Configuration Automation` -> agent `endor-configuration-automation-agent` and skill `configuration-automation`
+- `Continuous Pentesting` -> agent `endor-continuous-pentesting-agent` and skill `continuous-pentesting`
 - `Dependency Reviewer` -> agent `endor-dependency-reviewer-agent` and skill `dependency-reviewer`
 - `Findings Browser` -> agent `endor-findings-browser-agent` and skill `findings-browser`
 - `Malware Responder` -> agent `endor-malware-responder-agent` and skill `malware-responder`

@@ -79,19 +79,22 @@ def publish_codex_directory_plugin_package(
     if not codex_recipes:
         return None
 
+    # The official directory ships an exact curated set. An agent outside that
+    # set is simply not part of this package: select the curated ids rather
+    # than refuse to publish, so adding an agent to the kit cannot break the
+    # directory package. Putting a new agent in the directory stays a
+    # deliberate edit to CODEX_DIRECTORY_SKILL_IDS.
+    codex_recipes = [
+        prepared
+        for prepared in codex_recipes
+        if prepared.recipe.id in CODEX_DIRECTORY_SKILL_IDS
+    ]
     recipe_ids = [prepared.recipe.id for prepared in codex_recipes]
     duplicate_ids = sorted({agent_id for agent_id in recipe_ids if recipe_ids.count(agent_id) > 1})
-    unexpected_ids = sorted(set(recipe_ids) - set(CODEX_DIRECTORY_SKILL_IDS))
-    if duplicate_ids or unexpected_ids:
-        details = []
-        if duplicate_ids:
-            details.append(f"duplicate ids: {', '.join(duplicate_ids)}")
-        if unexpected_ids:
-            details.append(f"unexpected ids: {', '.join(unexpected_ids)}")
+    if duplicate_ids:
         raise ValueError(
             "Codex official-directory publication requires the canonical workflow set ("
-            + "; ".join(details)
-            + ")"
+            f"duplicate ids: {', '.join(duplicate_ids)})"
         )
     if set(recipe_ids) < set(CODEX_DIRECTORY_SKILL_IDS):
         return None

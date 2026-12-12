@@ -12,6 +12,7 @@ Generated for the Endor Labs Agent Kit Antigravity CLI plugin.
 - `AI SAST Remediation` -> skill `ai-sast-remediation`, subagent `@ai-sast-remediation`
 - `CI/CD And Supply Chain Posture` -> skill `cicd-posture`, subagent `@cicd-posture`
 - `Configuration Automation` -> skill `configuration-automation`, subagent `@configuration-automation`
+- `Continuous Pentesting` -> skill `continuous-pentesting`, subagent `@continuous-pentesting`
 - `Dependency Reviewer` -> skill `dependency-reviewer`, subagent `@dependency-reviewer`
 - `Findings Browser` -> skill `findings-browser`, subagent `@findings-browser`
 - `Malware Responder` -> skill `malware-responder`, subagent `@malware-responder`

@@ -12,7 +12,7 @@ mcpServers:
       command: npx
       args: ["-y", "endorctl", "ai-tools", "mcp-server"]
       alwaysLoad: true
-disallowedTools: Task, Agent, Write, Edit, MultiEdit, NotebookRead, NotebookEdit, WebFetch, WebSearch, TodoWrite
+disallowedTools: Task, Agent, Workflow, ToolSearch, Write, Edit, MultiEdit, NotebookRead, NotebookEdit, WebFetch, WebSearch, TodoWrite
 model: sonnet
 ---
 

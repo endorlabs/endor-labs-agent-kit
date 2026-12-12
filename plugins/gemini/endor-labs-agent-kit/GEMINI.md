@@ -10,6 +10,7 @@ User jobs mapped to installed workflows:
 - AI SAST Remediation: use skill `ai-sast-remediation` or subagent `@ai-sast-remediation`.
 - CI/CD And Supply Chain Posture: use skill `cicd-posture` or subagent `@cicd-posture`.
 - Configuration Automation: use skill `configuration-automation` or subagent `@configuration-automation`.
+- Continuous Pentesting: use skill `continuous-pentesting` or subagent `@continuous-pentesting`.
 - Dependency Reviewer: use skill `dependency-reviewer` or subagent `@dependency-reviewer`.
 - Findings Browser: use skill `findings-browser` or subagent `@findings-browser`.
 - Malware Responder: use skill `malware-responder` or subagent `@malware-responder`.

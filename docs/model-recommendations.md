@@ -29,7 +29,7 @@ This generated documentation is checked for source drift but is not part of the 
 | Cursor SDK | `composer-2.5` | `host managed` | `host managed` | `pinned` | SDK runner pins composer-2.5 standard with fast=false |
 | Portable runtime | `runtime-selected compatible agentic model` | `runtime managed` | `runtime managed` | `runtime_selected` | portable bundles do not select a provider model |
 
-Standard agent tier: `cicd-posture, configuration-automation, dependency-reviewer, findings-browser, malware-responder, oss-upgrade-investigator, remediation-planning, troubleshooting, vulnerability-explainer`.
+Standard agent tier: `cicd-posture, configuration-automation, continuous-pentesting, dependency-reviewer, findings-browser, malware-responder, oss-upgrade-investigator, remediation-planning, troubleshooting, vulnerability-explainer`.
 
 Complex remediation agent tier: `ai-sast-remediation, sca-remediation`.
 

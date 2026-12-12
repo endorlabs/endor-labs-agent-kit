@@ -30,6 +30,13 @@ from endor_agent_kit.validator import validate_recipe_file
 CLAUDE_CODE_ALWAYS_DENIED = {
     "Task",
     "Agent",
+    # Workflow and ToolSearch reach the same two surfaces that denying Task and
+    # Agent exists to close: Workflow spawns subagents, and ToolSearch loads
+    # tool schemas that the deny-list has never seen and so cannot name. A
+    # deny-list that leaves either open denies the front door and not the side
+    # one.
+    "Workflow",
+    "ToolSearch",
     "NotebookRead",
     "NotebookEdit",
     "WebFetch",

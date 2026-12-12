@@ -46,6 +46,12 @@ ENUM_FIELD_VALUES: dict[tuple[str, str], tuple[str, ...]] = {
         "NOT_RECOMMENDED",
         "BLOCKED",
     ),
+    ("continuous-pentesting", "validation_verdict"): (
+        "CONFIRMED",
+        "NOT_CONFIRMED",
+        "NOT_ATTEMPTED",
+        "INSUFFICIENT_DATA",
+    ),
     ("dependency-reviewer", "risk_posture"): (
         "LOW",
         "MODERATE",
@@ -116,6 +122,18 @@ _BASE_STRUCTURED_OUTPUT_CONTRACTS: dict[str, tuple[StructuredOutputField, ...]] 
         StructuredOutputField("data_gaps", "list[string]"),
         StructuredOutputField("future_action_contracts", "list[object]"),
         StructuredOutputField("future_scope", "list[string]"),
+    ),
+    "continuous-pentesting": (
+        StructuredOutputField("validation_verdict", "enum"),
+        StructuredOutputField("summary", "string"),
+        StructuredOutputField("project_resolution", "object"),
+        StructuredOutputField("evidence_queries", "list[object]"),
+        StructuredOutputField("findings_under_validation", "list[object]"),
+        StructuredOutputField("route_derivations", "list[object]"),
+        StructuredOutputField("request_transcript", "list[object]"),
+        StructuredOutputField("decision_procedures", "list[object]"),
+        StructuredOutputField("authorization_scope", "object"),
+        StructuredOutputField("data_gaps", "list[string]"),
     ),
     "findings-browser": (
         StructuredOutputField("findings_verdict", "enum"),
@@ -330,6 +348,145 @@ def validate_structured_output_payload(
             )
     errors.extend(_evidence_query_ledger_errors(payload))
     errors.extend(_evidence_gap_contract_errors(contract, payload))
+    errors.extend(_anchor_contract_errors(payload))
+    errors.extend(_request_plan_errors(payload))
+    return errors
+
+
+FRAMING_HEADERS = frozenset({"content-length", "transfer-encoding"})
+
+
+def _request_plan_errors(payload: dict[str, Any]) -> list[str]:
+    """Enforce the loader rules a JSON Schema cannot express.
+
+    The agent writes this document and something else consumes it, so a plan
+    that is merely well-shaped is worth nothing: the loader refuses it and the
+    run produces no attempt. These are the refusals that survive schema
+    validation -- a control pair that is not a pair, an empty derivation note,
+    framing headers that stop the two requests being comparable, and a route
+    made only of variables, which names no endpoint.
+    """
+
+    routes = payload.get("route_derivations")
+    if not isinstance(routes, list):
+        return []
+
+    errors: list[str] = []
+    for route in routes:
+        if not isinstance(route, dict):
+            continue
+        plan = route.get("request_plan")
+        if not isinstance(plan, dict):
+            continue
+        where = f"route_derivations: finding {route.get('finding_uuid')} request_plan"
+
+        pair = []
+        for side in ("baseline", "attack"):
+            request = plan.get(side)
+            if not isinstance(request, dict):
+                errors.append(f"{where}: {side} is required")
+                continue
+            pair.append((side, request))
+            for field in ("method", "path"):
+                value = request.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    errors.append(f"{where}: {side}.{field} must be non-empty")
+            body = request.get("body")
+            if isinstance(body, str) and body.strip():
+                # A plan carries no headers, and nothing downstream supplies a
+                # content type for a supplied pair the way it does for a parsed
+                # reproduction. An untyped body is not read by any target that
+                # needs the type to parse it, so both requests answer alike and
+                # the finding reads NOT_CONFIRMED for a reason that has nothing
+                # to do with the weakness. Refusing the shape keeps that a
+                # reported gap rather than a quiet wrong answer.
+                errors.append(
+                    f"{where}: {side} carries a request body, which would be "
+                    "sent with no content type and read by nothing; record the "
+                    "finding as a gap instead of writing a plan for it"
+                )
+        if len(pair) == 2:
+            methods = {request.get("method") for _, request in pair}
+            if len(methods) > 1:
+                errors.append(
+                    f"{where}: baseline and attack must share the same method to "
+                    "be a control pair; got " + ", ".join(sorted(str(m) for m in methods))
+                )
+
+        note = plan.get("baseline_derivation")
+        if not isinstance(note, str) or not note.strip():
+            errors.append(
+                f"{where}: baseline_derivation must say how the baseline was "
+                "derived from the attack; the loader refuses an empty one"
+            )
+
+        for entry in plan.get("entry_points") or []:
+            if not isinstance(entry, dict):
+                continue
+            path = entry.get("path")
+            if not isinstance(path, str) or not path.strip():
+                errors.append(f"{where}: an entry_points path must be non-empty")
+                continue
+            segments = [seg for seg in path.split("/") if seg]
+            if segments and all(
+                seg.startswith(("{", ":")) or seg.endswith("}") for seg in segments
+            ):
+                errors.append(
+                    f"{where}: entry_points route {path} is made only of path "
+                    "variables, so it names no endpoint and is refused"
+                )
+
+    return errors
+
+
+def _anchor_contract_errors(payload: dict[str, Any]) -> list[str]:
+    """A finding whose cited code is gone may not carry a derived route.
+
+    Instructing the agent to stop is not the same as the output being unable
+    to express having carried on. Anything derived from a file whose cited
+    construct is absent describes code that is not there, and a route is the
+    part a reader would act on.
+    """
+
+    findings = payload.get("findings_under_validation")
+    routes = payload.get("route_derivations")
+    if not isinstance(findings, list) or not isinstance(routes, list):
+        return []
+
+    errors = []
+    failed = set()
+    for finding in findings:
+        if not isinstance(finding, dict):
+            continue
+        anchor = finding.get("anchor")
+        if not isinstance(anchor, dict):
+            continue
+        if anchor.get("state") == "anchor_failed":
+            failed.add(finding.get("finding_uuid"))
+
+        passes_run = anchor.get("passes_run")
+        agreement = anchor.get("agreement")
+        if isinstance(passes_run, int) and isinstance(agreement, int):
+            if agreement < passes_run and not anchor.get("disagreements"):
+                errors.append(
+                    f"findings_under_validation: finding "
+                    f"{finding.get('finding_uuid')} reports anchor agreement "
+                    f"{agreement} of {passes_run} but records no "
+                    "disagreement; a split anchor must name every candidate "
+                    "state it saw rather than carry one pass forward silently"
+                )
+
+    if not failed:
+        return errors
+
+    for route in routes:
+        if not isinstance(route, dict):
+            continue
+        if route.get("finding_uuid") in failed and route.get("resolved") is True:
+            errors.append(
+                f"route_derivations: finding {route.get('finding_uuid')} has "
+                "anchor.state anchor_failed, so no route may be derived from it"
+            )
     return errors
 
 
@@ -976,6 +1133,359 @@ def _dependency_graph_audit_schema() -> dict[str, Any]:
     )
 
 
+def _source_citation_schema() -> dict[str, Any]:
+    """A citation into the validated application's own source."""
+
+    return _with_nullable(
+        _strict_object_schema(
+            {
+                "file": _nullable_string(),
+                "line": _nullable_integer(),
+                "source_sha": _nullable_string(),
+                "excerpt": _nullable_string(),
+            }
+        ),
+        nullable=True,
+    )
+
+
+def _findings_under_validation_schema() -> dict[str, Any]:
+    """Findings in scope, and whether this workflow selected each one.
+
+    ``selected`` is recorded per finding because a finding this workflow did
+    not select is out of scope, not cleared: this workflow only applies
+    where the effect can show up in an HTTP response, and conflating the two
+    would turn a scope limit into a safety claim.
+
+    ``anchor`` is a field rather than a sentence in ``data_gaps`` because a
+    stale answer does not look stale. A run reporting on code that no longer
+    exists still produces a populated, plausible route citation, and the
+    verdict does not discriminate either, so with the state only in free text
+    the difference between a trustworthy answer and one about deleted code is
+    something a reader has to notice. ``basis`` can say ``content`` alone: the
+    anchor is the cited construct being present in the file, which needs
+    nothing from the environment. A commit corroborates that when one happens
+    to be available and is never required, because the agent cannot reliably
+    obtain the working tree's commit -- it has no action that returns one, and
+    may not shell out for it.
+    """
+
+    return {
+        "type": "array",
+        "items": _strict_object_schema(
+            {
+                "finding_uuid": _nullable_string(),
+                "title": _nullable_string(),
+                "severity": _nullable_string(),
+                "weakness_class": _nullable_string(),
+                "sink_file": _nullable_string(),
+                "sink_line": _nullable_integer(),
+                "sink_type": _nullable_string(),
+                "scanned_context_hash": _nullable_string(),
+                "source_sha": _nullable_string(),
+                "selected": _nullable_boolean(),
+                "selection_reason": _nullable_string(),
+                "anchor": _with_nullable(_anchor_schema(), nullable=True),
+            }
+        ),
+    }
+
+
+def _http_request_schema() -> dict[str, Any]:
+    """One request of a control pair, in the shape the validator's loader takes.
+
+    No headers. A strict host schema cannot carry a free-form map, and the
+    named-property alternative requires every header present, so an unset one
+    is emitted as null -- which the loader decodes to an empty string and
+    refuses, because a header sent empty is dropped by one client and defaulted
+    by another, and the evidence would record a header that was never sent as
+    written. Measured against the loader: a null-valued header is refused, and
+    both an absent `headers` and a whole-object null are accepted. So the agent
+    emits none and the plan carries `"headers": null`, which is a shape known
+    to be accepted rather than one inferred to be.
+    """
+
+    return _with_nullable(
+        _strict_object_schema(
+            {
+                "method": _nullable_string(),
+                "path": _nullable_string(),
+                "body": _nullable_string(),
+            }
+        ),
+        nullable=True,
+    )
+
+
+def _request_plan_schema() -> dict[str, Any]:
+    """An agent-written request pair, replacing the finding's stored reproduction.
+
+    The loader refuses unknown fields, so every member here is one it accepts
+    and nothing else may be added. Shape lives here rather than in the prompt
+    because a schema refuses a malformed plan where prose only asks for a
+    well-formed one, and because the prompt has no room to describe a dozen
+    rules it cannot enforce.
+    """
+
+    return _with_nullable(
+        _strict_object_schema(
+            {
+                "baseline": _http_request_schema(),
+                "attack": _http_request_schema(),
+                "baseline_derivation": _nullable_string(),
+                "entry_points": {
+                    "type": ["array", "null"],
+                    "items": _strict_object_schema(
+                        {
+                            "method": _nullable_string(),
+                            "path": _nullable_string(),
+                        }
+                    ),
+                },
+            }
+        ),
+        nullable=True,
+    )
+
+
+def _anchor_schema() -> dict[str, Any]:
+    """Whether the cited code is still there, and what that rests on.
+
+    ``passes_run``, ``agreement`` and ``disagreements`` mirror the route
+    derivation's fields for the same reason: the anchor decides whether a
+    route is derived at all, so a split anchor that reports one pass's state
+    silently buys the whole downstream answer on a disagreement the reader
+    never sees.
+    """
+
+    return _strict_object_schema(
+        {
+            "state": _nullable_enum(("anchored", "drifted", "anchor_failed")),
+            "cited": _source_citation_schema(),
+            "observed": _source_citation_schema(),
+            "construct": _nullable_string(),
+            "basis": _nullable_enum(("content", "content_and_commit")),
+            "passes_run": _nullable_integer(),
+            "agreement": _nullable_integer(),
+            "disagreements": {
+                "type": ["array", "null"],
+                "items": _strict_object_schema(
+                    {
+                        "state": _nullable_enum(
+                            ("anchored", "drifted", "anchor_failed")
+                        ),
+                        "citation": _source_citation_schema(),
+                        "carried_forward": _nullable_boolean(),
+                        "reason": _nullable_string(),
+                    }
+                ),
+            },
+            "commit": _with_nullable(
+                _strict_object_schema(
+                    {
+                        "scanned": _nullable_string(),
+                        "working_tree": _nullable_string(),
+                        "working_tree_source": _nullable_string(),
+                        "matched": _nullable_boolean(),
+                    }
+                ),
+                nullable=True,
+            ),
+            "reason": _nullable_string(),
+        }
+    )
+
+
+def _route_derivations_schema() -> dict[str, Any]:
+    """Derived route and inputs, each cited, with cross-pass agreement.
+
+    ``agreement`` and ``passes_run`` are what let a reader tell a stable
+    derivation from a lucky one, and ``disagreements`` is why a conflict
+    between passes cannot be dropped on the way to the report.
+
+    ``auth_state.state`` is ``gate_found``, not ``guarded``. The agent read a
+    line of source; it did not observe the check run on the path under test.
+    ``guarded`` asserts a property of the route, which is a claim the reading
+    does not support, and a field that can express that claim gets filled in
+    with it. ``reading`` carries what the cited line does in the code's own
+    terms, so the reader can judge the locus instead of trusting the label.
+
+    ``normalized_path`` exists because cross-pass agreement is the reader's
+    confidence signal and it was computed on raw strings, so ``{id}`` and
+    ``:id`` split a unanimous answer. Normalization canonicalizes parameter
+    placeholder syntax only: merging routes that differ in any other way would
+    manufacture a false unanimity, which is worse than the under-reporting it
+    fixes. ``path`` keeps the route as the application writes it.
+
+    ``prefix`` is separate from ``path`` because an application-wide prefix is
+    declared in the server bootstrap, not at the route registration, so it is
+    the part of the path a sink-outward read misses. Splitting it out makes the
+    omission visible: ``state`` says whether the prefix was found, checked and
+    absent, or never established, which a bare path cannot distinguish.
+    """
+
+    return {
+        "type": "array",
+        "items": _strict_object_schema(
+            {
+                "finding_uuid": _nullable_string(),
+                "method": _nullable_string(),
+                "path": _nullable_string(),
+                "normalized_path": _nullable_string(),
+                "prefix": _with_nullable(
+                    _strict_object_schema(
+                        {
+                            "state": _nullable_enum(("found", "none", "unknown")),
+                            "value": _nullable_string(),
+                            "citation": _source_citation_schema(),
+                        }
+                    ),
+                    nullable=True,
+                ),
+                "route_citation": _source_citation_schema(),
+                "auth_state": _with_nullable(
+                    _strict_object_schema(
+                        {
+                            "state": _nullable_enum(
+                                ("gate_found", "no_gate_found", "unknown")
+                            ),
+                            "gate_kind": _nullable_string(),
+                            "reading": _nullable_string(),
+                            "citation": _source_citation_schema(),
+                        }
+                    ),
+                    nullable=True,
+                ),
+                "request_inputs": {
+                    "type": ["array", "null"],
+                    "items": _strict_object_schema(
+                        {
+                            "name": _nullable_string(),
+                            "location": _nullable_enum(
+                                ("query", "body", "path", "header", "cookie", "unknown")
+                            ),
+                            "read_site": _source_citation_schema(),
+                        }
+                    ),
+                },
+                "passes_run": _nullable_integer(),
+                "agreement": _nullable_integer(),
+                "disagreements": {
+                    "type": ["array", "null"],
+                    "items": _strict_object_schema(
+                        {
+                            "candidate": _nullable_string(),
+                            "citation": _source_citation_schema(),
+                            "carried_forward": _nullable_boolean(),
+                            "reason": _nullable_string(),
+                        }
+                    ),
+                },
+                "request_plan": _request_plan_schema(),
+                "entry_points": _with_nullable(
+                    _strict_object_schema(
+                        {
+                            "state": _nullable_enum(("absent", "agrees", "differs")),
+                            "stored_method": _nullable_string(),
+                            "stored_path": _nullable_string(),
+                            "stored_normalized_path": _nullable_string(),
+                        }
+                    ),
+                    nullable=True,
+                ),
+                "resolved": _nullable_boolean(),
+                "unresolved_reason": _nullable_string(),
+            }
+        ),
+    }
+
+
+def _decision_procedures_schema() -> dict[str, Any]:
+    """The six decision-procedure fields, in order, each cited to source.
+
+    The order is the reading order a human needs to act on the procedure, so
+    it is pinned here rather than left to prose. ``outcomes`` splits present
+    from absent because an absent observation is an absent observation: it is
+    never a statement that the finding is false, and a single free-text field
+    makes that collapse easy to write by accident.
+    """
+
+    return {
+        "type": "array",
+        "items": _strict_object_schema(
+            {
+                "finding_uuid": _nullable_string(),
+                "precondition": _strict_object_schema(
+                    {
+                        "statement": _nullable_string(),
+                        "holds_in_this_deployment": _nullable_enum(
+                            ("yes", "no", "unknown")
+                        ),
+                        "citation": _source_citation_schema(),
+                    }
+                ),
+                "send": _strict_object_schema(
+                    {
+                        "request": _nullable_string(),
+                        "writes_state": _nullable_boolean(),
+                        "write_warning": _nullable_string(),
+                        "citation": _source_citation_schema(),
+                    }
+                ),
+                "response_is_decisive": _strict_object_schema(
+                    {
+                        "decisive": _nullable_boolean(),
+                        "reason": _nullable_string(),
+                        "citation": _source_citation_schema(),
+                    }
+                ),
+                "observation": _strict_object_schema(
+                    {
+                        "where_to_look": _nullable_string(),
+                        "run_where": _nullable_string(),
+                        "commands": _nullable_string_array(),
+                        "match_value": _nullable_string(),
+                        "present_looks_like": _nullable_string(),
+                        "absent_looks_like": _nullable_string(),
+                        "citation": _source_citation_schema(),
+                    }
+                ),
+                "outcomes": _strict_object_schema(
+                    {
+                        "if_present": _nullable_string(),
+                        "if_absent": _nullable_string(),
+                        "citation": _source_citation_schema(),
+                    }
+                ),
+                "fix_locus": _strict_object_schema(
+                    {
+                        "change": _nullable_string(),
+                        "citation": _source_citation_schema(),
+                    }
+                ),
+                "uncited_fields": _nullable_string_array(),
+            }
+        ),
+    }
+
+
+def _authorization_scope_schema() -> dict[str, Any]:
+    """What was authorized, and the boundary every result is scoped to."""
+
+    return _with_nullable(
+        _strict_object_schema(
+            {
+                "target_origin": _nullable_string(),
+                "environment_label": _nullable_string(),
+                "user_authorized": _nullable_boolean(),
+                "attempts_wrote_state": _nullable_boolean(),
+                "scope_statement": _nullable_string(),
+            }
+        ),
+        nullable=True,
+    )
+
+
 def _evidence_queries_schema() -> dict[str, Any]:
     return {
         "type": "array",
@@ -1449,6 +1959,10 @@ FIELD_SCHEMA_OVERRIDES = {
     "dependency_delta": _generic_object_schema,
     "risk_decision": _risk_decision_schema,
     "dependency_graph_audit": _dependency_graph_audit_schema,
+    "findings_under_validation": _findings_under_validation_schema,
+    "route_derivations": _route_derivations_schema,
+    "decision_procedures": _decision_procedures_schema,
+    "authorization_scope": _authorization_scope_schema,
     "evidence_queries": _evidence_queries_schema,
     "uia_evidence": _uia_evidence_schema,
     "remediation_candidates": _remediation_candidates_schema,

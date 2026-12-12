@@ -22,7 +22,7 @@ from endor_agent_kit.recipe import HostCapabilities, EndorAgentRecipe
 from conftest import GeneratedCatalog, repo_root
 
 
-ENTERPRISE_EDITION_SHA256 = "93eff42de6735b6ca5b52592cece4f75614b823a38c7f7e39829e71267bba7a1"
+ENTERPRISE_EDITION_SHA256 = "9b7889f093119d8e9be5dd67483931707d91b10dfc2c54dc253ebe7231500d2b"
 
 
 def _copy_agent(tmp_path: Path) -> Path:
@@ -514,6 +514,47 @@ def _prompt_budget(relative_path: str) -> int:
     if agent_id == "dependency-reviewer":
         # Preserve the evidence ledger and dual human/structured response modes.
         return 20_050
+    if agent_id == "continuous-pentesting":
+        # The largest prompt in the kit, and most of it is safety contract
+        # rather than guidance. Before cutting anything here, note that these
+        # do not compact without changing what the agent will do:
+        #
+        #   - the rules keeping it from sending its own request, from reading
+        #     an absent observation as a false positive, and from claiming
+        #     production exploitability
+        #   - the six cited decision-procedure fields and the exhibit headings,
+        #     which are the deliverable
+        #   - the application-wide path prefix step, without which the agent
+        #     reports a path that is wrong wherever a global prefix is set
+        #   - every verb reaching one registration line, since naming one
+        #     under-reports the surface and only ever misses a route
+        #   - the authorization locus as a located fact, never a working control
+        #   - cross-pass agreement compared on a normalized path, bounded so it
+        #     cannot merge two distinct routes into a false unanimity
+        #   - what the anchor means by the same API: the same call target, not
+        #     the same effect. Passes agree on the wrong answer otherwise, so
+        #     unanimity cannot catch it and only the rule can
+        #   - the limit of what redaction removes, which is recognised
+        #     credentials and not every secret. Overstating it would have a
+        #     reader share an evidence directory believing it safe
+        #
+        # Each is stated with its reasoning, because a bare prohibition is the
+        # kind a model talks itself out of.
+        #
+        # The request plan is the one addition that buys a capability rather
+        # than a correctness rule. Its shape rules live in the structured
+        # output contract, where a malformed plan is rejected rather than
+        # discouraged, and the prompt carries only what the agent must decide.
+        # Prose is the expensive place to put a rule a schema can enforce.
+        #
+        # Measured against the Codex TOML, whose escaping is the widest. The
+        # headroom is deliberately small. This number has moved up repeatedly
+        # and every move was argued on its own; the trend is the thing to
+        # watch. The honest ways down are a compaction pass that measures what
+        # it returned, or splitting the workflow -- never a quiet deletion or
+        # an omit marker chosen to dodge the number. The next change here
+        # should be that restructuring pass rather than another raise.
+        return 36_100
     if agent_id == "oss-upgrade-investigator":
         # Exact compact VersionUpgrade candidate/detail masks add source-level
         # prompt bytes while avoiding much larger unbounded response bodies.

@@ -35,6 +35,12 @@ CLAUDE_CODE_ALWAYS_DENIED = frozenset(
     {
         "Task",
         "Agent",
+        # Workflow and ToolSearch reach the same surfaces that denying Task and
+        # Agent exists to close. Workflow spawns subagents; ToolSearch loads
+        # schemas for tools this list has never seen, and so cannot name. A
+        # deny-list that leaves either open denies the front door only.
+        "Workflow",
+        "ToolSearch",
         "NotebookRead",
         "NotebookEdit",
         "WebFetch",
@@ -347,24 +353,35 @@ def _check_source_recipes(root: Path, errors: list[str]) -> None:
                 allow_template_identity=True,
             ):
                 errors.append(f"{_rel(root, instructions_path)}: {error}")
-        if recipe.get("safety_class") != "mutating":
-            if recipe.get("mutations") not in (None, []):
-                errors.append(f"{_rel(root, recipe_file)}: read-only recipe declares mutations")
-            continue
+        is_mutating_recipe = recipe.get("safety_class") == "mutating"
+        if not is_mutating_recipe and recipe.get("mutations") not in (None, []):
+            errors.append(f"{_rel(root, recipe_file)}: read-only recipe declares mutations")
         actions = _load_recipe_actions(root, recipe_file, recipe, errors)
         mutating_actions = [
             action
             for action in actions
             if isinstance(action, dict) and action.get("safety_class") == "mutating"
         ]
-        if not mutating_actions:
+        if is_mutating_recipe and not mutating_actions:
             errors.append(f"{_rel(root, recipe_file)}: mutating recipe has no mutating actions")
+        # Checked for every recipe, not only mutating ones: a read_only or
+        # dry_run recipe that declares an adapter-backed mutating action still
+        # owes the same confirmation gate, and skipping the check here was a
+        # fail-open path for exactly that shape.
         for action in mutating_actions:
             if action.get("confirmation_required") is not True:
                 errors.append(
                     f"{_rel(root, recipe_file)}: mutating action "
                     f"{action.get('id', '<unknown>')!r} must require confirmation"
                 )
+            if not is_mutating_recipe and action.get("availability", "available") == "available":
+                errors.append(
+                    f"{_rel(root, recipe_file)}: mutating action "
+                    f"{action.get('id', '<unknown>')!r} must be requires_adapter or unavailable "
+                    f"in a {recipe.get('safety_class')} recipe"
+                )
+        if not is_mutating_recipe:
+            continue
         if recipe.get("id") in {"sca-remediation", "ai-sast-remediation"}:
             if not any(action.get("kind") == "ticket.create" for action in mutating_actions):
                 errors.append(f"{_rel(root, recipe_file)}: remediation recipe must declare ticket.create")
