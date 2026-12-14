@@ -7,7 +7,7 @@ validates it and never writes backend state.
 The bundle must conform to `schemas/backend-agent-telemetry-acceptance.schema.json` and prove all of the following in the selected backend environment:
 
 - catalog wire schema v2 is accepted;
-- exactly the 11 canonical Agent Kit IDs are accepted;
+- exactly the 12 canonical Agent Kit IDs are accepted;
 - all nine `legacy_ids` resolve to their canonical owner;
 - agent-originated Endor calls use `endorctl agent api`;
 - Audit Log correlation observes `request_id`, `actor_type`, `canonical_agent_id`, and `on_behalf_of`;

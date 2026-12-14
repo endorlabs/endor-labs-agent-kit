@@ -23,6 +23,15 @@ _MANAGED_PROFILE_ID = re.compile(
 )
 
 
+# The kit's canonical workflow agents, excluding the setup and authoring
+# skills. Deliberately a constant rather than a count of whatever the mirror
+# happens to hold: the point of this check is to notice when the mirror and
+# the provenance drift together, which a derived count cannot see. Bump it in
+# the same change that adds or removes an agent, and the mirror publish will
+# say so on the next push if you forget.
+CANONICAL_AGENT_COUNT = 12
+
+
 def validate_mirror_provenance(root: Path) -> list[str]:
     errors: list[str] = []
     try:
@@ -123,10 +132,16 @@ def validate_mirror_provenance(root: Path) -> list[str]:
         errors.append(
             f"root Claude package must not expose task-profile agents: {profile_files}"
         )
-    if len(provenance_ids) != 11 or len(agent_paths) != 11 or len(mirror_ids) != 11:
+    counts = {
+        "provenance": len(provenance_ids),
+        "root agent files": len(agent_paths),
+        "mirror ids": len(mirror_ids),
+    }
+    if any(count != CANONICAL_AGENT_COUNT for count in counts.values()):
+        found = ", ".join(f"{name}={count}" for name, count in counts.items())
         errors.append(
-            "mirror provenance and root package must each contain exactly 11 "
-            "canonical agent files"
+            "mirror provenance and root package must each contain exactly "
+            f"{CANONICAL_AGENT_COUNT} canonical agent files; found {found}"
         )
     if provenance_ids != mirror_ids:
         errors.append("mirror canonical agent ids do not match provenance")
@@ -145,7 +160,7 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}")
         return 1
-    print("OK: mirror provenance matches 11 canonical agents")
+    print(f"OK: mirror provenance matches {CANONICAL_AGENT_COUNT} canonical agents")
     return 0
 
 

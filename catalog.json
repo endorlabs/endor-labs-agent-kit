@@ -24,7 +24,7 @@
         },
         {
           "host": "antigravity",
-          "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
+          "command": "git clone --branch 2.3.2 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.3.2\nagy plugin validate ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit"
         }
       ],
       "legacy_ids": [
@@ -54,7 +54,7 @@
         },
         {
           "host": "antigravity",
-          "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
+          "command": "git clone --branch 2.3.2 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.3.2\nagy plugin validate ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit"
         }
       ]
     },
@@ -81,7 +81,7 @@
         },
         {
           "host": "antigravity",
-          "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
+          "command": "git clone --branch 2.3.2 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.3.2\nagy plugin validate ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit"
         }
       ],
       "legacy_ids": [
@@ -111,7 +111,7 @@
         },
         {
           "host": "antigravity",
-          "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
+          "command": "git clone --branch 2.3.2 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.3.2\nagy plugin validate ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit"
         }
       ]
     },
@@ -138,7 +138,7 @@
         },
         {
           "host": "antigravity",
-          "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
+          "command": "git clone --branch 2.3.2 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.3.2\nagy plugin validate ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit"
         }
       ],
       "legacy_ids": [
@@ -170,7 +170,7 @@
         },
         {
           "host": "antigravity",
-          "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
+          "command": "git clone --branch 2.3.2 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.3.2\nagy plugin validate ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit"
         }
       ]
     },
@@ -197,7 +197,7 @@
         },
         {
           "host": "antigravity",
-          "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
+          "command": "git clone --branch 2.3.2 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.3.2\nagy plugin validate ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit"
         }
       ],
       "legacy_ids": [
@@ -227,7 +227,7 @@
         },
         {
           "host": "antigravity",
-          "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
+          "command": "git clone --branch 2.3.2 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.3.2\nagy plugin validate ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit"
         }
       ],
       "legacy_ids": [
@@ -257,7 +257,7 @@
         },
         {
           "host": "antigravity",
-          "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
+          "command": "git clone --branch 2.3.2 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.3.2\nagy plugin validate ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit"
         }
       ],
       "legacy_ids": [
@@ -287,7 +287,7 @@
         },
         {
           "host": "antigravity",
-          "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
+          "command": "git clone --branch 2.3.2 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.3.2\nagy plugin validate ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit"
         }
       ]
     },
@@ -314,7 +314,7 @@
         },
         {
           "host": "antigravity",
-          "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
+          "command": "git clone --branch 2.3.2 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.3.2\nagy plugin validate ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit"
         }
       ],
       "legacy_ids": [
@@ -344,7 +344,7 @@
         },
         {
           "host": "antigravity",
-          "command": "git clone --branch 2.2.4 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.2.4\nagy plugin validate ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.2.4/plugins/antigravity/endor-labs-agent-kit"
+          "command": "git clone --branch 2.3.2 https://github.com/endorlabs/ai-plugins.git endor-ai-plugins-2.3.2\nagy plugin validate ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit\nagy plugin install ./endor-ai-plugins-2.3.2/plugins/antigravity/endor-labs-agent-kit"
         }
       ]
     }

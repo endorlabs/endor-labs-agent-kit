@@ -4,11 +4,14 @@ import json
 import hashlib
 from pathlib import Path
 
-from scripts.validate_mirror_provenance import validate_mirror_provenance
+from scripts.validate_mirror_provenance import (
+    CANONICAL_AGENT_COUNT,
+    validate_mirror_provenance,
+)
 
 
 def _write_mirror(root: Path, *, checksum: str | None = None) -> None:
-    ids = [f"agent-{index}" for index in range(11)]
+    ids = [f"agent-{index}" for index in range(CANONICAL_AGENT_COUNT)]
     (root / "agents").mkdir(parents=True)
     for agent_id in ids:
         (root / "agents" / f"endor-{agent_id}-agent.md").write_text("agent\n", encoding="utf-8")
@@ -56,7 +59,7 @@ def test_mirror_provenance_rejects_public_profile_projections_for_canonical_agen
     errors = validate_mirror_provenance(tmp_path)
 
     assert "root Claude package must not expose task-profile agents" in errors[0]
-    assert any("exactly 11 canonical agent files" in error for error in errors)
+    assert any("canonical agent files" in error for error in errors)
 
 
 def test_mirror_provenance_rejects_checksum_or_identity_drift(tmp_path: Path) -> None:

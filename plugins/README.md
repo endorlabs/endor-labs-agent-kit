@@ -36,7 +36,7 @@ Current generated package slices:
   public marketplace metadata under `../.agents/plugins/marketplace.json`,
   and local validation metadata under `codex/.agents/plugins/marketplace.json`.
 - `codex-directory/endor-labs-agent-kit/`: Universal Plugins Directory
-  skills-only package with 11 canonical workflow skills, one setup skill,
+  skills-only package with 12 canonical workflow skills, one setup skill,
   and skill-local runtime helpers. It excludes installers, custom
   agents, hooks, MCP/apps, and model pins.
 - `claude/endor-labs-agent-kit/`: Claude Code plugin package with setup skill,
