@@ -45,6 +45,43 @@ def command_from(payload: dict[str, object]) -> str:
     )
 
 
+PLAIN_SUBCOMMAND = re.compile(r"\A[A-Za-z0-9][A-Za-z0-9_-]*\Z")
+
+
+def is_capability_preflight(tokens: list[str]) -> bool:
+    """True when the invocation only prints usage.
+
+    The kit's setup text mandates `endorctl agent api --help` as a fail-closed
+    capability preflight. It reads no Endor resource, so there is nothing for
+    an agent id to attribute, and denying it would abort every run before its
+    first lookup.
+
+    Match the shape of that call, never the mere presence of `--help`. endorctl
+    parses with pflag, so a `--help` in the value position of a value-taking
+    flag is consumed as that flag's value and never sets the help flag: the
+    real query runs. Testing membership would hand an unattributed read a
+    one-token disguise. A genuine preflight carries `--help` and at most a bare
+    subcommand beside it, so anything else here is a request for data.
+
+    Only the long form counts: a short flag could mean something other than
+    help in a future subcommand, and the mandated call is `--help`.
+
+    The subcommand must be a plain word, because these tokens are not the
+    argv endorctl receives. `shlex.split` leaves `{list,Project,--log-level}`
+    as one token that looks like a bare subcommand, and the shell expands it
+    into three argv words: the flag takes `--help` as its value, the help flag
+    never sets, and a real query runs under a call this function already
+    permitted. Requiring a word closes brace expansion, command substitution,
+    globbing and tilde expansion together, and a genuine preflight never needs
+    any of them.
+    """
+
+    if "--help" not in tokens:
+        return False
+    rest = [token for token in tokens if token != "--help"]
+    return len(rest) <= 1 and all(PLAIN_SUBCOMMAND.match(token) for token in rest)
+
+
 def has_nonempty_agent_id(tokens: list[str]) -> bool:
     found = False
     for index, token in enumerate(tokens):
@@ -86,6 +123,7 @@ def agent_api_violation(command: str):
             index + 2 < len(tokens)
             and tokens[index + 1] == "agent"
             and tokens[index + 2] == "api"
+            and not is_capability_preflight(tokens[index + 3 :])
             and not has_nonempty_agent_id(tokens[index + 3 :])
         ):
             return MISSING_AGENT_ID_MESSAGE
