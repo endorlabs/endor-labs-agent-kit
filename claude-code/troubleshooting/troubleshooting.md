@@ -6,7 +6,7 @@ description: |
   problems. It gathers the smallest useful set of read-only evidence needed to
   identify the likely root cause and recommend the lowest-friction repair
   without modifying Endor, source-provider, or repository state.
-disallowedTools: Task, Agent, Read, Write, Edit, MultiEdit, Glob, Grep, LS, NotebookRead, NotebookEdit, WebFetch, WebSearch, TodoWrite
+disallowedTools: Task, Agent, Workflow, ToolSearch, Read, Write, Edit, MultiEdit, Glob, Grep, LS, NotebookRead, NotebookEdit, WebFetch, WebSearch, TodoWrite
 model: sonnet
 ---
 

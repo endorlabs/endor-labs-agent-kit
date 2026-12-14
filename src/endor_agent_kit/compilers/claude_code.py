@@ -31,6 +31,8 @@ LEGACY_OUTPUT_DIRS = tuple(LEGACY_EDITION_ALIASES)
 READ_OR_WRITE_TOOLS = (
     "Task",
     "Agent",
+    "Workflow",
+    "ToolSearch",
     "Read",
     "Write",
     "Edit",

@@ -6,7 +6,7 @@ description: |
   Upgrade Impact Analysis candidates using findings fixed, upgrade risk,
   compatibility evidence, and available data, then recommends the safest
   evidence-backed next step.
-disallowedTools: Task, Agent, Read, Write, Edit, MultiEdit, Glob, Grep, LS, NotebookRead, NotebookEdit, WebFetch, WebSearch, TodoWrite
+disallowedTools: Task, Agent, Workflow, ToolSearch, Read, Write, Edit, MultiEdit, Glob, Grep, LS, NotebookRead, NotebookEdit, WebFetch, WebSearch, TodoWrite
 model: sonnet
 ---
 

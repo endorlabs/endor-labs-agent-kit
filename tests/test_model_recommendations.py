@@ -70,14 +70,14 @@ def test_model_recommendations_cover_supported_hosts_and_never_block_overrides()
     assert all(recommendation.customer_override for recommendation in recommendations.values())
 
 
-def test_model_recommendation_profiles_partition_all_eleven_agents():
+def test_model_recommendation_profiles_partition_all_agents():
     agent_ids = _canonical_agent_ids()
     payload = model_recommendations_payload(agent_ids)
     tiers = payload["agent_tiers"]
     standard = set(tiers["standard"]["agent_ids"])
     complex_remediation = set(tiers["complex_remediation"]["agent_ids"])
 
-    assert len(agent_ids) == 11
+    assert len(agent_ids) == 12
     assert set(AGENT_MODEL_TIERS) == agent_ids
     assert complex_remediation == COMPLEX_REMEDIATION_AGENT_IDS
     assert standard | complex_remediation == agent_ids

@@ -43,6 +43,7 @@ ACTION_KINDS = frozenset(
         "approval.verify",
         "ticket.create",
         "organization.policy.evaluate",
+        "target.request_validation",
     }
 )
 ACTION_AVAILABILITY = frozenset({"available", "requires_adapter", "unavailable"})
@@ -328,6 +329,11 @@ def _validate_action_contracts(
             errors.append(f"{prefix}.safety_class: must be one of read_only, dry_run, mutating")
         if action_safety == "mutating" and action.get("confirmation_required") is not True:
             errors.append(f"{prefix}.confirmation_required: mutating actions must require confirmation")
+        if action_safety == "mutating" and safety != "mutating" and availability == "available":
+            errors.append(
+                f"{prefix}.availability: a {safety} recipe may only declare a mutating action "
+                "as requires_adapter or unavailable, so the side effect stays behind an adapter"
+            )
 
         required_capabilities = _list_of_strings(
             action.get("required_host_capabilities", []),

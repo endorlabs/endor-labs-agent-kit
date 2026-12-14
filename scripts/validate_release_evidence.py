@@ -39,8 +39,8 @@ def validate_release_evidence(
         for alias in item.get("legacy_ids", [])
         if isinstance(alias, str)
     }
-    if len(catalog_agents) != 11 or len(canonical) != 11:
-        errors.append("catalog must contain exactly 11 canonical agents")
+    if len(catalog_agents) != 12 or len(canonical) != 12:
+        errors.append("catalog must contain exactly 12 canonical agents")
     if qa.get("status") != "pass" or qa.get("publish_ready") is not True:
         errors.append("QA benchmark acceptance must pass")
     coordinates = qa.get("coordinates")

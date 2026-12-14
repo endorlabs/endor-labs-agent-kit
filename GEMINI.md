@@ -23,6 +23,7 @@ User jobs mapped to root skills:
 - AI SAST Remediation: use skill `ai-sast-remediation`.
 - CI/CD And Supply Chain Posture: use skill `cicd-posture`.
 - Configuration Automation: use skill `configuration-automation`.
+- Continuous Pentesting: use skill `continuous-pentesting`.
 - Dependency Reviewer: use skill `dependency-reviewer`.
 - Findings Browser: use skill `findings-browser`.
 - Malware Responder: use skill `malware-responder`.

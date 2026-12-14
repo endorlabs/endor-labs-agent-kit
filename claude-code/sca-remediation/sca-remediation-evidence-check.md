@@ -7,7 +7,7 @@ description: |
   requiring deeper compatibility review and requires explicit approval before
   editing files, pushing branches, opening change requests, or creating
   tickets.
-disallowedTools: Task, Agent, NotebookRead, NotebookEdit, WebFetch, WebSearch, TodoWrite
+disallowedTools: Task, Agent, Workflow, ToolSearch, NotebookRead, NotebookEdit, WebFetch, WebSearch, TodoWrite
 model: sonnet
 ---
 

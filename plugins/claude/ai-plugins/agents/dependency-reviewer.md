@@ -6,7 +6,7 @@ description: |
   available vulnerability, malware, package-health, license, policy, and Endor
   evidence to provide a read-only recommendation and clearly identify missing
   information.
-disallowedTools: Task, Agent, Write, Edit, MultiEdit, NotebookRead, NotebookEdit, WebFetch, WebSearch, TodoWrite
+disallowedTools: Task, Agent, Workflow, ToolSearch, Write, Edit, MultiEdit, NotebookRead, NotebookEdit, WebFetch, WebSearch, TodoWrite
 model: sonnet
 ---
 

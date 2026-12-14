@@ -3,6 +3,7 @@
     "./plugins/claude/endor-labs-agent-kit/agents/ai-sast-remediation.md",
     "./plugins/claude/endor-labs-agent-kit/agents/cicd-posture.md",
     "./plugins/claude/endor-labs-agent-kit/agents/configuration-automation.md",
+    "./plugins/claude/endor-labs-agent-kit/agents/continuous-pentesting.md",
     "./plugins/claude/endor-labs-agent-kit/agents/dependency-reviewer.md",
     "./plugins/claude/endor-labs-agent-kit/agents/findings-browser.md",
     "./plugins/claude/endor-labs-agent-kit/agents/malware-responder.md",

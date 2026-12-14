@@ -91,6 +91,7 @@ package managers.
 | AI SAST Remediation | `ai-sast-remediation` | `@ai-sast-remediation` | mutating, approval-gated |
 | CI/CD And Supply Chain Posture | `cicd-posture` | `@cicd-posture` | read-only |
 | Configuration Automation | `configuration-automation` | `@configuration-automation` | read-only |
+| Continuous Pentesting | `continuous-pentesting` | `@continuous-pentesting` | read-only |
 | Dependency Reviewer | `dependency-reviewer` | `@dependency-reviewer` | read-only |
 | Findings Browser | `findings-browser` | `@findings-browser` | read-only |
 | Malware Responder | `malware-responder` | `@malware-responder` | read-only |

@@ -15,6 +15,7 @@
       "agent_ids": [
         "cicd-posture",
         "configuration-automation",
+        "continuous-pentesting",
         "dependency-reviewer",
         "findings-browser",
         "malware-responder",

@@ -12,7 +12,7 @@ from conftest import repo_root
 def test_all_provider_packages_install_in_disposable_roots() -> None:
     result = smoke_test(repo_root())
 
-    assert result["canonical_agent_count"] == 11
+    assert result["canonical_agent_count"] == 12
     assert set(result["providers"]) == {
         "claude",
         "codex",
@@ -38,7 +38,7 @@ def test_codex_disposable_install_requires_setup_then_installs_custom_agents_onl
 
     codex = result["providers"]["codex"]
     assert codex["plugin_skills"] == ["endor-agent-kit-setup"]
-    assert codex["installed_custom_agents"] == 12
+    assert codex["installed_custom_agents"] == 13
     assert codex["workflow_skills_installed"] is False
 
 
