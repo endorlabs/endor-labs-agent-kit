@@ -3,11 +3,50 @@
 All notable changes to Endor Labs Agent Kit and the generated `ai-plugins`
 distribution are tracked here.
 
-The current generated package version is `2.2.4`. Merging to `main` does not
+The current generated package version is `2.3.2`. Merging to `main` does not
 automatically increment this version. Maintainers bump `pyproject.toml`
 intentionally for a release, regenerate artifacts, and use the same version
 across Claude Code, Codex, Gemini CLI, Antigravity CLI, Cursor, and Cursor SDK
 package metadata.
+
+## 2.3.2 - 2026-12-14
+
+### Added
+
+- A twelfth agent, `continuous-pentesting`. It derives the HTTP route and the
+  request inputs that reach a reported handler by reading the application's own
+  source, each cited to a file and line, reads the request transcript recorded
+  by `endorctl`, and reports either a recorded request pair whose attack
+  response differs from its control or a decision procedure a human can run to
+  settle the finding. It sends no requests itself and never declares a finding
+  a false positive.
+- The agent can write the request pair for a finding whose stored reproduction
+  will not replay, for `endorctl validate ai-sast --request-plan`. The shape is
+  enforced by the structured output contract rather than described in the
+  prompt, so a malformed plan is rejected rather than discouraged. A plan for a
+  finding whose input arrives in the request body is declined and recorded as a
+  gap, because such a request would be sent with no content type and read by
+  nothing, which reads as a negative result for a reason unrelated to the
+  finding.
+
+### Fixed
+
+- The attribution hook denied `endorctl agent api --help`, which the kit's own
+  generated setup text mandates as a fail-closed capability preflight. An agent
+  following its instructions aborted before its first lookup. This affected all
+  twelve agents on every release up to and including `2.2.4`. `--help` prints
+  usage and reads no resource, so there is nothing for an agent id to
+  attribute, and the hook now permits it. The exemption matches the shape of
+  that call rather than the presence of the token, so neither a `--help` in a
+  flag's value position nor a token the shell would expand buys an
+  unattributed read.
+
+### Changed
+
+- `Workflow` and `ToolSearch` join the always-denied tool set for every agent.
+  They reach the same surfaces that denying `Task` and `Agent` exists to close.
+- A fourth owner on every path in `CODEOWNERS`. These paths decide what ships
+  in the signed catalog, and they all carry the same owner list.
 
 ## 2.2.4 - 2026-10-30
 

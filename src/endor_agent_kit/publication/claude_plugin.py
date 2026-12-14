@@ -728,7 +728,7 @@ def _claude_plugin_readme(
         "",
         "This generated Claude Code plugin package includes Endor Labs setup",
         (
-            "support and the 11 canonical Claude Code workflow agents generated "
+            "support and the 12 canonical Claude Code workflow agents generated "
             "from source recipes in the"
         ),
         "Endor Labs Agent Kit repository.",

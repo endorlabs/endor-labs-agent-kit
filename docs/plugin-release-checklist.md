@@ -123,7 +123,7 @@ For releases containing an agent rename or consolidation:
 
 - confirm the Endor backend accepts catalog wire schema v2 and `legacy_ids`
 - confirm all nine legacy identifiers resolve to their canonical agents
-- confirm only the 11 canonical agents are visible
+- confirm only the 12 canonical agents are visible
 - verify host installs and telemetry use canonical identifiers
 - follow the rollout and rollback contract in `docs/agent-identity-migration.md`
 

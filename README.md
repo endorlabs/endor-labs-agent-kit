@@ -56,7 +56,7 @@ A machine-readable index is available in `llms.txt`.
 
 ## 🚀 Plugin Quick Start
 
-Current generated plugin package version: `2.2.4`.
+Current generated plugin package version: `2.3.2`.
 
 | Host | Best for | First move |
 | --- | --- | --- |
@@ -400,7 +400,7 @@ Generated plugin packages currently include:
   public-directory package with 11 workflow skills plus setup, Codex-scoped
   `openai.yaml` metadata, skill-local artifact helpers, and no custom agents,
   hooks, MCP/apps, installer, bundled credentials, or model pin.
-- `plugins/claude/endor-labs-agent-kit/`: exactly 11 canonical Claude Code plugin agents, setup
+- `plugins/claude/endor-labs-agent-kit/`: exactly 12 canonical Claude Code plugin agents, setup
   skill, and Claude marketplace metadata under `.claude-plugin/marketplace.json`
   plus `plugins/claude/.claude-plugin/marketplace.json` for package-local testing.
   Task-profile projections remain in `claude-code/<agent>/` for advanced
