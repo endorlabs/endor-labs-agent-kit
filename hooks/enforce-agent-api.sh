@@ -45,6 +45,9 @@ def command_from(payload: dict[str, object]) -> str:
     )
 
 
+PLAIN_SUBCOMMAND = re.compile(r"\A[A-Za-z0-9][A-Za-z0-9_-]*\Z")
+
+
 def is_capability_preflight(tokens: list[str]) -> bool:
     """True when the invocation only prints usage.
 
@@ -62,12 +65,21 @@ def is_capability_preflight(tokens: list[str]) -> bool:
 
     Only the long form counts: a short flag could mean something other than
     help in a future subcommand, and the mandated call is `--help`.
+
+    The subcommand must be a plain word, because these tokens are not the
+    argv endorctl receives. `shlex.split` leaves `{list,Project,--log-level}`
+    as one token that looks like a bare subcommand, and the shell expands it
+    into three argv words: the flag takes `--help` as its value, the help flag
+    never sets, and a real query runs under a call this function already
+    permitted. Requiring a word closes brace expansion, command substitution,
+    globbing and tilde expansion together, and a genuine preflight never needs
+    any of them.
     """
 
     if "--help" not in tokens:
         return False
     rest = [token for token in tokens if token != "--help"]
-    return len(rest) <= 1 and all(not token.startswith("-") for token in rest)
+    return len(rest) <= 1 and all(PLAIN_SUBCOMMAND.match(token) for token in rest)
 
 
 def has_nonempty_agent_id(tokens: list[str]) -> bool:

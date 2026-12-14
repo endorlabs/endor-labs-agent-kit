@@ -616,3 +616,36 @@ def test_help_as_a_flag_value_does_not_buy_an_unattributed_read():
         )
         assert completed.stdout != "", f"permitted an unattributed read: {command}"
         assert json.loads(completed.stdout)["decision"] == "deny", command
+
+
+def test_a_token_the_shell_will_expand_is_not_a_preflight():
+    """The hook's tokens are not the shell's argv, and the gap is exploitable.
+
+    `shlex.split` leaves `{a,b,c}` as one token. The shell expands it into
+    three argv words before endorctl ever runs. So a single token that looks
+    like a bare subcommand to the hook can carry a value-taking flag and a
+    real query into the process: in
+    `endorctl agent api {list,Project,--log-level} --help`, the brace expands,
+    `--log-level` takes `--help` as its value, the help flag never sets, and
+    an unattributed read runs while the hook has already permitted it.
+
+    This is the same error as reading `--help` by membership, one layer down:
+    there, the hook's parse disagreed with endorctl's; here, it disagrees with
+    the shell's. A genuine preflight's subcommand is a plain word, so anything
+    carrying a character the shell would act on is not one.
+    """
+
+    for command in (
+        "endorctl agent api {list,Project,--log-level} --help",
+        "endorctl agent api {list,-n,ex} --help",
+        "endorctl agent api $(printf list) --help",
+        "endorctl agent api `printf list` --help",
+        "endorctl agent api li*t --help",
+        "endorctl agent api ~root --help",
+    ):
+        result = _run_agent_api_enforcement_hook(
+            event="PreToolUse", command=command
+        )
+        assert result.stdout.strip(), (
+            f"permitted a shell-expanding token: {command}"
+        )
