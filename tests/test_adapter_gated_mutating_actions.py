@@ -89,6 +89,99 @@ def test_guardrails_reject_dropping_confirmation_on_a_read_only_recipe(tmp_path)
     ), errors
 
 
+def test_sender_action_takes_the_request_plan_as_an_input(tmp_path):
+    """The plan rides inside the call the adapter already confirms.
+
+    The agent derives a request pair and emits it, and until now the only way
+    that document reached ``endorctl`` was a human copying it out of an answer,
+    inventing a path, saving it and editing the command to match. The obvious
+    shortcut -- give the agent a write tool -- is not available: host tool
+    permissions carry no path dimension, so granting ``Write`` grants every
+    path the invoking user can write, permanently, to produce one throwaway
+    JSON document.
+
+    Declaring the plan an input of ``run-target-validation`` moves the document
+    without moving that line. The agent already requests this action, which
+    sends real attack traffic at an authorized target; a document carried
+    inside that request needs no second trust decision of its own.
+
+    This declares a contract and nothing more. The kit ships no adapter, so
+    the assertion here is that an adapter now has a declared place to receive
+    the plan, not that any host fills it.
+    """
+
+    recipe_path, _ = _stage(tmp_path, mutate_action=lambda action: None)
+    data = yaml.safe_load(
+        (recipe_path.parent / "actions.yaml").read_text(encoding="utf-8")
+    )
+    sender = next(a for a in data["actions"] if a["id"] == SENDER_ACTION)
+
+    assert "request_plan" in sender["inputs"]
+    assert sender["confirmation_required"] is True, (
+        "the plan rides inside the confirmed call; the confirmation itself "
+        "is not what this change touches"
+    )
+    assert sender["availability"] == "requires_adapter"
+
+
+def test_sender_notes_bound_what_declaring_the_input_buys(tmp_path):
+    """Three claims a reader of the contract must be able to check.
+
+    A reader who takes ``request_plan`` to mean the friction is gone on merge
+    would be wrong, and a host author who confirms the target and the finding
+    but not the plan would ship a gate weaker than it looks.
+    """
+
+    recipe_path, _ = _stage(tmp_path, mutate_action=lambda action: None)
+    data = yaml.safe_load(
+        (recipe_path.parent / "actions.yaml").read_text(encoding="utf-8")
+    )
+    notes = next(a for a in data["actions"] if a["id"] == SENDER_ACTION)["notes"]
+
+    # The value is the document. An adapter author who mirrors the CLI would
+    # otherwise read the input as a path, and the value is model-composed:
+    # a path would let the agent choose which local file endorctl parses.
+    assert "never a filesystem path" in notes
+    assert "rejects the call" in notes
+
+    # The plan is composed from attacker-influenceable bytes -- application
+    # source and AI SAST finding text -- so the two ways an adapter turns this
+    # input into a vulnerability are argv and a content-derived path.
+    assert "never reaches a shell command line" in notes
+    assert "never derives its path from plan content" in notes
+    assert "that file is the adapter's" in notes
+
+    assert "The confirmation does not change" in notes
+    assert "the target, the finding, and the plan" in notes
+    assert "ships no adapter implementation" in notes
+
+
+def test_sender_notes_claim_no_transport_this_repo_cannot_attest():
+    """The contract states a property, not a mechanism it cannot check.
+
+    An earlier draft of these notes said the adapter hands the plan to
+    endorctl on standard input, and hung "so no file is created" on that.
+    Nothing in this repository attests a stdin mode: the only plan interface
+    named anywhere here takes a path. The claim was unverifiable from this
+    side, and a security contract that asserts another binary's runtime
+    behaviour is wrong in both directions -- false if the mode does not
+    exist, and a published detail of an interface this repo does not own if
+    it does.
+
+    What the notes may say is what must be true of the adapter regardless of
+    how it feeds the binary, which is what they now say.
+    """
+
+    actions_path = (
+        repo_root() / "source" / "agents" / AGENT_ID / "actions.yaml"
+    )
+    data = yaml.safe_load(actions_path.read_text(encoding="utf-8"))
+    notes = next(a for a in data["actions"] if a["id"] == SENDER_ACTION)["notes"]
+
+    for unattested in ("standard input", "stdin", "no file is created"):
+        assert unattested not in notes, unattested
+
+
 def test_read_only_recipe_still_may_not_declare_mutations(tmp_path):
     recipe_path, _ = _stage(tmp_path, mutate_action=lambda action: None)
     data = yaml.safe_load(recipe_path.read_text(encoding="utf-8"))
