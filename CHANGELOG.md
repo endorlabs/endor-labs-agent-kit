@@ -9,6 +9,15 @@ intentionally for a release, regenerate artifacts, and use the same version
 across Claude Code, Codex, Gemini CLI, Antigravity CLI, Cursor, and Cursor SDK
 package metadata.
 
+## Unreleased
+
+### Added
+
+- Added the Devin Marketplace MCP package at `plugins/devin/endor-labs/`, authored
+  under `source/plugin-support/devin/`, with env-only `endor-cli-tools` launch and
+  Knowledge skills for SAST, SCA, and secrets so mirror sync retains Devin
+  provenance.
+
 ## 2.3.2 - 2026-12-14
 
 ### Added

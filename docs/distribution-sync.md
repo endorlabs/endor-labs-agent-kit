@@ -174,6 +174,34 @@ AGENT_KIT_REPO="/path/to/endor-labs-agent-kit"
 for skill in skills/* plugins/cursor/endor-labs-agent-kit/skills/*; do
   python3 scripts/quick_validate.py "$skill"
 done
+python3 -m json.tool plugins/devin/endor-labs/.devin-plugin/plugin.json >/dev/null
+python3 - <<'PY'
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+allowed = {"name", "description", "license", "allowed-tools", "metadata", "compatibility", "triggers"}
+for skill in sorted(Path("plugins/devin/endor-labs/skills").glob("*/SKILL.md")):
+    text = skill.read_text(encoding="utf-8")
+    match = re.match(r"^---\n(.*?)\n---", text, re.DOTALL)
+    if not match:
+        sys.exit(f"{skill}: missing YAML frontmatter")
+    frontmatter = yaml.safe_load(match.group(1))
+    if not isinstance(frontmatter, dict):
+        sys.exit(f"{skill}: frontmatter must be a mapping")
+    unexpected = sorted(set(frontmatter) - allowed)
+    if unexpected:
+        sys.exit(f"{skill}: unexpected frontmatter keys: {unexpected}")
+    for required in ("name", "description", "triggers"):
+        if required not in frontmatter:
+            sys.exit(f"{skill}: missing {required}")
+    triggers = frontmatter.get("triggers")
+    if not isinstance(triggers, list) or "model" not in triggers:
+        sys.exit(f"{skill}: triggers must include model")
+print("Devin skill frontmatter ok")
+PY
 python3 scripts/validate_mirror_provenance.py
 python3 scripts/validate_marketplace_host_boundaries.py
 python3 scripts/build_codex_directory_submission.py validate --root .
@@ -203,7 +231,7 @@ test -f plugins/gemini/endor-labs-agent-kit/gemini-extension.json
 test ! -e plugins/gemini/endor-labs-agent-kit.zip
 test ! -e .cursor-plugin/plugin.json
 test ! -e cursor/endor-labs-agent-kit
-for provider in antigravity claude codex codex-directory gemini; do
+for provider in antigravity claude codex codex-directory gemini devin; do
   diff -qr "$AGENT_KIT_REPO/plugins/$provider" "./plugins/$provider"
 done
 diff -q "$AGENT_KIT_REPO/plugins/README.md" ./plugins/README.md
