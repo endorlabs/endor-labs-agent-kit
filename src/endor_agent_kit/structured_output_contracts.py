@@ -381,6 +381,7 @@ def _request_plan_errors(payload: dict[str, Any]) -> list[str]:
         where = f"route_derivations: finding {route.get('finding_uuid')} request_plan"
 
         pair = []
+        bodies: list[str] = []
         for side in ("baseline", "attack"):
             request = plan.get(side)
             if not isinstance(request, dict):
@@ -393,18 +394,30 @@ def _request_plan_errors(payload: dict[str, Any]) -> list[str]:
                     errors.append(f"{where}: {side}.{field} must be non-empty")
             body = request.get("body")
             if isinstance(body, str) and body.strip():
-                # A plan carries no headers, and nothing downstream supplies a
-                # content type for a supplied pair the way it does for a parsed
-                # reproduction. An untyped body is not read by any target that
-                # needs the type to parse it, so both requests answer alike and
-                # the finding reads NOT_CONFIRMED for a reason that has nothing
-                # to do with the weakness. Refusing the shape keeps that a
-                # reported gap rather than a quiet wrong answer.
-                errors.append(
-                    f"{where}: {side} carries a request body, which would be "
-                    "sent with no content type and read by nothing; record the "
-                    "finding as a gap instead of writing a plan for it"
-                )
+                bodies.append(side)
+        content_type = plan.get("content_type")
+        typed = isinstance(content_type, str) and content_type.strip()
+        if bodies and not typed:
+            # Stricter than the loader on purpose. endorctl accepts a body
+            # with no content type and sends it untyped; a handler that
+            # parses nothing then answers both requests alike, and the
+            # attempt records a difference caused by the client rather than
+            # by the application. The loader will let an agent make that
+            # mistake. A finding whose content type cannot be read from
+            # source is an honest data gap, not a plan worth sending.
+            errors.append(
+                f"{where}: {' and '.join(bodies)} carries a body with no "
+                "content_type, which would be sent untyped and parsed by "
+                "nothing; set content_type, or record the finding as a gap"
+            )
+        if typed and not bodies:
+            # The loader refuses this outright, so emitting it costs the
+            # whole plan rather than the one field.
+            errors.append(
+                f"{where}: content_type is set with no body on either "
+                "request, which the loader refuses"
+            )
+
         if len(pair) == 2:
             methods = {request.get("method") for _, request in pair}
             if len(methods) > 1:
@@ -1233,6 +1246,11 @@ def _request_plan_schema() -> dict[str, Any]:
                 "baseline": _http_request_schema(),
                 "attack": _http_request_schema(),
                 "baseline_derivation": _nullable_string(),
+                # One top-level field setting the Content-Type of both
+                # requests, not a member of either. Measured against the
+                # loader: top-level is accepted, and the same key inside a
+                # request object is a hard refusal of the whole plan.
+                "content_type": _nullable_string(),
                 "entry_points": {
                     "type": ["array", "null"],
                     "items": _strict_object_schema(
