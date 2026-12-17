@@ -401,7 +401,7 @@
             {
               "bytes": 53300,
               "path": "claude-code/continuous-pentesting/continuous-pentesting.md",
-              "sha256": "4830f27b58d2e9b20debf4b7160204d45ce49f5b747aeacd55cd7fddb766b12d"
+              "sha256": "6ebd80901feb649121e397fc7a200726de395c18ffa7476245b0e1ea54699af3"
             },
             {
               "bytes": 1782,
@@ -2712,7 +2712,7 @@
             {
               "bytes": 53918,
               "path": "codex/continuous-pentesting/SKILL.md",
-              "sha256": "e781592d6c7622bcb44e1f608984525c363cba4c353b12e5d20ba8ca35ec6d9e"
+              "sha256": "436d5a163b3a63f4ba58b7e3200c6b061d39695fd1df3e42c923ddce0cb19a5e"
             },
             {
               "bytes": 7395,
@@ -3917,7 +3917,7 @@
             {
               "bytes": 53947,
               "path": "gemini/continuous-pentesting/SKILL.md",
-              "sha256": "b561a42792bf68b4cfc727c8b16b859db7b27071278b74d49164f127916ddc76"
+              "sha256": "e4608dafe27aad2d3c668c655623ac735b30173e38573d0ea13246cb69530b85"
             },
             {
               "bytes": 7395,
@@ -3932,7 +3932,7 @@
             {
               "bytes": 54242,
               "path": "gemini/continuous-pentesting/continuous-pentesting.md",
-              "sha256": "47d65a55f458d8716e9a759871754888b3d0fbafd066bf741113361b6d6d42e4"
+              "sha256": "df8d95e6347f5bb71b6452baef93413adc942483f57dc85507433bd659bf0c18"
             },
             {
               "bytes": 1782,
@@ -5192,7 +5192,7 @@
             {
               "bytes": 53753,
               "path": "portable/continuous-pentesting/agent.md",
-              "sha256": "686c1e5205e962d60990a1e524e4dcf089902a9b8bd6a47d444ac0702970174e"
+              "sha256": "9fa15214b16ba1b92d7f68c44490d146a78befc61098b8dcfbb1b6eb4219df1c"
             },
             {
               "bytes": 8442,
@@ -6154,7 +6154,7 @@
         {
           "bytes": 35809,
           "path": "plugins/antigravity/endor-labs-agent-kit/agents/continuous-pentesting.md",
-          "sha256": "34c75e923e4e7443b8c2102570af24b6bc8ba16bf7c5ac1b8a5c07af8bf0d67e"
+          "sha256": "2a9a1ea55f8813e0883f936e9ad3af57ca99a5b163ae6bf8472b15310629a5e8"
         },
         {
           "bytes": 19880,
@@ -6254,7 +6254,7 @@
         {
           "bytes": 35524,
           "path": "plugins/antigravity/endor-labs-agent-kit/skills/continuous-pentesting/SKILL.md",
-          "sha256": "33ea1834a4ea1fe6390ff65668c5cd6af158110e04a5f85fe0408b8d8cd423dc"
+          "sha256": "739b3c68d07f98460414f136480851be2bc90765cdaffe6f12c1786541c9a554"
         },
         {
           "bytes": 19597,
@@ -6358,7 +6358,7 @@
         {
           "bytes": 34742,
           "path": "plugins/claude/ai-plugins/agents/continuous-pentesting.md",
-          "sha256": "7d66446c818d67fca88a745c34ca1f6e210b2574ab1d0bdc7b1bd1212b7b4992"
+          "sha256": "1a6c8483fcb349a7bd4727e14b0507d6b53edaa5f5a8d00d587fa839748c60df"
         },
         {
           "bytes": 18721,
@@ -6498,7 +6498,7 @@
         {
           "bytes": 34742,
           "path": "plugins/claude/endor-labs-agent-kit/agents/continuous-pentesting.md",
-          "sha256": "7d66446c818d67fca88a745c34ca1f6e210b2574ab1d0bdc7b1bd1212b7b4992"
+          "sha256": "1a6c8483fcb349a7bd4727e14b0507d6b53edaa5f5a8d00d587fa839748c60df"
         },
         {
           "bytes": 18721,
@@ -6886,7 +6886,7 @@
         {
           "bytes": 36087,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-continuous-pentesting-agent.toml",
-          "sha256": "24fb5511a00c6f86478f10a687a48d184bfea620cefb3532d9ec07c3e8321794"
+          "sha256": "e784a85c9fdd5a1413b1e6271756250ece160dee83de5cf2d70a754f6b8f52c0"
         },
         {
           "bytes": 19768,
@@ -6951,7 +6951,7 @@
         {
           "bytes": 34751,
           "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/continuous-pentesting/SKILL.md",
-          "sha256": "3cd8cf5eea9c28c3366f3664a598563924a214477bbe9da6a3531048dfb2a0a2"
+          "sha256": "d59f776757c622b1c4642c14a2ebdc994e7c67287cd01737e6d03bcf06f6f53f"
         },
         {
           "bytes": 18727,
@@ -7106,7 +7106,7 @@
         {
           "bytes": 35527,
           "path": "agents/endor-continuous-pentesting-agent.md",
-          "sha256": "c85a2ad2133becc579b647081aabaeb31c9e9798f44fb951ff619e3e6c0ddc8a"
+          "sha256": "a602fd7de3b381304592774606d423f284003c7e234203f371c8c8b625eb7616"
         },
         {
           "bytes": 19594,
@@ -7221,7 +7221,7 @@
         {
           "bytes": 35203,
           "path": "skills/continuous-pentesting/SKILL.md",
-          "sha256": "dddbe6707927d76596a5f1c5c01ddb76405fe5f7fb68dcfb76331424ec79c2f0"
+          "sha256": "55a7e73990ef0c56750a8783714d1bef4c6d3d1e49940ea0749164a6b4168d08"
         },
         {
           "bytes": 7395,
@@ -7406,7 +7406,7 @@
         {
           "bytes": 34645,
           "path": "cursor-sdk/agents/endor-continuous-pentesting-agent.md",
-          "sha256": "58baa1e817ed90d414d586922ff93ef23e12bd05fdd8b36b6887d1e9ccf80794"
+          "sha256": "251c311e86d8bb666e0a4382c33e50d3d00d00994e7d9d02797f8d19b08365a0"
         },
         {
           "bytes": 9880,
@@ -7555,7 +7555,7 @@
         {
           "bytes": 35259,
           "path": "plugins/gemini/endor-labs-agent-kit/agents/continuous-pentesting.md",
-          "sha256": "019e54b03ab31ff207743cc6ca1208c96c1a5a2ac75ba03865e19a0cdedfede8"
+          "sha256": "642cfd13787f3f6a7aaec709dbe74604fcc8f43bfc8e613eb3fb58b703baf903"
         },
         {
           "bytes": 19330,
@@ -7655,7 +7655,7 @@
         {
           "bytes": 34964,
           "path": "plugins/gemini/endor-labs-agent-kit/skills/continuous-pentesting/SKILL.md",
-          "sha256": "0d1447b7aedf2b78232ff22f306d037401b135bd0390f018f80f170cc4de8886"
+          "sha256": "7957bcf55dedbe0141d40591706374b29524f6c11bf133ac0c1b703e46b69d56"
         },
         {
           "bytes": 19037,

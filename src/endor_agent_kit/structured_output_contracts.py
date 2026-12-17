@@ -356,6 +356,60 @@ def validate_structured_output_payload(
 FRAMING_HEADERS = frozenset({"content-length", "transfer-encoding"})
 
 
+def _plan_shape_errors(plan: dict[str, Any], where: str) -> list[str]:
+    """Refuse a field the loader does not read, at the level it was written.
+
+    The generated JSON Schema marks every plan object ``additionalProperties:
+    false``, but nothing in this module applies that schema to a payload:
+    ``validate_structured_output_payload`` checks top-level value shapes and
+    then runs the hand-written rules below. Whether the schema is enforced is
+    the host runtime's business, and it varies by vendor. So a misplaced field
+    was being published to the loader, which refuses the whole plan.
+
+    That is not hypothetical. ``content_type`` written inside each request
+    rather than once at the top is the one misplacement that has actually been
+    observed, and it costs the entire plan rather than the one field. The
+    member names come from the schema so the two cannot drift apart.
+    """
+
+    def _members(schema: dict[str, Any]) -> set[str]:
+        for variant in schema.get("anyOf", [schema]):
+            if isinstance(variant, dict) and "properties" in variant:
+                return set(variant["properties"])
+        return set()
+
+    plan_schema = _request_plan_schema()
+    allowed = _members(plan_schema)
+    if not allowed:
+        return []
+
+    errors = [
+        f"{where}: {name} is not a field of the plan"
+        for name in sorted(set(plan) - allowed)
+    ]
+
+    for variant in plan_schema.get("anyOf", [plan_schema]):
+        if isinstance(variant, dict) and "properties" in variant:
+            properties = variant["properties"]
+            break
+    else:  # pragma: no cover - a plan schema always carries properties
+        return errors
+
+    for side in ("baseline", "attack"):
+        request = plan.get(side)
+        if not isinstance(request, dict):
+            continue
+        request_allowed = _members(properties[side])
+        for name in sorted(set(request) - request_allowed):
+            hint = (
+                " -- it belongs at the top level of the plan"
+                if name in allowed
+                else ""
+            )
+            errors.append(f"{where}: {side}.{name} is not a request field{hint}")
+    return errors
+
+
 def _request_plan_errors(payload: dict[str, Any]) -> list[str]:
     """Enforce the loader rules a JSON Schema cannot express.
 
@@ -380,6 +434,8 @@ def _request_plan_errors(payload: dict[str, Any]) -> list[str]:
             continue
         where = f"route_derivations: finding {route.get('finding_uuid')} request_plan"
 
+        errors.extend(_plan_shape_errors(plan, where))
+
         pair = []
         bodies: list[str] = []
         for side in ("baseline", "attack"):
@@ -393,7 +449,9 @@ def _request_plan_errors(payload: dict[str, Any]) -> list[str]:
                 if not isinstance(value, str) or not value.strip():
                     errors.append(f"{where}: {side}.{field} must be non-empty")
             body = request.get("body")
-            if isinstance(body, str) and body.strip():
+            # Not `strip()`: a whitespace-only body is still bytes on the
+            # wire, sent with whatever type the plan declares or none.
+            if isinstance(body, str) and body != "":
                 bodies.append(side)
         content_type = plan.get("content_type")
         typed = isinstance(content_type, str) and content_type.strip()
@@ -407,8 +465,9 @@ def _request_plan_errors(payload: dict[str, Any]) -> list[str]:
             # source is an honest data gap, not a plan worth sending.
             errors.append(
                 f"{where}: {' and '.join(bodies)} carries a body with no "
-                "content_type, which would be sent untyped and parsed by "
-                "nothing; set content_type, or record the finding as a gap"
+                "content_type, so it would be sent untyped and may not be "
+                "parsed as intended; set content_type, or record the finding "
+                "as a gap"
             )
         if typed and not bodies:
             # The loader refuses this outright, so emitting it costs the
