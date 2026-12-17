@@ -1,0 +1,227 @@
+diff --git a/source/agents/continuous-pentesting/instructions.md b/source/agents/continuous-pentesting/instructions.md
+index 00f89c29..62d574dc 100644
+--- a/source/agents/continuous-pentesting/instructions.md
++++ b/source/agents/continuous-pentesting/instructions.md
+@@ -293,33 +293,33 @@ Replace `--uuid` with `--finding-uuid <finding-uuid>` for a single finding.
+ from the repository root. Do not add flags beyond these and the one below --
+ the rest have working defaults, and naming one publishes an interface the
+ user did not ask about. Never pin the output
+-directory: the autonomous step below runs in an image that passes its own, so
+-pinning one makes your command fail. Let it default and read where the run reports
+-writing.
++directory: the autonomous step runs in an image that passes its own, so
++pinning one fails. Let it default and read where the run reports writing.
+ 
+ Before you propose it: confirm the target is a non-production deployment the
+ user has explicitly authorized, state the environment label you were given, and
+-warn plainly that a reproduction can write state. Ask for explicit confirmation
++warn that a reproduction can write state. Ask for explicit confirmation
+ in this session. If the user declines, go to Step 4 with `NOT_ATTEMPTED`.
+ 
+ **The exploit-agent step is opt-in, and you never add it unprompted.** Adding
+ `--exploit-agent` turns on the autonomous step: bounded, in an isolated
+ container with no network route off the host, composing its own requests. It
+ can write more state than the finding alone implies, so it needs its own
+-sentence of warning and its own confirmation, not the one you already took.
++warning and its own confirmation, not the one you already took.
+ It turns on `--ai-checks` with it, because the generated check is what judges
+ its result, so you pass only `--exploit-agent` and never offer or describe
+ one without the other.
+ 
+ **Supply the request pair when the stored reproduction will not replay.**
+ Most will not, and one that fails to parse is a finding never attempted.
+-You derived the route and inputs reaching the handler; put that in
+-`request_plan`. You never write the file.
++Put the route and inputs reaching the handler in `request_plan`.
++You never write the file.
+ Where an adapter supplies the validation action, pass the plan to it;
+ otherwise emit the plan and hand over
+-`--request-plan <path> --finding-uuid <uuid>` for the user to save and run.
+-It carries no headers or body: where the input
+-arrives in the request body, record it in `data_gaps` and write no plan.
++`--request-plan <path> --finding-uuid <uuid>` to save and run.
++You write no headers. Where the input arrives in the body, write the body
++and set `content_type`; a body sent untyped is read by nothing. Where the
++source does not give that type, record it in `data_gaps` and write no plan.
+ 
+ The two requests are a control pair: same method, paths addressing one
+ endpoint, differing only in the input under test. In `baseline_derivation`,
+@@ -330,9 +330,9 @@ you supplied the pair; never present it as scanner-parsed.
+ 
+ `entry_points` is a fallback, read only when the scan resolved no route,
+ never an override: a route you supplied cannot validate a pair you supplied.
+-Write a path variable such as `{id}` only there. The two request paths carry
+-real values and are sent as written, so a variable left in one addresses
+-nothing: use a disposable identifier on the deployment you authorized.
++Write a path variable such as `{id}` only there. The two request paths are
++sent as written, so a variable left in one addresses nothing: use a
++disposable identifier on the deployment you authorized.
+ 
+ Each run writes its own timestamped directory, holding one
+ `finding-<key>.json` per finding plus `summary.json`. Read them. Per finding:
+diff --git a/src/endor_agent_kit/structured_output_contracts.py b/src/endor_agent_kit/structured_output_contracts.py
+index c7be0dc9..2b8c6888 100644
+--- a/src/endor_agent_kit/structured_output_contracts.py
++++ b/src/endor_agent_kit/structured_output_contracts.py
+@@ -381,6 +381,7 @@ def _request_plan_errors(payload: dict[str, Any]) -> list[str]:
+         where = f"route_derivations: finding {route.get('finding_uuid')} request_plan"
+ 
+         pair = []
++        bodies: list[str] = []
+         for side in ("baseline", "attack"):
+             request = plan.get(side)
+             if not isinstance(request, dict):
+@@ -393,18 +394,30 @@ def _request_plan_errors(payload: dict[str, Any]) -> list[str]:
+                     errors.append(f"{where}: {side}.{field} must be non-empty")
+             body = request.get("body")
+             if isinstance(body, str) and body.strip():
+-                # A plan carries no headers, and nothing downstream supplies a
+-                # content type for a supplied pair the way it does for a parsed
+-                # reproduction. An untyped body is not read by any target that
+-                # needs the type to parse it, so both requests answer alike and
+-                # the finding reads NOT_CONFIRMED for a reason that has nothing
+-                # to do with the weakness. Refusing the shape keeps that a
+-                # reported gap rather than a quiet wrong answer.
+-                errors.append(
+-                    f"{where}: {side} carries a request body, which would be "
+-                    "sent with no content type and read by nothing; record the "
+-                    "finding as a gap instead of writing a plan for it"
+-                )
++                bodies.append(side)
++        content_type = plan.get("content_type")
++        typed = isinstance(content_type, str) and content_type.strip()
++        if bodies and not typed:
++            # Stricter than the loader on purpose. endorctl accepts a body
++            # with no content type and sends it untyped; a handler that
++            # parses nothing then answers both requests alike, and the
++            # attempt records a difference caused by the client rather than
++            # by the application. The loader will let an agent make that
++            # mistake. A finding whose content type cannot be read from
++            # source is an honest data gap, not a plan worth sending.
++            errors.append(
++                f"{where}: {' and '.join(bodies)} carries a body with no "
++                "content_type, which would be sent untyped and parsed by "
++                "nothing; set content_type, or record the finding as a gap"
++            )
++        if typed and not bodies:
++            # The loader refuses this outright, so emitting it costs the
++            # whole plan rather than the one field.
++            errors.append(
++                f"{where}: content_type is set with no body on either "
++                "request, which the loader refuses"
++            )
++
+         if len(pair) == 2:
+             methods = {request.get("method") for _, request in pair}
+             if len(methods) > 1:
+@@ -1233,6 +1246,11 @@ def _request_plan_schema() -> dict[str, Any]:
+                 "baseline": _http_request_schema(),
+                 "attack": _http_request_schema(),
+                 "baseline_derivation": _nullable_string(),
++                # One top-level field setting the Content-Type of both
++                # requests, not a member of either. Measured against the
++                # loader: top-level is accepted, and the same key inside a
++                # request object is a hard refusal of the whole plan.
++                "content_type": _nullable_string(),
+                 "entry_points": {
+                     "type": ["array", "null"],
+                     "items": _strict_object_schema(
+diff --git a/tests/test_continuous_pentesting_locus.py b/tests/test_continuous_pentesting_locus.py
+index 9f0212ed..76848142 100644
+--- a/tests/test_continuous_pentesting_locus.py
++++ b/tests/test_continuous_pentesting_locus.py
+@@ -361,24 +361,81 @@ def test_prompt_never_claims_the_plan_improves_the_verdict(tmp_path):
+     assert "can make a finding more likely to confirm" in artifact
+ 
+ 
+-def test_a_plan_cannot_carry_a_request_body():
+-    """A bodied plan is sent untyped, and untyped reads as NOT_CONFIRMED.
+-
+-    The plan format carries no headers, and nothing downstream supplies a
+-    content type for a supplied pair the way it does for a parsed
+-    reproduction. A target that needs an explicit type to parse a body reads
+-    nothing, both requests answer alike, and the finding reports
+-    NOT_CONFIRMED for a reason that has nothing to do with the weakness --
+-    a wrong answer in the direction a reader cannot catch. Until a plan can
+-    state its content type, the agent declines the shape and records why.
++def test_a_plan_may_carry_a_body_when_it_states_the_content_type():
++    """The format grew a content type, so a bodied finding is attemptable.
++
++    The old rule refused every body, on the reasoning that a plan could not
++    state a type and an untyped body is parsed by nothing. The format now
++    carries ``content_type``, so the premise is gone and the refusal was
++    turning findings whose input arrives in the body into declines for a
++    reason that had stopped being true.
++    """
++
++    plan = _ok_plan()
++    plan["baseline"]["body"] = '{"quantity":1}'
++    plan["attack"]["body"] = '{"quantity":-100}'
++    plan["content_type"] = "application/json"
++
++    assert validate_structured_output_payload(AGENT_ID, _plan_payload(plan)) == []
++
++
++def test_a_body_without_a_content_type_is_refused():
++    """Stricter than the loader, deliberately.
++
++    endorctl accepts this and sends the body untyped. A handler that parses
++    nothing then answers both requests alike, and the attempt records a
++    difference caused by the client rather than by the application -- a
++    wrong answer in the direction a reader cannot catch. A finding whose
++    content type cannot be read from source is an honest data gap instead.
+     """
+ 
+     plan = _ok_plan()
+     plan["attack"]["body"] = '{"email":"\' OR 1=1 --"}'
+     errors = validate_structured_output_payload(AGENT_ID, _plan_payload(plan))
+-    assert any("body" in e for e in errors), errors
++    assert any("content_type" in e for e in errors), errors
++
++
++def test_a_content_type_without_a_body_is_refused():
++    """The loader refuses it, and it costs the whole plan rather than the field."""
++
++    plan = _ok_plan()
++    plan["content_type"] = "application/json"
++    errors = validate_structured_output_payload(AGENT_ID, _plan_payload(plan))
++    assert any("content_type" in e for e in errors), errors
+ 
+ 
+-def test_prompt_says_to_record_a_bodied_finding_as_a_gap(tmp_path):
++def test_content_type_is_a_top_level_field_not_a_member_of_a_request():
++    """Measured against the loader: per-request is a hard refusal of the plan.
++
++    The schema is strict, so the placement it encodes is the only one an
++    agent can emit. This asserts the placement the loader accepts.
++    """
++
++    schema = json_schema_for_agent(AGENT_ID)
++    routes = schema["properties"]["route_derivations"]["items"]["properties"]
++    plan = routes["request_plan"]["properties"]
++
++    assert "content_type" in plan
++    assert "content_type" not in plan["baseline"]["properties"]
++
++
++def test_prompt_says_to_write_the_body_and_state_its_type(tmp_path):
++    """The prompt no longer declines a bodied finding outright.
++
++    It used to send every one of them to `data_gaps`. What stays a gap is
++    narrower and still honest: a finding whose content type the source does
++    not give.
++    """
++
+     artifact = _compiled(tmp_path)
+-    assert "arrives in the request body" in artifact
++    assert "Where the input arrives in the body, write the body" in artifact
++    # The limit on headers belongs to this kit, not to the plan format. The
++    # format carries headers and the loader parses them; the kit emits none,
++    # for the measured reason in _http_request_schema. Prose that said "it
++    # carries no headers" would be a claim about the document, false about
++    # the document, and the same shape as the body rule this change removes.
++    assert "You write no headers" in artifact
++    assert "It carries no headers" not in artifact
++    assert "set `content_type`" in artifact
++    assert "source does not give that type" in artifact
++    assert "arrives in the request body, record it in `data_gaps`" not in artifact
