@@ -1,0 +1,24 @@
+{
+  "description": "Scan dependencies, secrets, and code with Endor Labs, check package risk, and run AI security reviews",
+  "displayName": "Endor Labs",
+  "homepage": "https://www.endorlabs.com",
+  "keywords": [
+    "Security",
+    "SAST"
+  ],
+  "logo": "logo.png",
+  "mcpServers": {
+    "endor-cli-tools": {
+      "args": [
+        "-y",
+        "endorctl",
+        "ai-tools",
+        "mcp-server"
+      ],
+      "command": "npx"
+    }
+  },
+  "name": "endor-labs",
+  "repository": "https://github.com/endorlabs/ai-plugins",
+  "shortDescription": "Dependency, secret and code scanning"
+}

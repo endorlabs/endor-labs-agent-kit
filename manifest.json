@@ -6302,9 +6302,9 @@
           "sha256": "e15e77b75131ac869bfee69f4671b041ad5fdd25c8febce5383e71bfa5b8668e"
         },
         {
-          "bytes": 4509,
+          "bytes": 4707,
           "path": "plugins/README.md",
-          "sha256": "358f11bfdf7451d23a55f1902b60b5648a3729b7a8f48f5d5f77679c4313dbc6"
+          "sha256": "9df9417a903c38641e9e3b55b04bdce913c4635d9a1d33837d81ff68761227ab"
         }
       ],
       "display_name": "Endor Labs Agent Kit",
@@ -6426,9 +6426,9 @@
           "sha256": "ec502c4b3b858b03b6e79c0f71b546a9004c57cc57fa08c276a5ab7d230bfb83"
         },
         {
-          "bytes": 4509,
+          "bytes": 4707,
           "path": "plugins/README.md",
-          "sha256": "358f11bfdf7451d23a55f1902b60b5648a3729b7a8f48f5d5f77679c4313dbc6"
+          "sha256": "9df9417a903c38641e9e3b55b04bdce913c4635d9a1d33837d81ff68761227ab"
         },
         {
           "bytes": 1324,
@@ -6591,9 +6591,9 @@
           "sha256": "ec502c4b3b858b03b6e79c0f71b546a9004c57cc57fa08c276a5ab7d230bfb83"
         },
         {
-          "bytes": 4509,
+          "bytes": 4707,
           "path": "plugins/README.md",
-          "sha256": "358f11bfdf7451d23a55f1902b60b5648a3729b7a8f48f5d5f77679c4313dbc6"
+          "sha256": "9df9417a903c38641e9e3b55b04bdce913c4635d9a1d33837d81ff68761227ab"
         },
         {
           "bytes": 1324,
@@ -7044,9 +7044,9 @@
           "sha256": "61714d233f475253412a62d148ccb90c047ef0ca584422a1b58b5d9e2d67a934"
         },
         {
-          "bytes": 4509,
+          "bytes": 4707,
           "path": "plugins/README.md",
-          "sha256": "358f11bfdf7451d23a55f1902b60b5648a3729b7a8f48f5d5f77679c4313dbc6"
+          "sha256": "9df9417a903c38641e9e3b55b04bdce913c4635d9a1d33837d81ff68761227ab"
         }
       ],
       "display_name": "Endor Labs Agent Kit",
@@ -7528,6 +7528,47 @@
     {
       "artifacts": [
         {
+          "bytes": 591,
+          "path": "plugins/devin/endor-labs/.devin-plugin/plugin.json",
+          "sha256": "54b9503caadddf5dcf6fd425c1368e76d3aece9d1036eb93148ea349d5763c64"
+        },
+        {
+          "bytes": 1159,
+          "path": "plugins/devin/endor-labs/README.md",
+          "sha256": "eced19497afbd5e91c5693e50624980620093741f493acc3d58a6187706de204"
+        },
+        {
+          "bytes": 33368,
+          "path": "plugins/devin/endor-labs/logo.png",
+          "sha256": "c1607d79b0f729fbb98399e85d0b0416cf0ac849e1361c9f4cb1ad921f620fff"
+        },
+        {
+          "bytes": 1374,
+          "path": "plugins/devin/endor-labs/skills/endor-sast/SKILL.md",
+          "sha256": "bfacb4066bf78ed75cf955c809f384c298cb5abe1ca0021f6e91098732abfa6e"
+        },
+        {
+          "bytes": 1426,
+          "path": "plugins/devin/endor-labs/skills/endor-sca/SKILL.md",
+          "sha256": "d1a5049c777b7ba94bed0c8717f3c2f014925abe2a288284f8655892d2d299c5"
+        },
+        {
+          "bytes": 1631,
+          "path": "plugins/devin/endor-labs/skills/endor-secrets/SKILL.md",
+          "sha256": "cd35caa8c28b5f9ad665b3865e3c431a7b4f6a072a2412d94a889b0cdf034e48"
+        }
+      ],
+      "display_name": "Endor Labs",
+      "distribution_channel": "repository",
+      "host": "devin",
+      "included_agents": [],
+      "name": "endor-labs",
+      "path": "plugins/devin/endor-labs",
+      "version": "2.3.2"
+    },
+    {
+      "artifacts": [
+        {
           "bytes": 1576,
           "path": "plugins/gemini/endor-labs-agent-kit/GEMINI.md",
           "sha256": "c5326ff3f2413222fa106378dcbc9fed6cfe34a523176e0606260c624394dbff"
@@ -7703,9 +7744,9 @@
           "sha256": "9e88e28f649c2f2035a250e563d2ec622a20cb73086806cf97ceb47158e68ad1"
         },
         {
-          "bytes": 4509,
+          "bytes": 4707,
           "path": "plugins/README.md",
-          "sha256": "358f11bfdf7451d23a55f1902b60b5648a3729b7a8f48f5d5f77679c4313dbc6"
+          "sha256": "9df9417a903c38641e9e3b55b04bdce913c4635d9a1d33837d81ff68761227ab"
         }
       ],
       "display_name": "Endor Labs Agent Kit",

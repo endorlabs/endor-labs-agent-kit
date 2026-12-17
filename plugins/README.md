@@ -53,6 +53,9 @@ Current generated package slices:
 - `antigravity/endor-labs-agent-kit/`: Antigravity CLI plugin package with
   setup skill, Antigravity workflow skills, subagents, minimal assets, and
   a root `plugin.json` validated with `agy plugin validate`.
+- `devin/endor-labs/`: Devin Marketplace MCP package with env-only
+  `endor-cli-tools` stdio launch and Knowledge skills for SAST, SCA, and
+  secrets. Authored under `source/plugin-support/devin/`.
 
 In the Agent Kit source repo, the Cursor package is generated at repository root as `.cursor-plugin/`,
 root `agents/`, root `skills/`, root advisory `hooks/`, and `assets/logo.png`

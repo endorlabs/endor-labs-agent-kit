@@ -668,6 +668,10 @@ def _check_plugins(root: Path, errors: list[str]) -> None:
     if antigravity_package.is_dir():
         _check_antigravity_plugin_package(root, antigravity_package, errors)
 
+    devin_package = plugins_root / "devin" / "endor-labs"
+    if devin_package.is_dir():
+        _check_devin_plugin_package(root, devin_package, errors)
+
     _check_unexpected_plugin_hooks(root, plugins_root, errors)
 
 
@@ -1759,6 +1763,74 @@ def _check_antigravity_plugin_package(
         errors=errors,
         host_label="Antigravity",
     )
+
+
+
+def _check_devin_plugin_package(
+    root: Path,
+    devin_package: Path,
+    errors: list[str],
+) -> None:
+    manifest_path = devin_package / ".devin-plugin" / "plugin.json"
+    manifest = _load_json_mapping(root, manifest_path, errors)
+    if manifest:
+        if manifest.get("name") != "endor-labs":
+            errors.append(
+                "plugins/devin/endor-labs/.devin-plugin/plugin.json: name must be endor-labs"
+            )
+        if manifest.get("repository") != "https://github.com/endorlabs/ai-plugins":
+            errors.append(
+                "plugins/devin/endor-labs/.devin-plugin/plugin.json: repository must be "
+                "https://github.com/endorlabs/ai-plugins"
+            )
+        if "setup" in manifest:
+            errors.append(
+                "plugins/devin/endor-labs/.devin-plugin/plugin.json: setup.notice is not used; "
+                "keep prerequisites in README.md"
+            )
+        servers = _dict(manifest.get("mcpServers"))
+        server = _dict(servers.get("endor-cli-tools"))
+        args = _list(server.get("args"))
+        forbidden_flags = {"-n", "--api-key", "--api-secret"}
+        if any(str(arg) in forbidden_flags for arg in args):
+            errors.append(
+                "plugins/devin/endor-labs/.devin-plugin/plugin.json: MCP args must be env-only "
+                "(no -n/--api-key/--api-secret)"
+            )
+        if args != ["-y", "endorctl", "ai-tools", "mcp-server"]:
+            errors.append(
+                "plugins/devin/endor-labs/.devin-plugin/plugin.json: MCP args must match "
+                "npx -y endorctl ai-tools mcp-server"
+            )
+
+    readme = devin_package / "README.md"
+    if not readme.is_file():
+        errors.append(f"{_rel(root, readme)}: missing Devin package README")
+    else:
+        readme_text = readme.read_text(encoding="utf-8")
+        for required in (
+            "Developer Edition is not supported",
+            "ENDOR_NAMESPACE",
+            "ENDOR_API_CREDENTIALS_KEY",
+            "ENDOR_API_CREDENTIALS_SECRET",
+            "MCP_ENDOR_SCAN_PATH",
+        ):
+            if required not in readme_text:
+                errors.append(
+                    f"{_rel(root, readme)}: missing required prerequisite text {required!r}"
+                )
+
+    expected_skills = ("endor-sast", "endor-sca", "endor-secrets")
+    for skill_id in expected_skills:
+        skill = devin_package / "skills" / skill_id / "SKILL.md"
+        if not skill.is_file():
+            errors.append(f"{_rel(root, skill)}: missing Devin skill")
+            continue
+        text = skill.read_text(encoding="utf-8")
+        if 'triggers: ["user", "model"]' not in text and "triggers:\n  - user\n  - model" not in text:
+            errors.append(f"{_rel(root, skill)}: must enable user and model triggers")
+        if "## When to run" not in text:
+            errors.append(f"{_rel(root, skill)}: missing When to run section")
 
 
 def _check_portable(root: Path, errors: list[str]) -> None:

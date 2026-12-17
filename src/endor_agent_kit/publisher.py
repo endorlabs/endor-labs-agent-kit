@@ -26,6 +26,7 @@ from endor_agent_kit.publication.codex_directory_plugin import (
 )
 from endor_agent_kit.publication.cursor_plugin import publish_cursor_plugin_package
 from endor_agent_kit.publication.cursor_sdk import publish_cursor_sdk_package
+from endor_agent_kit.publication.devin_plugin import publish_devin_plugin_package
 from endor_agent_kit.publication.gemini_plugin import publish_gemini_plugin_package
 from endor_agent_kit.publication.catalog_wire import write_catalog
 from endor_agent_kit.publication.mcp_support import publish_root_mcp_support
@@ -121,6 +122,11 @@ def publish_recipes(
         if cursor_sdk is not None:
             written.extend(cursor_sdk.written)
             plugin_packages.append(cursor_sdk.package_record)
+        # Devin Marketplace MCP package is authored under source/plugin-support/devin
+        # and always regenerates with --include-plugins so mirror sync --prune keeps it.
+        devin_plugin = publish_devin_plugin_package(destination)
+        written.extend(devin_plugin.written)
+        plugin_packages.append(devin_plugin.package_record)
     manifest = _HOST_ARTIFACT_PUBLICATION.finalize_manifest(
         destination,
         generated_agents=publication.agents,

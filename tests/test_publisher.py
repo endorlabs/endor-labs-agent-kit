@@ -901,6 +901,12 @@ def test_publish_recipes_with_plugins_writes_all_generated_plugin_packages(tmp_p
     assert "plugins/antigravity/endor-labs-agent-kit/hooks/enforce-agent-api.sh" in written_paths
     assert "plugins/antigravity/endor-labs-agent-kit/hooks/check-dep-install.sh" in written_paths
     assert "plugins/antigravity/endor-labs-agent-kit/hooks/check-manifest-edit.sh" in written_paths
+    assert "plugins/devin/endor-labs/.devin-plugin/plugin.json" in written_paths
+    assert "plugins/devin/endor-labs/README.md" in written_paths
+    assert "plugins/devin/endor-labs/logo.png" in written_paths
+    assert "plugins/devin/endor-labs/skills/endor-sast/SKILL.md" in written_paths
+    assert "plugins/devin/endor-labs/skills/endor-sca/SKILL.md" in written_paths
+    assert "plugins/devin/endor-labs/skills/endor-secrets/SKILL.md" in written_paths
     assert ".cursor-plugin/plugin.json" in written_paths
     assert ".cursor-plugin/marketplace.json" in written_paths
     assert "runtime/summarize_endor_artifact.py" in written_paths
@@ -927,8 +933,25 @@ def test_publish_recipes_with_plugins_writes_all_generated_plugin_packages(tmp_p
     assert not stale_agent.exists()
     assert not list(dest.rglob("logo.svg"))
     canonical_logo = logo_png()
+    devin_logo = dest / "plugins" / "devin" / "endor-labs" / "logo.png"
     for logo_path in dest.rglob("logo.png"):
+        if logo_path == devin_logo:
+            # Devin Marketplace uses a wide brand mark distinct from Agent Kit square logos.
+            assert logo_path.read_bytes() != canonical_logo
+            continue
         assert logo_path.read_bytes() == canonical_logo
+    devin_manifest = json.loads(
+        (dest / "plugins" / "devin" / "endor-labs" / ".devin-plugin" / "plugin.json").read_text()
+    )
+    assert "setup" not in devin_manifest
+    assert devin_manifest["repository"] == "https://github.com/endorlabs/ai-plugins"
+    assert devin_manifest["mcpServers"]["endor-cli-tools"]["args"] == [
+        "-y",
+        "endorctl",
+        "ai-tools",
+        "mcp-server",
+    ]
+    assert "-n" not in devin_manifest["mcpServers"]["endor-cli-tools"]["args"]
 
     for agent_id in codex_agent_ids:
         assert f"plugins/codex/endor-labs-agent-kit/bundled-skills/{agent_id}/SKILL.md" in written_paths
@@ -1608,6 +1631,7 @@ def test_publish_recipes_with_plugins_writes_all_generated_plugin_packages(tmp_p
         ("codex", "endor-labs-agent-kit", "repository"),
         ("cursor", "endorlabs", "repository"),
         ("cursor-sdk", "endor-labs-agent-kit-cursor-sdk", "repository"),
+        ("devin", "endor-labs", "repository"),
         ("gemini", "endor-labs-agent-kit", "repository"),
     }
     packages = {
@@ -1697,6 +1721,15 @@ def test_publish_recipes_with_plugins_writes_all_generated_plugin_packages(tmp_p
         "name": "endor-labs-agent-kit-cursor-sdk",
         "path": "cursor-sdk",
         "version": cursor_plugin_manifest["version"],
+    }
+    assert packages[("devin", "endor-labs")] == {
+        "artifacts": packages[("devin", "endor-labs")]["artifacts"],
+        "display_name": "Endor Labs",
+        "host": "devin",
+        "included_agents": [],
+        "name": "endor-labs",
+        "path": "plugins/devin/endor-labs",
+        "version": gemini_plugin_manifest["version"],
     }
     package_artifact_paths = {
         artifact["path"]
