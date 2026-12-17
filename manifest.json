@@ -6134,7 +6134,7 @@
         {
           "bytes": 6200,
           "path": "plugins/antigravity/endor-labs-agent-kit/README.md",
-          "sha256": "67ccc515fb88338df536b92e0b3db9a23a90235c661b765f8d89544992c9deba"
+          "sha256": "2602062c0b9152fc8e03958c1e03ef0f2c6dcf4b4075a2a076e39a5ebf127cf7"
         },
         {
           "bytes": 35852,
@@ -6229,7 +6229,7 @@
         {
           "bytes": 1046,
           "path": "plugins/antigravity/endor-labs-agent-kit/plugin.json",
-          "sha256": "75114e72d01056718c790b731cc8e79b6f4ac552e3515188f098230a6f9ce955"
+          "sha256": "d092b0e7a1004abea2e3fe2e282be4dc35395b0cb39065f6aea0c838cccfa808"
         },
         {
           "bytes": 34235,
@@ -6326,7 +6326,7 @@
       ],
       "name": "endor-labs-agent-kit",
       "path": "plugins/antigravity/endor-labs-agent-kit",
-      "version": "2.3.2"
+      "version": "2.4.0"
     },
     {
       "artifacts": [
@@ -6418,12 +6418,12 @@
         {
           "bytes": 1937,
           "path": ".claude-plugin/marketplace.json",
-          "sha256": "6502093f7c63f456545ee6cfec90f27c9f3aa4a37b6fb50e6d645641e690a0f6"
+          "sha256": "16692bdb2438d90b2fe190af6f5d98f9ba7a920dbec299d6b75bcaf850a9180a"
         },
         {
           "bytes": 1907,
           "path": "plugins/claude/.claude-plugin/marketplace.json",
-          "sha256": "ec502c4b3b858b03b6e79c0f71b546a9004c57cc57fa08c276a5ab7d230bfb83"
+          "sha256": "ce0cda7a9b5e3ab766970cd1d519b8c3a67a3d7c0159cf7dfa8f6f03919b5152"
         },
         {
           "bytes": 4707,
@@ -6433,7 +6433,7 @@
         {
           "bytes": 1324,
           "path": ".claude-plugin/plugin.json",
-          "sha256": "83489ea7ec76b7d77b1cc299ef28f87c33d3b67dae3c89a7c5293824b1f22cdb"
+          "sha256": "d3ec8fa6548f9a628b6f10449215ebad66eeb6f7a7087535f0d5171dc6ad9898"
         },
         {
           "bytes": 606,
@@ -6473,12 +6473,12 @@
         {
           "bytes": 590,
           "path": "plugins/claude/endor-labs-agent-kit/.claude-plugin/plugin.json",
-          "sha256": "72c143b15d99b20e61d5fbab65611790b19cca7b01420032792653e886836125"
+          "sha256": "0acd5303974e6cac5fa9db335adbaa2119b1e4a2f2caa57b9eb021cd5d674fcc"
         },
         {
           "bytes": 6330,
           "path": "plugins/claude/endor-labs-agent-kit/README.md",
-          "sha256": "854335535796a0d0c2ca7a46d9e57e3c2f805d9704814de7360ff0be727bb8b1"
+          "sha256": "c1d80a791b4ca5db46d462c164167398b491e0eba466bf94d3268f929351228b"
         },
         {
           "bytes": 34607,
@@ -6583,12 +6583,12 @@
         {
           "bytes": 1937,
           "path": ".claude-plugin/marketplace.json",
-          "sha256": "6502093f7c63f456545ee6cfec90f27c9f3aa4a37b6fb50e6d645641e690a0f6"
+          "sha256": "16692bdb2438d90b2fe190af6f5d98f9ba7a920dbec299d6b75bcaf850a9180a"
         },
         {
           "bytes": 1907,
           "path": "plugins/claude/.claude-plugin/marketplace.json",
-          "sha256": "ec502c4b3b858b03b6e79c0f71b546a9004c57cc57fa08c276a5ab7d230bfb83"
+          "sha256": "ce0cda7a9b5e3ab766970cd1d519b8c3a67a3d7c0159cf7dfa8f6f03919b5152"
         },
         {
           "bytes": 4707,
@@ -6598,7 +6598,7 @@
         {
           "bytes": 1324,
           "path": ".claude-plugin/plugin.json",
-          "sha256": "83489ea7ec76b7d77b1cc299ef28f87c33d3b67dae3c89a7c5293824b1f22cdb"
+          "sha256": "d3ec8fa6548f9a628b6f10449215ebad66eeb6f7a7087535f0d5171dc6ad9898"
         },
         {
           "bytes": 606,
@@ -6631,14 +6631,14 @@
       "marketplace_path": ".claude-plugin/marketplace.json",
       "name": "endor-labs-agent-kit",
       "path": "plugins/claude/endor-labs-agent-kit",
-      "version": "2.3.2"
+      "version": "2.4.0"
     },
     {
       "artifacts": [
         {
           "bytes": 1599,
           "path": "plugins/codex-directory/endor-labs-agent-kit/.codex-plugin/plugin.json",
-          "sha256": "50b16a75b71fe8cd0b1ad3be172b7e5440d223458fb34f4aeeae1fc5169b8f82"
+          "sha256": "307bbbb64ac9ebe8117ba19b07b24d92cbae1e1eb03cad95dbf4c79179b68526"
         },
         {
           "bytes": 10110,
@@ -6653,7 +6653,7 @@
         {
           "bytes": 34790,
           "path": "plugins/codex-directory/endor-labs-agent-kit/skills/ai-sast-remediation/SKILL.md",
-          "sha256": "f67e1c695f7f4cdddebec09aef8cf1b72fbc93a55f89286075bd54cd31768e88"
+          "sha256": "cf22234cd9ea73912d1c489b0748aeebc1b31529cf64b70d54d3fc6790d93ad3"
         },
         {
           "bytes": 326,
@@ -6668,7 +6668,7 @@
         {
           "bytes": 23392,
           "path": "plugins/codex-directory/endor-labs-agent-kit/skills/cicd-posture/SKILL.md",
-          "sha256": "973a3d2e98d78f98ce438d69dd53bff25640f68139779a972d3daefd20cb6dbc"
+          "sha256": "95563685efe457f93bf39970104877f923ce00088c1a521d0c4deb73851bf296"
         },
         {
           "bytes": 320,
@@ -6683,7 +6683,7 @@
         {
           "bytes": 28883,
           "path": "plugins/codex-directory/endor-labs-agent-kit/skills/configuration-automation/SKILL.md",
-          "sha256": "883ac6052566602d1cff88b8cf27bbf9051c719d21d13e3a5e412081a620a6da"
+          "sha256": "473f71c8d34a907b7f86a6d8bb6500f48563ecb49adb9733449e21bcea7fa108"
         },
         {
           "bytes": 334,
@@ -6698,7 +6698,7 @@
         {
           "bytes": 19038,
           "path": "plugins/codex-directory/endor-labs-agent-kit/skills/dependency-reviewer/SKILL.md",
-          "sha256": "4c3d5137685340ce42062ea4a30a225e43419a48fe3ab0cae0354d034dfe49a3"
+          "sha256": "c1d69c84c23e9b7542195cbd12de72735a99a1c74f1aceea7f76deababc2d5b4"
         },
         {
           "bytes": 323,
@@ -6713,7 +6713,7 @@
         {
           "bytes": 8761,
           "path": "plugins/codex-directory/endor-labs-agent-kit/skills/endor-agent-kit-setup/SKILL.md",
-          "sha256": "d5cda3d7e03885e438433038d6d56ee51a77bc13ae400033b2d31d04be72eb90"
+          "sha256": "b39b4bf897ed28c839c37a7285cc999cc187cdbe46bfd007427048a1638beaec"
         },
         {
           "bytes": 280,
@@ -6723,7 +6723,7 @@
         {
           "bytes": 15703,
           "path": "plugins/codex-directory/endor-labs-agent-kit/skills/findings-browser/SKILL.md",
-          "sha256": "b2ea1015d189faa7f3e88d77aca1ac2af9fb83001194112edb754b6836bda9e3"
+          "sha256": "ac88385b23d44a02fb4f3fadb74e219870e2f9a3cd321c52c9ecb4e303d2fd5c"
         },
         {
           "bytes": 319,
@@ -6738,7 +6738,7 @@
         {
           "bytes": 14466,
           "path": "plugins/codex-directory/endor-labs-agent-kit/skills/malware-responder/SKILL.md",
-          "sha256": "89d22db721aa3cac013184fe70ea595e8e84f84f4d382f8a10e42ae5b7563d3b"
+          "sha256": "82a5f9b5328559ca02c41cf252f045a244813d51cff8b0d19eb4cc6fff72dae6"
         },
         {
           "bytes": 316,
@@ -6753,7 +6753,7 @@
         {
           "bytes": 17375,
           "path": "plugins/codex-directory/endor-labs-agent-kit/skills/oss-upgrade-investigator/SKILL.md",
-          "sha256": "16f272472eb3782cda313ab2cb71bad334b3bfd7bdf226187d2b3d65629eea96"
+          "sha256": "7ded8bff27c80f32a60505265b11d20b0cbb9c73e48a1fc496505ebfde92e7f0"
         },
         {
           "bytes": 318,
@@ -6768,7 +6768,7 @@
         {
           "bytes": 15327,
           "path": "plugins/codex-directory/endor-labs-agent-kit/skills/remediation-planning/SKILL.md",
-          "sha256": "9d3817e7f3ec4f247d95c81e7b0e0d9012e375329daec9e76faf01a60ce0bf02"
+          "sha256": "9542124511318e2453c10e8e4be36da18942bc19a948e0ae49029192776b9e9e"
         },
         {
           "bytes": 326,
@@ -6783,7 +6783,7 @@
         {
           "bytes": 67200,
           "path": "plugins/codex-directory/endor-labs-agent-kit/skills/sca-remediation/SKILL.md",
-          "sha256": "4cc6f95292ae9e7931a729ee0aee69cc1783b6761730e4e099beb16429cfab75"
+          "sha256": "91c174751715b08a13803afd9fe2a34f7fbd03ed68e48483d645982c2469a457"
         },
         {
           "bytes": 316,
@@ -6798,7 +6798,7 @@
         {
           "bytes": 28357,
           "path": "plugins/codex-directory/endor-labs-agent-kit/skills/troubleshooting/SKILL.md",
-          "sha256": "49d08d65207ecaa71bf6ea96f2a2dcb6ae37eb926ac709058f1e571ba00c1867"
+          "sha256": "d1f3a1e306145db85e2ad5d6d45cb440451bf8de95128e655a7b56ba66c44f73"
         },
         {
           "bytes": 302,
@@ -6813,7 +6813,7 @@
         {
           "bytes": 13730,
           "path": "plugins/codex-directory/endor-labs-agent-kit/skills/vulnerability-explainer/SKILL.md",
-          "sha256": "4ca440958b63c084741e5d27ec7707329cf2cbf7c15e536af3dab4fdbaae4e6b"
+          "sha256": "9dbf4246bed8e97ed2f0d6fa83ad3012f6c66a9d27235891e604ec0124239561"
         },
         {
           "bytes": 337,
@@ -6844,14 +6844,14 @@
       ],
       "name": "endor-labs-agent-kit",
       "path": "plugins/codex-directory/endor-labs-agent-kit",
-      "version": "2.3.2"
+      "version": "2.4.0"
     },
     {
       "artifacts": [
         {
           "bytes": 1363,
           "path": "plugins/codex/endor-labs-agent-kit/.codex-plugin/plugin.json",
-          "sha256": "9cb3c088461bc9fd21ffa03b6663a78305654605d865e3a9d80e9844b33b6a79"
+          "sha256": "7eaf96f72f79b7144e8df654dd33b4d567bf42c7ec3c46463f93e2ba20fae458"
         },
         {
           "bytes": 151,
@@ -6861,72 +6861,72 @@
         {
           "bytes": 6569,
           "path": "plugins/codex/endor-labs-agent-kit/README.md",
-          "sha256": "814e5d35136286f0a45fd4084ce8113bd6701db5caab696d336da0dd64709e0b"
+          "sha256": "4bdb70d6ed2a4ffcddb399ce5c4d74b6be4a34a22bebc40ab3dd36b18ac1b01b"
         },
         {
           "bytes": 4208,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-agent-kit-setup-agent.toml",
-          "sha256": "67770f6b401125e638ddbe189df5932285bbb54218c38a0f075d32d75fad6966"
+          "sha256": "69ec4788a861146843609d7a06aa319d72a692279da998844567d5c7014c6f38"
         },
         {
           "bytes": 35457,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-ai-sast-remediation-agent.toml",
-          "sha256": "708042c0e1d9f9320614b3550bbe0317d9024a2baa1a483cb9ccc847949ad08e"
+          "sha256": "567281605691689e991c7fc439548873a61a154825227dca815d2beba14102c5"
         },
         {
           "bytes": 24171,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-cicd-posture-agent.toml",
-          "sha256": "4c6345f3f72b54936b0e9316ac38cc9c82f5cc6624cb739d2926a12abcd386f3"
+          "sha256": "fcb03058624f6b5a5e3bad43272d598f639fc29a04b0ccdc7f58ed8993aa5f9d"
         },
         {
           "bytes": 29806,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-configuration-automation-agent.toml",
-          "sha256": "e1b6bf4580b393fa952a76908e471c3bbfe53d6deca8f4134c078c253d39355a"
+          "sha256": "cbf03899920d48790ba9b09abd379570504ad3b439ed5579d638518861b10547"
         },
         {
           "bytes": 36087,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-continuous-pentesting-agent.toml",
-          "sha256": "e784a85c9fdd5a1413b1e6271756250ece160dee83de5cf2d70a754f6b8f52c0"
+          "sha256": "d06c594a2a6abc4a40a820150fe5db606e5236e0ba7a23fe2258b3a8287d0c95"
         },
         {
           "bytes": 19768,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-dependency-reviewer-agent.toml",
-          "sha256": "31daf0d2a0324ff372bd74a088a65049cf0ca5268a028ebe2b9f067019e080f5"
+          "sha256": "2b521d01e5911b69f466320536bf0a0077c917e63d7723c66aa14a1fa6d33118"
         },
         {
           "bytes": 16359,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-findings-browser-agent.toml",
-          "sha256": "9ce0ad66f28b9569a9342117f524dde3fcfc23f7414fc1acb446632e45c3b2f4"
+          "sha256": "68f8cb734d874459b0f4aad3a36d600886cee74d475c0cb81cac0739d9fcb579"
         },
         {
           "bytes": 15107,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-malware-responder-agent.toml",
-          "sha256": "f7869ff3e4dd6208982516a2b45395c08de27ec4f3eecad9348d04a89a5f2c5c"
+          "sha256": "9ac51e7522d3a9689d856acbca3bc8f3f24aecb993f53cbe57322aa010de1639"
         },
         {
           "bytes": 18085,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-oss-upgrade-investigator-agent.toml",
-          "sha256": "c5ff4415ce23442fb68080cffb4febe412ad75daa871c507a667817598b3ff30"
+          "sha256": "bedfd52cc59cd3e9e79f00f47793e032622ffa10ab84f88d503f675ef4ad20d7"
         },
         {
           "bytes": 15977,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-remediation-planning-agent.toml",
-          "sha256": "303b4a5645e2e3dee1779db205f08253434b1a4bd5fe8907e5b471f54782aa8e"
+          "sha256": "5fdbfc2992f7fcc5166e06fa7ccf26cbd67d0f31a21d1275e36df23decc55708"
         },
         {
           "bytes": 68380,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-sca-remediation-agent.toml",
-          "sha256": "f2fa8ef575a27eafd62f76739afce57780bc89f7e91afafe30646a40fafe7e62"
+          "sha256": "ba37326bde9c1e649aedacec38dd18cbae44c55736e39f8bfb9b468e08df1365"
         },
         {
           "bytes": 29496,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-troubleshooting-agent.toml",
-          "sha256": "041924008761015a8d97a9704e4d642e8831c2544df3714d0526291b6f5dfaaf"
+          "sha256": "7d7d47e541ec74e4c53329cccf880471f69ab94bc897a953ed11907a1b54f029"
         },
         {
           "bytes": 14390,
           "path": "plugins/codex/endor-labs-agent-kit/agents/endor-vulnerability-explainer-agent.toml",
-          "sha256": "03cd948be1b01eecc4a08468b0544e4fbcca9e0bfae021f8b3545d254cce3017"
+          "sha256": "900368287b6bf3d2780efda62f911fb38c7c7f65c3b95a1719af4e6401bc110e"
         },
         {
           "bytes": 188527,
@@ -6936,62 +6936,62 @@
         {
           "bytes": 34481,
           "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/ai-sast-remediation/SKILL.md",
-          "sha256": "99243572687964858015229e8d1310d43b15aa5b387690cc90e8623d2442fe62"
+          "sha256": "60eed1688ec5b0573d812ef12fc761b1accd1d357f0154700b129e790e92755c"
         },
         {
           "bytes": 23085,
           "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/cicd-posture/SKILL.md",
-          "sha256": "7be4e88875b364e40cb4a41512f0cf216f168e285c46da5f0e1b9333c373b19f"
+          "sha256": "b3646db364cd1df988331ac48655c115b59e1d5bb70d81ee0b6a04514a10cb5b"
         },
         {
           "bytes": 28572,
           "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/configuration-automation/SKILL.md",
-          "sha256": "c39b8c40c755899147c1baed3adae8a387543f7aa51dd23cc5c5825a194a293b"
+          "sha256": "6ffa5df3258bc21ab5b1fbf4f32817f00ef0679e867b382a8dd2e096701b7b86"
         },
         {
           "bytes": 34751,
           "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/continuous-pentesting/SKILL.md",
-          "sha256": "d59f776757c622b1c4642c14a2ebdc994e7c67287cd01737e6d03bcf06f6f53f"
+          "sha256": "9e584e5cf3475bd717dd21801ec3ba672e9689e86f1e6871a437269916b37049"
         },
         {
           "bytes": 18727,
           "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/dependency-reviewer/SKILL.md",
-          "sha256": "f3a92bd12e40c06d84af8ccbd3e343ed6ee9d1d94ff3166d5a97ba7c36aaa88a"
+          "sha256": "47a1b84e4ab16caddf7b40765eb414912ff8b71eba3186051260172ab2cf1027"
         },
         {
           "bytes": 15390,
           "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/findings-browser/SKILL.md",
-          "sha256": "acbb70c0c27f3484e18c8e1db226d34c0b2acd1e4284899d971a1e85d39f7051"
+          "sha256": "45d6065164c29847a997ab4dd8a57811744e2fed6ea053b9748381449bc976d0"
         },
         {
           "bytes": 14159,
           "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/malware-responder/SKILL.md",
-          "sha256": "4c6261c1dd1ebb59385eef769920a9efe9b68dcd56c63984c5b27887e0f521e9"
+          "sha256": "4b179a9e9996a34b1fb19bd63dec497bf5ab565c197394738ae49285f7d7f59b"
         },
         {
           "bytes": 17064,
           "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/oss-upgrade-investigator/SKILL.md",
-          "sha256": "d9da14863479f38b198c2d56d9dcf2f4bc2b0bde3dc2dbdaf07d24d367d75257"
+          "sha256": "9b3a41d5db057e062c99f26ca30e956b2eab60722b3ece6cef0b6852d5ef1c1b"
         },
         {
           "bytes": 15016,
           "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/remediation-planning/SKILL.md",
-          "sha256": "8088e506ec04e7e84ce0255369727aa8d007dda3f97d1e39d0e9bea275258ba0"
+          "sha256": "e0c1ea3e3ec4d01f06ef7b5925ed89b34497af20d46f56826e210bb82b657a6e"
         },
         {
           "bytes": 66891,
           "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/sca-remediation/SKILL.md",
-          "sha256": "6ce5d55c983bbfacf2e9209055ec4e4bda01e9082d781d025b0384ef7477f520"
+          "sha256": "a3e7d42468b5c33f043e744e1865010ef25d3e1ddb29d09d16d9858758f5eeef"
         },
         {
           "bytes": 28046,
           "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/troubleshooting/SKILL.md",
-          "sha256": "90bb2591fbf75522b1a1663c0913c4b12ed52797e53bbd4f994c0c7ad1a9054d"
+          "sha256": "6b7d6f56c2bfc4cd51902e8f9441861df14b0fcf7a574e0ca02c2ec0c3ceeb8b"
         },
         {
           "bytes": 13421,
           "path": "plugins/codex/endor-labs-agent-kit/bundled-skills/vulnerability-explainer/SKILL.md",
-          "sha256": "539e952ba5e7c1a0f65faec126a9fbeb5bf1163163ad47e5dd54383f70df5c1d"
+          "sha256": "156b0479bff73237e582fb24c1463b0c2e2d93cfdd67c01a766df3b35a631753"
         },
         {
           "bytes": 2580,
@@ -7026,12 +7026,12 @@
         {
           "bytes": 21041,
           "path": "plugins/codex/endor-labs-agent-kit/scripts/install_codex_agents.py",
-          "sha256": "e6f1ea6091c0f06a96f2d78ac9d6df2ce49d76cebd292c24952ce2e9cd455725"
+          "sha256": "b339c380af79f0857ea368a1ea485c5d28575d0028fadb52eda7c9ea36065661"
         },
         {
           "bytes": 10743,
           "path": "plugins/codex/endor-labs-agent-kit/skills/endor-agent-kit-setup/SKILL.md",
-          "sha256": "e0c36c36d86402a193c7eff164bd46332bab1eeeddef20f622f7e6923c1fd915"
+          "sha256": "7853187923b84f8228255e27aa41f6064e764e0ceedc7b2980310dbe99f4c9a5"
         },
         {
           "bytes": 419,
@@ -7069,7 +7069,7 @@
       "marketplace_path": ".agents/plugins/marketplace.json",
       "name": "endor-labs-agent-kit",
       "path": "plugins/codex/endor-labs-agent-kit",
-      "version": "2.3.2"
+      "version": "2.4.0"
     },
     {
       "artifacts": [
@@ -7081,7 +7081,7 @@
         {
           "bytes": 649,
           "path": ".cursor-plugin/plugin.json",
-          "sha256": "04ee979ccc9d06961919b341c14eaadb1135e17a2b1273ac8e7c84dbd057df91"
+          "sha256": "dcb03e4443b278d2122ba9cb73074914643d240f93271d25d741c28dad301056"
         },
         {
           "bytes": 9818,
@@ -7339,19 +7339,19 @@
       "marketplace_path": ".cursor-plugin/marketplace.json",
       "name": "endorlabs",
       "path": ".",
-      "version": "2.3.2"
+      "version": "2.4.0"
     },
     {
       "artifacts": [
         {
           "bytes": 8473,
           "path": "cursor-sdk/README.md",
-          "sha256": "15ec297e2d906ffd6b57a7f5fe967d7c55258bdc18c8a52e0faee369b10bd6f5"
+          "sha256": "7b4f47fe67201286f86164a8acf6918d1c27d6c4ee3245e092821fa1b3bd795c"
         },
         {
           "bytes": 10299,
           "path": "cursor-sdk/agent_definitions.json",
-          "sha256": "264fee899bb5ed9e2f3de12182a6ef4925cb612fa3eb286ad7d719ba03ba0b78"
+          "sha256": "75b4a85079f119ddfca43cdad6c99c7bfd931cf8f5d3e410f11c102b93773a18"
         },
         {
           "bytes": 9084,
@@ -7523,7 +7523,7 @@
       ],
       "name": "endor-labs-agent-kit-cursor-sdk",
       "path": "cursor-sdk",
-      "version": "2.3.2"
+      "version": "2.4.0"
     },
     {
       "artifacts": [
@@ -7564,7 +7564,7 @@
       "included_agents": [],
       "name": "endor-labs",
       "path": "plugins/devin/endor-labs",
-      "version": "2.3.2"
+      "version": "2.4.0"
     },
     {
       "artifacts": [
@@ -7576,7 +7576,7 @@
         {
           "bytes": 5921,
           "path": "plugins/gemini/endor-labs-agent-kit/README.md",
-          "sha256": "971e2581f15b82689e93b8d947819c3c05910abbdc9c967ac2f7d53641565ae1"
+          "sha256": "9b28261642b12b92db8dc39243cc4da7e40f35db8c9fabcf83fd221758f7ae84"
         },
         {
           "bytes": 35243,
@@ -7646,7 +7646,7 @@
         {
           "bytes": 170,
           "path": "plugins/gemini/endor-labs-agent-kit/gemini-extension.json",
-          "sha256": "fde5e191f0b31a6ec20e5dd6c60a98741e0fd6d16cd5ea8dbe099bb039f26cf8"
+          "sha256": "208a384aa60409f466c6bfe91f475e9542718bd9cfd807d7874c1faacbe1f62b"
         },
         {
           "bytes": 2580,
@@ -7768,7 +7768,7 @@
       ],
       "name": "endor-labs-agent-kit",
       "path": "plugins/gemini/endor-labs-agent-kit",
-      "version": "2.3.2"
+      "version": "2.4.0"
     }
   ],
   "schema_version": 1
