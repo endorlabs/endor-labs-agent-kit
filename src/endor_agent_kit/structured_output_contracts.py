@@ -356,6 +356,25 @@ def validate_structured_output_payload(
 FRAMING_HEADERS = frozenset({"content-length", "transfer-encoding"})
 
 
+def _json_type_name(value: Any) -> str:
+    """Name a value the way the agent wrote it, which is JSON, not Python.
+
+    A refusal that says `dict` asks the agent to map our runtime onto the
+    document it emitted. It writes JSON, so the message names JSON types.
+    """
+
+    if isinstance(value, bool):
+        return "boolean"
+    if isinstance(value, dict):
+        return "object"
+    if isinstance(value, list):
+        return "array"
+    if isinstance(value, (int, float)):
+        return "number"
+    return type(value).__name__
+
+
+
 def _plan_shape_errors(plan: dict[str, Any], where: str) -> list[str]:
     """Refuse a field the loader does not read, at the level it was written.
 
@@ -383,8 +402,12 @@ def _plan_shape_errors(plan: dict[str, Any], where: str) -> list[str]:
     if not allowed:
         return []
 
+    # Naming the field is not enough on its own: the agent that wrote an
+    # unread key has no way to tell which key it should have written, so the
+    # refusal carries the member list the loader does read.
     errors = [
-        f"{where}: {name} is not a field of the plan"
+        f"{where}: {name} is not a field of the plan, which carries only "
+        + ", ".join(sorted(allowed))
         for name in sorted(set(plan) - allowed)
     ]
 
@@ -404,7 +427,7 @@ def _plan_shape_errors(plan: dict[str, Any], where: str) -> list[str]:
             hint = (
                 " -- it belongs at the top level of the plan"
                 if name in allowed
-                else ""
+                else ", which carries only " + ", ".join(sorted(request_allowed))
             )
             errors.append(f"{where}: {side}.{name} is not a request field{hint}")
     return errors
@@ -449,9 +472,24 @@ def _request_plan_errors(payload: dict[str, Any]) -> list[str]:
                 if not isinstance(value, str) or not value.strip():
                     errors.append(f"{where}: {side}.{field} must be non-empty")
             body = request.get("body")
+            if body is not None and not isinstance(body, str):
+                # The loader sends `body` as the bytes it holds, so a plan
+                # that writes the payload itself names no bytes and is
+                # refused whole. Counted as a body all the same: the type
+                # rule and the `content_type` rules below are about
+                # different defects, and reporting a correct `content_type`
+                # as typing nothing would have the agent move the one field
+                # it wrote correctly.
+                errors.append(
+                    f"{where}: {side}.body must be a JSON string holding the "
+                    f"bytes to send, not a JSON {_json_type_name(body)}; "
+                    "serialize the payload into a string and declare its "
+                    "type in the plan's top-level content_type"
+                )
+                bodies.append(side)
             # Not `strip()`: a whitespace-only body is still bytes on the
             # wire, sent with whatever type the plan declares or none.
-            if isinstance(body, str) and body != "":
+            elif isinstance(body, str) and body != "":
                 bodies.append(side)
         content_type = plan.get("content_type")
         typed = isinstance(content_type, str) and content_type.strip()
