@@ -99,6 +99,16 @@ jobs:
           . .venv/bin/activate
           endor-agent-kit stamp-catalog-version --catalog catalog.json --catalog-version "$CATALOG_TAG"
 
+      # Before signing, so a missing ref costs a re-run rather than a published
+      # catalog nobody can install from. 2.3.0, 2.3.1 and 2.3.2 each passed
+      # every check above and shipped an install command that failed at clone,
+      # because the ref they pin lives in another repository and nothing here
+      # looked for it.
+      - name: Check the pinned distribution refs exist
+        run: |
+          . .venv/bin/activate
+          python scripts/validate_pinned_distribution_refs.py catalog.json
+
       # --- Signing (gated behind CATALOG_SIGNING_ENABLED; HSM-backed via Azure Key Vault over OIDC) ---
       - name: Azure login (OIDC)
         if: ${{ vars.CATALOG_SIGNING_ENABLED == 'true' }}
