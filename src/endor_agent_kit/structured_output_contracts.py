@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import posixpath
 import re
 from typing import Any
 
@@ -440,8 +441,8 @@ def _request_plan_errors(payload: dict[str, Any]) -> list[str]:
     that is merely well-shaped is worth nothing: the loader refuses it and the
     run produces no attempt. These are the refusals that survive schema
     validation -- a control pair that is not a pair, an empty derivation note,
-    framing headers that stop the two requests being comparable, and a route
-    made only of variables, which names no endpoint.
+    framing headers that stop the two requests being comparable, and routes
+    that place the pair on no one endpoint.
     """
 
     routes = payload.get("route_derivations")
@@ -530,23 +531,131 @@ def _request_plan_errors(payload: dict[str, Any]) -> list[str]:
                 "derived from the attack; the loader refuses an empty one"
             )
 
-        for entry in plan.get("entry_points") or []:
-            if not isinstance(entry, dict):
-                continue
-            path = entry.get("path")
-            if not isinstance(path, str) or not path.strip():
-                errors.append(f"{where}: an entry_points path must be non-empty")
-                continue
-            segments = [seg for seg in path.split("/") if seg]
-            if segments and all(
-                seg.startswith(("{", ":")) or seg.endswith("}") for seg in segments
-            ):
-                errors.append(
-                    f"{where}: entry_points route {path} is made only of path "
-                    "variables, so it names no endpoint and is refused"
-                )
+        errors.extend(_entry_points_errors(plan, where))
 
     return errors
+
+
+def _path_segments(raw: str) -> list[str]:
+    """The segments the loader compares, with dot segments already resolved.
+
+    The client resolves them before sending, so `/files/../admin` is matched
+    as the `/admin` that reaches the application.
+    """
+
+    path = raw.split("?", 1)[0].split("#", 1)[0].strip()
+    return [seg for seg in posixpath.normpath("/" + path).split("/") if seg]
+
+
+def _is_path_variable(segment: str) -> bool:
+    return (
+        (segment.startswith("{") and segment.endswith("}"))
+        or (segment.startswith("<") and segment.endswith(">"))
+        or segment.startswith(":")
+        or segment in ("*", "**")
+    )
+
+
+def _route_serves(route: dict[str, str], method: str, path: str) -> bool:
+    """Whether one supplied route serves one request, as the loader reads it."""
+
+    if route["method"].strip().upper() != method.strip().upper():
+        return False
+    segments = _path_segments(route["path"])
+    # A trailing wildcard matches a prefix rather than one endpoint, and the
+    # loader drops a supplied route that does.
+    if segments and (
+        segments[-1] in ("*", "**")
+        or (segments[-1].startswith("{*") and segments[-1].endswith("}"))
+    ):
+        return False
+    request = _path_segments(path)
+    return len(segments) == len(request) and all(
+        _is_path_variable(want) or want.lower() == got.lower()
+        for want, got in zip(segments, request)
+    )
+
+
+def _entry_points_errors(plan: dict[str, Any], where: str) -> list[str]:
+    """Refuse a pair that no supplied route places on one endpoint.
+
+    When the scan resolved no route the supplied ones decide, so a pair whose
+    paths differ and that carries none is never attempted. The route is
+    required whatever the scan resolved: the loader ignores it when it has a
+    better one, so writing it costs nothing.
+
+    A route wider than the one the source registers is NOT caught here.
+    `/api/{resource}` serves `/api/health` and `/api/admin`, and nothing in
+    the plan separates it from a legitimate `/files/{name}`. The loader
+    refuses to guess at that and so does this; the prompt carries the rule.
+    """
+
+    entries = plan.get("entry_points")
+    if entries is None:
+        entries = []
+    if not isinstance(entries, list):
+        return [
+            f"{where}: entry_points must be a list of routes, each with a "
+            f"method and a path, not a JSON {_json_type_name(entries)}"
+        ]
+
+    errors: list[str] = []
+    for index, entry in enumerate(entries):
+        name = f"entry_points[{index}]"
+        if not isinstance(entry, dict):
+            errors.append(f"{where}: {name} must be an object with a method and a path")
+            continue
+        for key in sorted(set(entry) - {"method", "path"}):
+            errors.append(
+                f"{where}: {name}.{key} is not a field of a route, which "
+                "carries only method, path"
+            )
+        blank = [
+            field
+            for field in ("method", "path")
+            if not isinstance(entry.get(field), str) or not entry[field].strip()
+        ]
+        errors.extend(f"{where}: {name}.{field} must be non-empty" for field in blank)
+        if "path" in blank:
+            continue
+        segments = _path_segments(entry["path"])
+        if segments and all(_is_path_variable(seg) for seg in segments):
+            errors.append(
+                f"{where}: entry_points route {entry['path']} is made only of path "
+                "variables, so it names no endpoint and is refused"
+            )
+    if errors:
+        return errors
+
+    baseline, attack = plan.get("baseline"), plan.get("attack")
+    for request in (baseline, attack):
+        if not isinstance(request, dict) or not all(
+            isinstance(request.get(field), str) and request[field].strip()
+            for field in ("method", "path")
+        ):
+            return []
+
+    if not entries:
+        if _path_segments(baseline["path"]) == _path_segments(attack["path"]):
+            return []
+        return [
+            f"{where}: baseline and attack address different paths and the plan "
+            "carries no entry_points route, so nothing places them on one "
+            "endpoint when the scan resolved none; supply the registered route "
+            "that serves both, or write no plan if there is none"
+        ]
+    if any(
+        _route_serves(entry, attack["method"], baseline["path"])
+        and _route_serves(entry, attack["method"], attack["path"])
+        for entry in entries
+    ):
+        return []
+    return [
+        f"{where}: no single entry_points route serves both baseline and attack, "
+        "so they are not one endpoint; supply the registered route that serves "
+        "both, naming every segment and the method the requests use, or write "
+        "no plan if there is none"
+    ]
 
 
 def _anchor_contract_errors(payload: dict[str, Any]) -> list[str]:
