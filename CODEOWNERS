@@ -6,23 +6,23 @@
 # logic, release pipeline, and pinned key are all in scope.
 
 # Authored agent recipes -- the catalog source of truth.
-/source/agents/                                  @endor-matt @dannykim-endor @dpowley @sreyas-endor
+/source/agents/                                  @endor-matt @dannykim-endor @dpowley @sreyas-endor @sibicramesh @seemaupadhya26 @colinlouie
 
 # Schema, validation, catalog emitter, signing, and id-stability logic.
-/src/endor_agent_kit/recipe.py                   @endor-matt @dannykim-endor @dpowley @sreyas-endor
-/src/endor_agent_kit/validator.py                @endor-matt @dannykim-endor @dpowley @sreyas-endor
-/src/endor_agent_kit/catalog_schema.py           @endor-matt @dannykim-endor @dpowley @sreyas-endor
-/src/endor_agent_kit/catalog_signing.py          @endor-matt @dannykim-endor @dpowley @sreyas-endor
-/src/endor_agent_kit/id_stability.py             @endor-matt @dannykim-endor @dpowley @sreyas-endor
-/src/endor_agent_kit/publication/catalog_wire.py @endor-matt @dannykim-endor @dpowley @sreyas-endor
+/src/endor_agent_kit/recipe.py                   @endor-matt @dannykim-endor @dpowley @sreyas-endor @sibicramesh @seemaupadhya26 @colinlouie
+/src/endor_agent_kit/validator.py                @endor-matt @dannykim-endor @dpowley @sreyas-endor @sibicramesh @seemaupadhya26 @colinlouie
+/src/endor_agent_kit/catalog_schema.py           @endor-matt @dannykim-endor @dpowley @sreyas-endor @sibicramesh @seemaupadhya26 @colinlouie
+/src/endor_agent_kit/catalog_signing.py          @endor-matt @dannykim-endor @dpowley @sreyas-endor @sibicramesh @seemaupadhya26 @colinlouie
+/src/endor_agent_kit/id_stability.py             @endor-matt @dannykim-endor @dpowley @sreyas-endor @sibicramesh @seemaupadhya26 @colinlouie
+/src/endor_agent_kit/publication/catalog_wire.py @endor-matt @dannykim-endor @dpowley @sreyas-endor @sibicramesh @seemaupadhya26 @colinlouie
 
 # Release pipeline, CI gate, and signing script.
-/.github/workflows/agent-kit-release.yml         @endor-matt @dannykim-endor @dpowley @sreyas-endor
-/.github/workflows/agent-kit-ci.yml              @endor-matt @dannykim-endor @dpowley @sreyas-endor
-/scripts/sign_catalog_akv.sh                     @endor-matt @dannykim-endor @dpowley @sreyas-endor
+/.github/workflows/agent-kit-release.yml         @endor-matt @dannykim-endor @dpowley @sreyas-endor @sibicramesh @seemaupadhya26 @colinlouie
+/.github/workflows/agent-kit-ci.yml              @endor-matt @dannykim-endor @dpowley @sreyas-endor @sibicramesh @seemaupadhya26 @colinlouie
+/scripts/sign_catalog_akv.sh                     @endor-matt @dannykim-endor @dpowley @sreyas-endor @sibicramesh @seemaupadhya26 @colinlouie
 
 # The pinned signing public key.
-/keys/                                           @endor-matt @dannykim-endor @dpowley @sreyas-endor
+/keys/                                           @endor-matt @dannykim-endor @dpowley @sreyas-endor @sibicramesh @seemaupadhya26 @colinlouie
 
 # The gate itself.
-/CODEOWNERS                                      @endor-matt @dannykim-endor @dpowley @sreyas-endor
+/CODEOWNERS                                      @endor-matt @dannykim-endor @dpowley @sreyas-endor @sibicramesh @seemaupadhya26 @colinlouie
