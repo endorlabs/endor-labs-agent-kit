@@ -11,6 +11,13 @@ package metadata.
 
 ## Unreleased
 
+### Fixed
+
+- The validation command `continuous-pentesting` proposes now carries
+  `--ai-checks`. It is off by default, and without it `endorctl` sends no request
+  and records every finding as not attempted. The agent says before the user
+  confirms that the flag sends each finding to the Endor AI service.
+
 ## 2.4.0 - 2026-12-17
 
 ### Added
