@@ -48,6 +48,11 @@ workflow opens or updates an `ai-plugins` sync PR from the merged Agent Kit
 commit; maintainers must intentionally update `pyproject.toml`, regenerate, and
 review `CHANGELOG.md` when a release version changes.
 
+`uv.lock` records the package version, and CI installs with
+`uv sync --locked`, which fails when the lockfile no longer matches
+`pyproject.toml`. After changing the version or any dependency in
+`pyproject.toml`, run `uv lock` and commit the updated `uv.lock`.
+
 For the generated provider packages in `ai-plugins`, use an exact tag that
 matches the package version, not a `v`-prefixed tag. The separate signed Agent
 Kit catalog release uses `agents-v<version>`.
