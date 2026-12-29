@@ -5,6 +5,7 @@ from pathlib import Path
 import yaml
 
 from conftest import repo_root
+import endor_agent_kit.knowledge_pack as knowledge_pack_module
 from endor_agent_kit.ai_sast_remediation import validate_ai_sast_gate_payload
 from endor_agent_kit.knowledge_pack import (
     PACK_SECTION_HEADING,
@@ -1337,3 +1338,40 @@ def _minimal_workflow() -> dict:
             }
         ],
     }
+
+
+def test_load_knowledge_pack_parses_an_unchanged_pack_once(tmp_path, monkeypatch):
+    _write_minimal_pack(tmp_path)
+    parsed: list[Path] = []
+    original = knowledge_pack_module._load_yaml_mapping
+
+    def counting_load(path: Path):
+        parsed.append(path)
+        return original(path)
+
+    monkeypatch.setattr(knowledge_pack_module, "_load_yaml_mapping", counting_load)
+
+    first = load_knowledge_pack(tmp_path)
+    parsed_by_first_load = len(parsed)
+    second = load_knowledge_pack(tmp_path)
+
+    assert parsed_by_first_load > 0
+    assert len(parsed) == parsed_by_first_load
+    assert second is first
+
+
+def test_load_knowledge_pack_reloads_when_a_source_file_changes(tmp_path):
+    _write_minimal_pack(tmp_path)
+    assert load_knowledge_pack(tmp_path).workflow_for("sca-remediation") is None
+
+    workflows = tmp_path / "workflows"
+    workflows.mkdir()
+    (workflows / "sca-remediation.yaml").write_text(
+        yaml.safe_dump({"agent_id": "sca-remediation"}),
+        encoding="utf-8",
+    )
+    assert load_knowledge_pack(tmp_path).workflow_for("sca-remediation") is not None
+
+    _write_minimal_pack(tmp_path, global_rule_guidance="Record data_gaps and namespace.")
+    reloaded = load_knowledge_pack(tmp_path)
+    assert reloaded.global_rules[0].guidance == "Record data_gaps and namespace."
