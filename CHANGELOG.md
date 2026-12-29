@@ -11,6 +11,30 @@ package metadata.
 
 ## Unreleased
 
+### Changed
+
+- `continuous-pentesting` writes a request plan for a finding whose route sits
+  behind a login. It used to decline, because the prompt said it writes no
+  headers and nothing said the target could still receive one. `endorctl`
+  attaches an authenticated session with `--session-file`, from version 1.7.1351.
+  The agent now names each header the route's gate reads, cited to source, and
+  the user writes the file. The agent still writes no header into a plan, never
+  states or asks for a value, and leaves as a gap a pair whose requests
+  need two logins at once, and a finding whose input under test is itself a header.
+
+### Fixed
+
+- The `continuous-pentesting` prompt said a request plan carries no key beyond
+  `baseline`, `attack` and `content_type`, then asked for two more. It now names
+  all five, including `baseline_derivation` and `entry_points`.
+
+### Added
+
+- `route_derivations[].auth_state.session_headers` holds the name and read site
+  of each header the gate reads. The validator refuses an entry with no citation,
+  an entry with a member for a value, and a name shaped like a template or a
+  dotted token.
+
 ## 2.5.0 - 2026-12-28
 
 ### Fixed
