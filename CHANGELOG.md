@@ -3,7 +3,7 @@
 All notable changes to Endor Labs Agent Kit and the generated `ai-plugins`
 distribution are tracked here.
 
-The current generated package version is `2.4.0`. Merging to `main` does not
+The current generated package version is `2.5.0`. Merging to `main` does not
 automatically increment this version. Maintainers bump `pyproject.toml`
 intentionally for a release, regenerate artifacts, and use the same version
 across Claude Code, Codex, Gemini CLI, Antigravity CLI, Cursor, and Cursor SDK
@@ -11,12 +11,46 @@ package metadata.
 
 ## Unreleased
 
+## 2.5.0 - 2026-12-28
+
 ### Fixed
 
 - The validation command `continuous-pentesting` proposes now carries
   `--ai-checks`. It is off by default, and without it `endorctl` sends no request
   and records every finding as not attempted. The agent says before the user
   confirms that the flag sends each finding to the Endor AI service.
+- `continuous-pentesting` writes a request plan in the shape `endorctl` reads. A
+  body is written as a JSON string, the content type is written once at the top
+  of the plan rather than inside each request, and no `finding_uuid` is repeated
+  inside the plan. The validator refuses each of the three by name.
+- The structured output validator tested for a request body with a string check,
+  so a body written as an object counted as no body at all and a correct
+  `content_type` was then refused for typing nothing. The object body was
+  manufacturing the misplaced field the first entry describes.
+
+### Changed
+
+- `continuous-pentesting` no longer tells the agent that a route it supplies
+  cannot decide a pair it supplies. The prompt said `entry_points` was "never an
+  override", which `endorctl` contradicts: where the scan resolved no route, the
+  supplied routes are what place the two requests on one endpoint. Read as a
+  prohibition, that sentence left a pair such as `/orders/1` against `/orders/2`
+  with nothing to place it and the attempt was refused. The prompt now says when
+  to write a route, in what shape, and how narrow it must be, which is the bound
+  the old sentence was guarding. The validator refuses a pair whose paths differ
+  with no route, a supplied route that does not serve both requests, and a
+  malformed route entry.
+
+### Added
+
+- The release refuses to sign a catalog whose install command pins a ref that
+  does not resolve in the distribution repository. Versions 2.3.0, 2.3.1 and
+  2.3.2 were each tagged, signed and published here while the distribution
+  repository held no 2.3.x ref, so the Antigravity install line in all three
+  failed at clone while every check in the release passed. The check reads the
+  rendered install commands rather than the generators that write them, and runs
+  after the catalog is stamped and before signing, so a missing ref costs a
+  re-run rather than a signed artifact.
 
 ## 2.4.0 - 2026-12-17
 
