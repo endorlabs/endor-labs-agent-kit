@@ -684,3 +684,23 @@ def test_devin_plugin_guardrail_rejects(tmp_path, kwargs, expected):
     errors = _devin_package_errors(tmp_path, **kwargs)
 
     assert any(expected in error for error in errors), errors
+
+
+@pytest.mark.parametrize("requirement", ["cursor-sdk", "cursor-sdk>=1.0.24", "cursor-sdk<2"])
+def test_cursor_sdk_requirement_without_both_version_bounds_is_refused(tmp_path, requirement):
+    from endor_agent_kit.guardrails import _check_cursor_sdk_package
+
+    sdk_root = tmp_path / "cursor-sdk"
+    sdk_root.mkdir()
+    (sdk_root / "requirements.txt").write_text(f"{requirement}\n", encoding="utf-8")
+    bound_error = "cursor-sdk/requirements.txt: cursor-sdk must carry a lower and an upper version bound"
+
+    errors: list[str] = []
+    _check_cursor_sdk_package(tmp_path, errors)
+    assert bound_error in errors
+
+    (sdk_root / "requirements.txt").write_text("cursor-sdk>=1.0.24,<2\n", encoding="utf-8")
+    errors = []
+    _check_cursor_sdk_package(tmp_path, errors)
+    assert bound_error not in errors
+    assert "cursor-sdk/requirements.txt: must depend on cursor-sdk" not in errors

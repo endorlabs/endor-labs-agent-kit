@@ -11,6 +11,13 @@ package metadata.
 
 ## Unreleased
 
+### Changed
+
+- `cursor-sdk/requirements.txt` now asks for `cursor-sdk>=1.0.24,<2` instead of
+  any version. The runner's imports resolve on every 1.x release, and the upper
+  bound keeps a future major release of the Cursor SDK from breaking an install
+  before the runner has been checked against it.
+
 ## 2.5.0 - 2026-12-28
 
 ### Fixed

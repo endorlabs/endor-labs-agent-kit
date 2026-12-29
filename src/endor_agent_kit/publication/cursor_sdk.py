@@ -42,6 +42,9 @@ CURSOR_SDK_AGENT_DIR = CURSOR_SDK_ROOT / "agents"
 CURSOR_SDK_DEFINITIONS = CURSOR_SDK_ROOT / "agent_definitions.json"
 CURSOR_SDK_RUNNER = CURSOR_SDK_ROOT / "run_cursor_agent.py"
 CURSOR_SDK_REQUIREMENTS = CURSOR_SDK_ROOT / "requirements.txt"
+# The runner's imports resolve on every 1.x release from 1.0.24, the first one.
+# The upper bound keeps a future major release from breaking installs unreviewed.
+CURSOR_SDK_REQUIREMENT = "cursor-sdk>=1.0.24,<2"
 CURSOR_SDK_README = CURSOR_SDK_ROOT / "README.md"
 DEFAULT_CURSOR_MODEL = "composer-2.5"
 
@@ -115,7 +118,7 @@ def publish_cursor_sdk_package(
     written.append(readme)
 
     requirements = destination / CURSOR_SDK_REQUIREMENTS
-    requirements.write_text("cursor-sdk\n", encoding="utf-8")
+    requirements.write_text(f"{CURSOR_SDK_REQUIREMENT}\n", encoding="utf-8")
     written.append(requirements)
 
     runner = destination / CURSOR_SDK_RUNNER
