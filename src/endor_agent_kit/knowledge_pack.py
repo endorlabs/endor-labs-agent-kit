@@ -288,9 +288,48 @@ def default_knowledge_pack_root() -> Path:
 
 
 def load_knowledge_pack(root: str | Path | None = None) -> EndorKnowledgePack:
-    """Load the Endor Knowledge Pack from disk."""
+    """Load the Endor Knowledge Pack from disk.
+
+    One publication asks for the pack dozens of times, and parsing its YAML is
+    nearly all of the cost, so a pack is parsed once and reused until one of the
+    files it is read from changes. Callers share the returned pack and must not
+    modify it.
+    """
 
     pack_root = Path(root) if root is not None else default_knowledge_pack_root()
+    fingerprint = _pack_source_fingerprint(pack_root)
+    cached = _PACK_CACHE.get(pack_root)
+    if cached is not None and cached[0] == fingerprint:
+        return cached[1]
+    pack = _parse_knowledge_pack(pack_root)
+    _PACK_CACHE[pack_root] = (fingerprint, pack)
+    return pack
+
+
+_PACK_CACHE: dict[Path, tuple[tuple[tuple[str, int, int], ...], EndorKnowledgePack]] = {}
+
+
+def _pack_source_paths(pack_root: Path) -> tuple[Path, ...]:
+    workflows_root = pack_root / "workflows"
+    workflows = sorted(workflows_root.glob("*.yaml")) if workflows_root.is_dir() else []
+    return (pack_root / "pack.yaml", pack_root / "query-recipes.yaml", *workflows)
+
+
+def _pack_source_fingerprint(pack_root: Path) -> tuple[tuple[str, int, int], ...]:
+    """Identify the pack's source files by path, modification time, and size."""
+
+    fingerprint = []
+    for path in _pack_source_paths(pack_root):
+        try:
+            stat = path.stat()
+        except FileNotFoundError:
+            fingerprint.append((str(path), -1, -1))
+        else:
+            fingerprint.append((str(path), stat.st_mtime_ns, stat.st_size))
+    return tuple(fingerprint)
+
+
+def _parse_knowledge_pack(pack_root: Path) -> EndorKnowledgePack:
     pack_data = _load_yaml_mapping(pack_root / "pack.yaml")
     query_recipes = {
         recipe.id: recipe
