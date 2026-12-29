@@ -22,6 +22,12 @@ package metadata.
   states or asks for a value, and leaves as a gap a pair whose requests
   need two logins at once, and a finding whose input under test is itself a header.
 
+### Fixed
+
+- The `continuous-pentesting` prompt said a request plan carries no key beyond
+  `baseline`, `attack` and `content_type`, then asked for two more. It now names
+  all five, including `baseline_derivation` and `entry_points`.
+
 ### Added
 
 - `route_derivations[].auth_state.session_headers` holds the name and read site
