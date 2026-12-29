@@ -6,14 +6,10 @@ import shutil
 import struct
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
-
-try:
-    import tomllib
-except ModuleNotFoundError:  # pragma: no cover - Python 3.10 compatibility
-    import tomli as tomllib
 
 from endor_agent_kit.catalog_schema import CatalogAgent
 from endor_agent_kit.cli import main

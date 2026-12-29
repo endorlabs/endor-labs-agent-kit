@@ -21,6 +21,10 @@ package metadata.
   the user writes the file. The agent still writes no header into a plan, never
   states or asks for a value, and leaves as a gap a pair whose requests
   need two logins at once, and a finding whose input under test is itself a header.
+- The Agent Kit builder (`endor-agent-kit`) now requires Python 3.11 or newer.
+  Python 3.10 reached end of life in October 2026. This affects maintainers and
+  contributors who run the builder; the generated plugins and bundles are
+  unchanged.
 
 - `cursor-sdk/requirements.txt` now asks for `cursor-sdk>=1.0.24,<2` instead of
   any version. The runner's imports resolve on every 1.x release, and the upper
