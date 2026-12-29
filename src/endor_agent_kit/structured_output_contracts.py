@@ -351,6 +351,7 @@ def validate_structured_output_payload(
     errors.extend(_evidence_gap_contract_errors(contract, payload))
     errors.extend(_anchor_contract_errors(payload))
     errors.extend(_request_plan_errors(payload))
+    errors.extend(_session_header_errors(payload))
     return errors
 
 
@@ -425,11 +426,15 @@ def _plan_shape_errors(plan: dict[str, Any], where: str) -> list[str]:
             continue
         request_allowed = _members(properties[side])
         for name in sorted(set(request) - request_allowed):
-            hint = (
-                " -- it belongs at the top level of the plan"
-                if name in allowed
-                else ", which carries only " + ", ".join(sorted(request_allowed))
-            )
+            if name in allowed:
+                hint = " -- it belongs at the top level of the plan"
+            else:
+                hint = ", which carries only " + ", ".join(sorted(request_allowed))
+                if name.lower() == "headers":
+                    hint += (
+                        "; name the header the route's gate reads in "
+                        "auth_state.session_headers, and the user attaches it"
+                    )
             errors.append(f"{where}: {side}.{name} is not a request field{hint}")
     return errors
 
@@ -533,6 +538,88 @@ def _request_plan_errors(payload: dict[str, Any]) -> list[str]:
 
         errors.extend(_entry_points_errors(plan, where))
 
+    return errors
+
+
+# Narrower than the HTTP token grammar on purpose. A dotted token, `$TOKEN`,
+# `<name>`, `{{name}}` and `Name: value` are all shapes a credential or a
+# template takes, and no header an application authenticates on needs them.
+_HEADER_NAME_RE = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,63}")
+_CITATION_FIELDS = frozenset({"file", "line", "source_sha", "excerpt"})
+
+
+def _session_header_errors(payload: dict[str, Any]) -> list[str]:
+    """Hold a session header to a cited name, with no member for a value.
+
+    The name pattern refuses the shapes a template or a dotted token takes. A
+    credential made only of letters, digits, `-` and `_` still fits it, so the
+    prompt carries the rule against writing one.
+
+    No refusal here quotes what it refused: the likeliest wrong entry is a
+    credential, and the message is printed.
+    """
+
+    routes = payload.get("route_derivations")
+    if not isinstance(routes, list):
+        return []
+
+    errors: list[str] = []
+    for route in routes:
+        auth_state = route.get("auth_state") if isinstance(route, dict) else None
+        headers = (
+            auth_state.get("session_headers") if isinstance(auth_state, dict) else None
+        )
+        if headers is None:
+            continue
+        where = (
+            f"route_derivations: finding {route.get('finding_uuid')} "
+            "auth_state.session_headers"
+        )
+        if not isinstance(headers, list):
+            errors.append(
+                f"{where} must be a list of headers, each with a name and a "
+                f"read_site, not a JSON {_json_type_name(headers)}"
+            )
+            continue
+        for index, header in enumerate(headers):
+            entry = f"{where}[{index}]"
+            if not isinstance(header, dict):
+                errors.append(
+                    f"{entry} must be an object with a name and a read_site, "
+                    f"not a JSON {_json_type_name(header)}"
+                )
+                continue
+            if set(header) - {"name", "read_site"}:
+                errors.append(
+                    f"{entry} carries only name and read_site; a header value "
+                    "never belongs in this output"
+                )
+            name = header.get("name")
+            if not isinstance(name, str) or not _HEADER_NAME_RE.fullmatch(name):
+                errors.append(
+                    f"{entry}.name must be a bare header name such as Cookie, "
+                    "with no value, placeholder or template"
+                )
+            site = header.get("read_site")
+            if isinstance(site, dict) and set(site) - _CITATION_FIELDS:
+                errors.append(
+                    f"{entry}.read_site carries only "
+                    + ", ".join(sorted(_CITATION_FIELDS))
+                )
+            line = site.get("line") if isinstance(site, dict) else None
+            file = site.get("file") if isinstance(site, dict) else None
+            if (
+                not isinstance(file, str)
+                or not file.strip()
+                or not isinstance(line, int)
+                or isinstance(line, bool)
+                or line < 1
+            ):
+                errors.append(
+                    f"{entry}.read_site must cite the file and line that reads "
+                    "the header or selects the scheme that does; leave out a "
+                    "header the source does not support"
+                )
     return errors
 
 
@@ -1534,6 +1621,10 @@ def _route_derivations_schema() -> dict[str, Any]:
     with it. ``reading`` carries what the cited line does in the code's own
     terms, so the reader can judge the locus instead of trusting the label.
 
+    ``auth_state.session_headers`` names the headers the gate reads, so the
+    user knows which session to attach. It has no member for a value: the
+    credential belongs to the user and never enters the agent's output.
+
     ``normalized_path`` exists because cross-pass agreement is the reader's
     confidence signal and it was computed on raw strings, so ``{id}`` and
     ``:id`` split a unanimous answer. Normalization canonicalizes parameter
@@ -1576,6 +1667,15 @@ def _route_derivations_schema() -> dict[str, Any]:
                             "gate_kind": _nullable_string(),
                             "reading": _nullable_string(),
                             "citation": _source_citation_schema(),
+                            "session_headers": {
+                                "type": ["array", "null"],
+                                "items": _strict_object_schema(
+                                    {
+                                        "name": _nullable_string(),
+                                        "read_site": _source_citation_schema(),
+                                    }
+                                ),
+                            },
                         }
                     ),
                     nullable=True,
