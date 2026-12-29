@@ -1,1 +1,1 @@
-cursor-sdk
+cursor-sdk>=1.0.24,<2

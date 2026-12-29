@@ -915,6 +915,7 @@ def test_publish_recipes_with_plugins_writes_all_generated_plugin_packages(tmp_p
     assert "agents/endor-agent-kit-setup-agent.md" in written_paths
     assert "cursor-sdk/README.md" in written_paths
     assert "cursor-sdk/requirements.txt" in written_paths
+    assert (dest / "cursor-sdk" / "requirements.txt").read_text(encoding="utf-8") == "cursor-sdk>=1.0.24,<2\n"
     assert "cursor-sdk/run_cursor_agent.py" in written_paths
     assert "cursor-sdk/runtime/summarize_endor_artifact.py" in written_paths
     assert "cursor-sdk/agent_definitions.json" in written_paths

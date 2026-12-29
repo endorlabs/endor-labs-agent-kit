@@ -7489,9 +7489,9 @@
           "sha256": "e3d5e9cc79ea769b7fe688bbc0cfadedc545dcbbbf91c4769cc47ed7cdeaaf9e"
         },
         {
-          "bytes": 11,
+          "bytes": 22,
           "path": "cursor-sdk/requirements.txt",
-          "sha256": "65d1e5c94c612731f7149c1e460ee4ac8a7f3f7752d07d35f4d2d456d6c94203"
+          "sha256": "7d20a5e7d40d279441c36c61876d99641a36e38aac3e089e7356645099f2b8ab"
         },
         {
           "bytes": 5702,

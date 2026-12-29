@@ -26,6 +26,11 @@ package metadata.
   contributors who run the builder; the generated plugins and bundles are
   unchanged.
 
+- `cursor-sdk/requirements.txt` now asks for `cursor-sdk>=1.0.24,<2` instead of
+  any version. The runner's imports resolve on every 1.x release, and the upper
+  bound keeps a future major release of the Cursor SDK from breaking an install
+  before the runner has been checked against it.
+
 ### Fixed
 
 - The `continuous-pentesting` prompt said a request plan carries no key beyond
