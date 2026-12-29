@@ -11,6 +11,13 @@ package metadata.
 
 ## Unreleased
 
+### Changed
+
+- The Agent Kit builder (`endor-agent-kit`) now requires Python 3.11 or newer.
+  Python 3.10 reached end of life in October 2026. This affects maintainers and
+  contributors who run the builder; the generated plugins and bundles are
+  unchanged.
+
 ## 2.5.0 - 2026-12-28
 
 ### Fixed
