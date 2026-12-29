@@ -50,7 +50,7 @@ jobs:
 
     steps:
       - name: Check out Agent Kit
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           path: endor-labs-agent-kit
           fetch-depth: 0
@@ -202,7 +202,7 @@ jobs:
           permission-workflows: write
 
       - name: Check out ai-plugins
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           repository: ${{ env.AI_PLUGINS_REPOSITORY }}
           ref: ${{ env.AI_PLUGINS_BASE_BRANCH }}
