@@ -854,8 +854,18 @@ def _check_cursor_sdk_package(root: Path, errors: list[str]) -> None:
     requirements = sdk_root / "requirements.txt"
     if not requirements.is_file():
         errors.append("cursor-sdk/requirements.txt: missing Cursor SDK requirements")
-    elif "cursor-sdk" not in requirements.read_text(encoding="utf-8"):
-        errors.append("cursor-sdk/requirements.txt: must depend on cursor-sdk")
+    else:
+        sdk_requirements = [
+            line.strip()
+            for line in requirements.read_text(encoding="utf-8").splitlines()
+            if line.strip().startswith("cursor-sdk")
+        ]
+        if not sdk_requirements:
+            errors.append("cursor-sdk/requirements.txt: must depend on cursor-sdk")
+        elif not all(">=" in line and "<" in line.replace(">=", "") for line in sdk_requirements):
+            errors.append(
+                "cursor-sdk/requirements.txt: cursor-sdk must carry a lower and an upper version bound"
+            )
 
     runner = sdk_root / "run_cursor_agent.py"
     if not runner.is_file():

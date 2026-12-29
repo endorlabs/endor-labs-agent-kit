@@ -22,6 +22,11 @@ package metadata.
   states or asks for a value, and leaves as a gap a pair whose requests
   need two logins at once, and a finding whose input under test is itself a header.
 
+- `cursor-sdk/requirements.txt` now asks for `cursor-sdk>=1.0.24,<2` instead of
+  any version. The runner's imports resolve on every 1.x release, and the upper
+  bound keeps a future major release of the Cursor SDK from breaking an install
+  before the runner has been checked against it.
+
 ### Fixed
 
 - The `continuous-pentesting` prompt said a request plan carries no key beyond
