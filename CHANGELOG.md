@@ -11,6 +11,32 @@ package metadata.
 
 ## Unreleased
 
+### Changed
+
+- `continuous-pentesting` reads what a successful attack sets off before it writes
+  a request plan. An attack that works runs real application code, and that code
+  can send data to a system nobody authorized: a queued job, a webhook, mail,
+  telemetry. The target check bounds only the requests `endorctl` sends. The
+  agent now names each such call, cited to source, beside the command and before
+  the user confirms. Finding none is reported as finding none, never as proof
+  that there is none.
+- The agent now asks, before it proposes a validation run, that the target's
+  outbound network access is restricted to the user's own host. This is the
+  control that holds when the agent misses a call. When it is not restricted, the
+  agent says what that leaves open and the user decides.
+- `run-target-validation` takes `outbound_calls` as an input, so an adapter can
+  show the calls when it asks for the confirmation.
+
+### Added
+
+- `route_derivations[].outbound_calls` holds a `state` of `found`, `none_found` or
+  `unknown`, each call's destination and citation, and how far the reading went.
+  The validator refuses a request plan without it, a `found` with no call, a call
+  with no citation, an unknown key and any state with no `reading`. A webhook
+  URL can be a credential, so a destination is a host or a setting name alone,
+  a reading holds no URL, and the citation has no excerpt. A host and path
+  written with no scheme is refused in a destination and not in a reading.
+
 ## 2.6.0 - 2026-12-29
 
 ### Changed
