@@ -352,6 +352,7 @@ def validate_structured_output_payload(
     errors.extend(_anchor_contract_errors(payload))
     errors.extend(_request_plan_errors(payload))
     errors.extend(_session_header_errors(payload))
+    errors.extend(_outbound_call_errors(payload))
     return errors
 
 
@@ -548,6 +549,19 @@ _HEADER_NAME_RE = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,63}")
 _CITATION_FIELDS = frozenset({"file", "line", "source_sha", "excerpt"})
 
 
+def _cites_a_line(site: Any) -> bool:
+    if not isinstance(site, dict):
+        return False
+    file, line = site.get("file"), site.get("line")
+    return (
+        isinstance(file, str)
+        and bool(file.strip())
+        and isinstance(line, int)
+        and not isinstance(line, bool)
+        and line >= 1
+    )
+
+
 def _session_header_errors(payload: dict[str, Any]) -> list[str]:
     """Hold a session header to a cited name, with no member for a value.
 
@@ -606,19 +620,134 @@ def _session_header_errors(payload: dict[str, Any]) -> list[str]:
                     f"{entry}.read_site carries only "
                     + ", ".join(sorted(_CITATION_FIELDS))
                 )
-            line = site.get("line") if isinstance(site, dict) else None
-            file = site.get("file") if isinstance(site, dict) else None
-            if (
-                not isinstance(file, str)
-                or not file.strip()
-                or not isinstance(line, int)
-                or isinstance(line, bool)
-                or line < 1
-            ):
+            if not _cites_a_line(site):
                 errors.append(
                     f"{entry}.read_site must cite the file and line that reads "
                     "the header or selects the scheme that does; leave out a "
                     "header the source does not support"
+                )
+    return errors
+
+
+_OUTBOUND_CALL_STATES = ("found", "none_found", "unknown")
+
+
+# A webhook's URL is often its credential, so a destination stops at the host.
+_PAST_A_HOST = re.compile(
+    r"//|\\/|\S@\S|\?[^\s=]*="
+    r"|(?<![\w./-])[\w-]+(?:\.[\w-]+)+(?::\d+)?/\S"
+)
+_AUTHORITY = re.compile(r"[\w.*:${}\[\]-]+/?")
+_CALL_CITATION_FIELDS = frozenset(("file", "line", "source_sha"))
+
+
+def _is_a_host_or_a_setting(destination: str) -> bool:
+    _, scheme, rest = destination.strip().partition("://")
+    if scheme:
+        return _AUTHORITY.fullmatch(rest) is not None
+    return _PAST_A_HOST.search(destination) is None
+
+
+def _carries_another_key(value: dict[str, Any], allowed: frozenset[str]) -> bool:
+    return any(key not in allowed and value[key] is not None for key in value)
+
+
+def _outbound_call_errors(payload: dict[str, Any]) -> list[str]:
+    """Refuse a plan that is silent about calls that leave the target.
+
+    A reader takes a missing field for "no side effect", which is a claim the
+    agent never made. So a plan states what the reading found, and a reading
+    that found nothing says how far it went.
+    """
+
+    routes = payload.get("route_derivations")
+    if not isinstance(routes, list):
+        return []
+
+    errors: list[str] = []
+    for route in routes:
+        if not isinstance(route, dict):
+            continue
+        where = f"route_derivations: finding {route.get('finding_uuid')} outbound_calls"
+        outbound = route.get("outbound_calls")
+        if outbound is None:
+            if isinstance(route.get("request_plan"), dict):
+                errors.append(
+                    f"{where} is required beside a request_plan: state the calls "
+                    "that leave the target, or that you found none, or that you "
+                    "could not tell"
+                )
+            continue
+        if not isinstance(outbound, dict):
+            errors.append(
+                f"{where} must be an object with a state, calls and a reading, "
+                f"not a JSON {_json_type_name(outbound)}"
+            )
+            continue
+        # No refusal here quotes what it refused: a key can be a URL too.
+        if _carries_another_key(outbound, frozenset(("state", "calls", "reading"))):
+            errors.append(f"{where} takes only state, calls and reading")
+
+        state = outbound.get("state")
+        if state not in _OUTBOUND_CALL_STATES:
+            errors.append(
+                f"{where}.state must be one of " + ", ".join(_OUTBOUND_CALL_STATES)
+            )
+            continue
+        reading = outbound.get("reading")
+        if not isinstance(reading, str) or not reading.strip():
+            errors.append(
+                f"{where}.reading must say how far the success path was followed"
+            )
+        elif "://" in reading:
+            errors.append(
+                f"{where}.reading names files, never a URL: a URL can carry a "
+                "credential"
+            )
+
+        calls = outbound.get("calls")
+        if calls is None:
+            calls = []
+        if not isinstance(calls, list):
+            errors.append(
+                f"{where}.calls must be a list, not a JSON {_json_type_name(calls)}"
+            )
+            continue
+        if state == "found" and not calls:
+            errors.append(f"{where}: state is found and calls names none")
+        if state != "found" and calls:
+            errors.append(f"{where}: calls names one and state is {state}, not found")
+        for index, call in enumerate(calls):
+            entry = f"{where}.calls[{index}]"
+            if not isinstance(call, dict):
+                errors.append(
+                    f"{entry} must be an object with a destination and a "
+                    f"citation, not a JSON {_json_type_name(call)}"
+                )
+                continue
+            if _carries_another_key(call, frozenset(("destination", "citation"))):
+                errors.append(f"{entry} takes only destination and citation")
+            destination = call.get("destination")
+            if not isinstance(destination, str) or not destination.strip():
+                errors.append(
+                    f"{entry}.destination must name the host, or the setting "
+                    "that holds it"
+                )
+            elif not _is_a_host_or_a_setting(destination):
+                errors.append(
+                    f"{entry}.destination must be a host or a setting name alone, "
+                    "with no path, query or file: a full URL can carry a credential"
+                )
+            citation = call.get("citation")
+            if not _cites_a_line(citation):
+                errors.append(
+                    f"{entry}.citation must cite the file and line that makes "
+                    "the call"
+                )
+            elif _carries_another_key(citation, _CALL_CITATION_FIELDS):
+                errors.append(
+                    f"{entry}.citation takes only file, line and source_sha: the "
+                    "cited line can hold a credential, so it is never quoted"
                 )
     return errors
 
@@ -1439,6 +1568,21 @@ def _dependency_graph_audit_schema() -> dict[str, Any]:
     )
 
 
+def _call_citation_schema() -> dict[str, Any]:
+    """A citation with no excerpt: the cited line can hold a webhook's URL."""
+
+    return _with_nullable(
+        _strict_object_schema(
+            {
+                "file": _nullable_string(),
+                "line": _nullable_integer(),
+                "source_sha": _nullable_string(),
+            }
+        ),
+        nullable=True,
+    )
+
+
 def _source_citation_schema() -> dict[str, Any]:
     """A citation into the validated application's own source."""
 
@@ -1625,6 +1769,11 @@ def _route_derivations_schema() -> dict[str, Any]:
     user knows which session to attach. It has no member for a value: the
     credential belongs to the user and never enters the agent's output.
 
+    ``outbound_calls`` sits beside ``request_plan`` and not inside it, because
+    the loader refuses a plan with a key it does not read. Its negative state is
+    ``none_found``, not ``none``: the agent read part of one path, and a field
+    that can say no call exists gets filled in with that.
+
     ``normalized_path`` exists because cross-pass agreement is the reader's
     confidence signal and it was computed on raw strings, so ``{id}`` and
     ``:id`` split a unanimous answer. Normalization canonicalizes parameter
@@ -1706,6 +1855,24 @@ def _route_derivations_schema() -> dict[str, Any]:
                     ),
                 },
                 "request_plan": _request_plan_schema(),
+                "outbound_calls": _with_nullable(
+                    _strict_object_schema(
+                        {
+                            "state": _nullable_enum(_OUTBOUND_CALL_STATES),
+                            "calls": {
+                                "type": ["array", "null"],
+                                "items": _strict_object_schema(
+                                    {
+                                        "destination": _nullable_string(),
+                                        "citation": _call_citation_schema(),
+                                    }
+                                ),
+                            },
+                            "reading": _nullable_string(),
+                        }
+                    ),
+                    nullable=True,
+                ),
                 "entry_points": _with_nullable(
                     _strict_object_schema(
                         {
