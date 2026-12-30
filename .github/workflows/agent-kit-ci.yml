@@ -24,10 +24,8 @@ jobs:
 
       - name: Install
         run: |
-          python -m venv .venv
-          . .venv/bin/activate
-          python -m pip install --upgrade pip
-          python -m pip install -e ".[dev]"
+          python -m pip install uv==0.13.13
+          uv sync --locked --extra dev
 
       - name: Check repository hygiene
         run: .venv/bin/python scripts/check_repository_hygiene.py

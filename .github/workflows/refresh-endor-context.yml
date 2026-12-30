@@ -22,10 +22,8 @@ jobs:
 
       - name: Install Agent Kit
         run: |
-          python -m venv .venv
-          . .venv/bin/activate
-          python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          python -m pip install uv==0.13.13
+          uv sync --locked --extra dev
 
       - name: Refresh Endor context provenance
         run: |

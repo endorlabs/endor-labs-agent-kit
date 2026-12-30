@@ -24,6 +24,14 @@ dev = [
 [project.scripts]
 endor-agent-kit = "endor_agent_kit.cli:main"
 
+# This repository is public and its CI runs on GitHub-hosted runners, so the
+# lockfile must point at an index anyone can reach. Without this entry, a
+# machine configured for a private index writes that index into uv.lock.
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/endor_agent_kit"]
 
